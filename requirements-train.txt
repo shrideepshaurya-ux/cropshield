@@ -1,0 +1,5 @@
+# Additional dependencies for Colab / Kaggle GPU fine-tuning & ONNX export
+-r requirements.txt
+torch>=2.2.0
+torchvision>=0.17.0
+onnx>=1.16.0

@@ -1,0 +1,29 @@
+plantdoc_class,train_count,test_count,total_count,detected_crop,status,mapped_plantvillage_class,match_reason
+Apple Scab Leaf,83,10,93,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Apple leaf,82,9,91,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Apple rust leaf,78,10,88,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Bell_pepper leaf,53,8,61,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Bell_pepper leaf spot,62,9,71,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Blueberry leaf,104,11,115,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Cherry leaf,47,10,57,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Corn Gray leaf spot,64,4,68,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Corn leaf blight,179,12,191,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Corn rust leaf,106,10,116,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Peach leaf,102,9,111,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Potato leaf early blight,108,8,116,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Potato leaf late blight,97,8,105,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Raspberry leaf,112,7,119,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Soyabean leaf,57,8,65,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Squash Powdery mildew leaf,124,6,130,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Strawberry leaf,88,8,96,other,DROPPED_NON_TARGET_CROP,,Crop prefix/token is not Tomato or Grape
+Tomato Early blight leaf,79,9,88,tomato,MATCHED,Tomato___Early_blight,Normalized match via 'early_blight'
+Tomato Septoria leaf spot,140,11,151,tomato,MATCHED,Tomato___Septoria_leaf_spot,Normalized match via 'septoria_spot'
+Tomato leaf,55,8,63,tomato,MATCHED,Tomato___healthy,Normalized match via 'leaf'
+Tomato leaf bacterial spot,101,9,110,tomato,MATCHED,Tomato___Bacterial_spot,Normalized match via 'bacterial_spot'
+Tomato leaf late blight,101,10,111,tomato,MATCHED,Tomato___Late_blight,Normalized match via 'late_blight'
+Tomato leaf mosaic virus,44,10,54,tomato,MATCHED,Tomato___Tomato_mosaic_virus,Normalized match via 'mosaic_virus'
+Tomato leaf yellow virus,70,6,76,tomato,MATCHED,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Normalized match via 'tomato_yellow_leaf_curl_virus'
+Tomato mold leaf,85,6,91,tomato,MATCHED,Tomato___Leaf_Mold,Normalized match via 'mold_leaf'
+Tomato two spotted spider mites leaf,2,0,2,tomato,MATCHED,Tomato___Spider_mites Two-spotted_spider_mite,Normalized match via 'two_spotted_spider_mites'
+grape leaf,57,12,69,grape,MATCHED,Grape___healthy,Normalized match via 'leaf'
+grape leaf black rot,56,8,64,grape,MATCHED,Grape___Black_rot,Normalized match via 'black_rot'

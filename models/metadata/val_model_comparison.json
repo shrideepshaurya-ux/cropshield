@@ -1,0 +1,22 @@
+{
+  "selection_criterion": "best_val_macro_f1",
+  "selected_backbone": "resnet18",
+  "models": [
+    {
+      "backbone": "resnet18",
+      "best_val_macro_f1": 0.9943787429379638,
+      "best_val_accuracy": 0.9954995499549955,
+      "checkpoint_size_mb": 42.741,
+      "training_seconds": 1046.72,
+      "checkpoint_path": "/content/smart-precision-sprayer/models/checkpoints/resnet18_best.pt"
+    },
+    {
+      "backbone": "mobilenet_v3_small",
+      "best_val_macro_f1": 0.991120607481229,
+      "best_val_accuracy": 0.991899189918992,
+      "checkpoint_size_mb": 5.978,
+      "training_seconds": 1047.24,
+      "checkpoint_path": "/content/smart-precision-sprayer/models/checkpoints/mobilenet_v3_small_best.pt"
+    }
+  ]
+}

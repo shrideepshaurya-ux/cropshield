@@ -1,0 +1,59 @@
+# Dataset configuration (Step 1 & Step 2)
+# All paths are relative to repository root unless overridden via CLI flags.
+seed: 42
+
+datasets:
+  plantvillage:
+    root: "data/raw/plantvillage"
+    preferred_subdirs: ["color", "PlantVillage", "raw/color"]
+    source_name: "spMohanty/PlantVillage-Dataset (GitHub) & mohanty/PlantVillage (Hugging Face)"
+    version: "1.0.0 (2016-09-01 per CITATION.cff)"
+    licence: "CC BY-SA 3.0 noted in plant_village.py (no LICENSE file in repo root; original paper Frontiers in Plant Science 2016)"
+    domain_note: "Lab-style leaf images against plain backgrounds; cannot support field-robustness claims."
+
+  plantdoc:
+    root: "data/raw/plantdoc"
+    preferred_subdirs: ["PlantDoc-Dataset", "plantdoc"]
+    source_name: "pratikkayal/PlantDoc-Dataset (GitHub, Singh et al. CoDS-COMAD 2020)"
+    version: "master (CoDS-COMAD 2020 release)"
+    licence: "CC BY 4.0 (verified in LICENSE.txt)"
+    domain_note: "External field-style test set for domain shift only; never used for training."
+
+  non_leaf_ood:
+    root: "data/raw/non_leaf"
+    source_name: "Non-leaf OOD images (TODO: record source once collected)"
+    version: "TODO_VERIFY_FROM_SOURCE"
+    licence: "TODO_VERIFY_FROM_SOURCE"
+
+# Optional auto-discovery root when running inside Kaggle notebooks
+kaggle_input_root: "/kaggle/input"
+
+# Target crops for classification (matched case-insensitively before '___')
+target_crops:
+  - "Tomato"
+  - "Grape"
+
+# Perceptual hash (pHash) near-duplicate settings
+deduplication:
+  method: "phash"
+  hash_size: 8
+  highfreq_factor: 4
+  max_hamming_distance: 4
+
+# Stratified split ratios (used in Step 3)
+splits:
+  train: 0.70
+  val: 0.10
+  calibration: 0.10
+  test: 0.10
+
+# Output paths for Step 2 & Step 3
+outputs:
+  annotations_dir: "data/annotations"
+  splits_dir: "data/splits"
+  audit_json: "data/annotations/dataset_audit.json"
+  class_distribution_csv: "data/annotations/class_distribution.csv"
+  phash_duplicates_csv: "data/annotations/phash_duplicates.csv"
+  plantdoc_mapping_csv: "data/annotations/plantdoc_mapping.csv"
+  sources_markdown: "data/annotations/dataset_sources.md"
+  split_json: "data/splits/split.json"

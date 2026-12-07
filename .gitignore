@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Datasets and heavy PyTorch training checkpoints (keep lightweight ONNX exports & metadata tracked)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/checkpoints/*.pt
+models/checkpoints/*.pth
+experiments/logs/*
+!experiments/logs/.gitkeep
+
+# Local secrets / env
+.env

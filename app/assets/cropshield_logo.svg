@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" fill="none">
+  <defs>
+    <linearGradient id="csLogoShield" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="csLogoLeaf" x1="22" y1="18" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 6L52 13.8V30.2C52 43.2 43.4 53.6 32 57.5C20.6 53.6 12 43.2 12 30.2V13.8L32 6Z" fill="url(#csLogoShield)" stroke="#A7F3D0" stroke-width="1.8"/>
+  <path d="M42.5 20C32.4 20 23.4 26 22 36.8C21.7 39 22.2 41 23.4 42.3C24.8 43 26.8 43.2 29.2 42.7C38.6 40.6 43.1 31.2 42.5 20Z" fill="url(#csLogoLeaf)"/>
+  <path d="M22 42.8C26 37.3 31.8 31.8 39.8 24" stroke="#065F46" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="39.8" cy="24" r="2.1" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="68" y="34" font-family="Plus Jakarta Sans, Inter, Segoe UI, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.6" fill="#0B2B22">Crop<tspan fill="#059669">Shield</tspan></text>
+  <text x="69" y="49" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#475569">PRECISION DECISION AI</text>
+</svg>

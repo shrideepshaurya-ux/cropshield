@@ -1,0 +1,25 @@
+# Training configuration (populated & tuned in Step 4)
+seed: 42
+image_size: 224
+batch_size: 32
+num_workers: 2
+
+models:
+  - name: "resnet18"
+    pretrained: true
+  - name: "mobilenet_v3_small"
+    pretrained: true
+
+two_stage_finetuning:
+  stage1_head_epochs: 5
+  stage1_lr: 0.001
+  stage2_full_epochs: 15
+  stage2_lr: 0.0001
+  weight_decay: 0.0001
+  selection_metric: "val_macro_f1"
+
+paths:
+  checkpoints_dir: "models/checkpoints"
+  exported_dir: "models/exported"
+  metadata_dir: "models/metadata"
+  test_lock_file: "models/metadata/TEST_DONE"

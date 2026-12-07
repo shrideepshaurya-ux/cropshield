@@ -1,0 +1,18 @@
+seed: 42
+temperature_scaling:
+  init_temperature: 1.0
+  ece_num_bins: 15
+  fit_split: calibration
+quality_check:
+  max_file_size_mb: 15.0
+  min_width: 64
+  min_height: 64
+  min_laplacian_var: 40.0
+  min_brightness: 25.0
+  max_brightness: 240.0
+  min_pixel_std: 8.0
+reliability_gate:
+  max_normalized_entropy: 0.020770466065570602
+  max_ood_energy: -8.377615831231598
+  min_confidence: 0.9907199950221127
+  target_tpr_for_ood: 0.95

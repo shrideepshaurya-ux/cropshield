@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  --cs-forest: #0B2B22;
+  --cs-forest-mid: #114235;
+  --cs-emerald: #059669;
+  --cs-mint: #10B981;
+  --cs-mint-soft: #ECFDF5;
+  --cs-amber: #D97706;
+  --cs-amber-soft: #FFFBEB;
+  --cs-crimson: #DC2626;
+  --cs-crimson-soft: #FEF2F2;
+  --cs-indigo: #4F46E5;
+  --cs-indigo-soft: #EEF2FF;
+  --cs-bg: #F5F8F6;
+  --cs-surface: #FFFFFF;
+  --cs-ink: #0F172A;
+  --cs-muted: #475569;
+  --cs-border: rgba(11, 43, 34, 0.10);
+  --cs-shadow-sm: 0 4px 14px -4px rgba(11, 43, 34, 0.08);
+  --cs-shadow-3d: 0 18px 40px -12px rgba(11, 43, 34, 0.16), 0 4px 12px -2px rgba(5, 150, 105, 0.08);
+  --cs-shadow-hover: 0 26px 52px -14px rgba(11, 43, 34, 0.24), 0 8px 20px -4px rgba(16, 185, 129, 0.18);
+}
+
+html, body, [class*="css"] {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--cs-ink);
+}
+
+h1, h2, h3, .cs-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  letter-spacing: -0.02em;
+}
+
+code, .cs-mono {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.stApp {
+  background:
+    radial-gradient(1200px 520px at 8% -10%, rgba(16, 185, 129, 0.09), transparent 60%),
+    radial-gradient(900px 480px at 92% 0%, rgba(11, 43, 34, 0.06), transparent 55%),
+    var(--cs-bg);
+}
+
+/* Polished top header and navbar */
+header[data-testid="stHeader"] {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cs-border);
+}
+
+div[data-testid="stMainBlockContainer"] {
+  max-width: 1280px !important;
+  padding-top: 1.4rem !important;
+  padding-bottom: 3rem !important;
+}
+
+/* 3D Hero Banner */
+.cs-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 2.3rem 2.5rem;
+  background: linear-gradient(135deg, #071F19 0%, #0B2B22 48%, #0F4C3A 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(167, 243, 208, 0.22);
+  box-shadow: 0 28px 60px -18px rgba(7, 31, 25, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transform: perspective(1200px) rotateX(0.4deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  margin-bottom: 1.5rem;
+}
+
+.cs-hero:hover {
+  transform: perspective(1200px) rotateX(0deg) translateY(-3px);
+  box-shadow: 0 34px 70px -18px rgba(7, 31, 25, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.cs-hero::before {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: -90px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, rgba(16, 185, 129, 0.0) 70%);
+  pointer-events: none;
+}
+
+.cs-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(110, 231, 183, 0.34);
+  color: #A7F3D0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.cs-hero-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 0.7rem 0;
+  color: #FFFFFF;
+}
+
+.cs-hero-sub {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #CBD5E1;
+  max-width: 760px;
+  margin: 0;
+}
+
+/* 3D Glass / Elevation Cards */
+.cs-card-3d {
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: 18px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--cs-shadow-3d);
+  transform: perspective(900px) translateZ(0);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  height: 100%;
+}
+
+.cs-card-3d:hover {
+  transform: perspective(900px) rotateX(1.6deg) translateY(-5px);
+  box-shadow: var(--cs-shadow-hover);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+.cs-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--cs-muted);
+  margin-bottom: 0.35rem;
+}
+
+.cs-kpi-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--cs-forest);
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.cs-kpi-note {
+  font-size: 0.84rem;
+  color: var(--cs-muted);
+  line-height: 1.4;
+}
+
+/* 3D Pipeline Step Nodes */
+.cs-stage-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFA 100%);
+  border: 1px solid var(--cs-border);
+  border-top: 4px solid var(--cs-emerald);
+  border-radius: 16px;
+  padding: 1.1rem 1.15rem;
+  box-shadow: var(--cs-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  min-height: 162px;
+}
+
+.cs-stage-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: var(--cs-shadow-hover);
+}
+
+.cs-stage-num {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: var(--cs-mint-soft);
+  color: #065F46;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.cs-stage-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cs-forest);
+  margin-bottom: 0.35rem;
+}
+
+.cs-stage-desc {
+  font-size: 0.85rem;
+  color: var(--cs-muted);
+  line-height: 1.45;
+}
+
+/* Action Banner (3D Elevated) */
+.cs-action-banner {
+  border-radius: 20px;
+  padding: 1.45rem 1.7rem;
+  margin: 0.8rem 0 1.25rem 0;
+  border: 1px solid;
+  box-shadow: 0 18px 38px -14px rgba(15, 23, 42, 0.16);
+  transition: transform 0.25s ease;
+}
+
+.cs-action-banner:hover {
+  transform: translateY(-2px);
+}
+
+.cs-action-monitor {
+  background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%);
+  border-color: #6EE7B7;
+}
+
+.cs-action-intervene {
+  background: linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 100%);
+  border-color: #FCA5A5;
+}
+
+.cs-action-delay {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+  border-color: #FCD34D;
+}
+
+.cs-action-expert {
+  background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 100%);
+  border-color: #A5B4FC;
+}
+
+.cs-pill {
+  display: inline-block;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cs-pill-green { background: #D1FAE5; color: #065F46; }
+.cs-pill-red { background: #FEE2E2; color: #991B1B; }
+.cs-pill-amber { background: #FEF3C7; color: #92400E; }
+.cs-pill-indigo { background: #E0E7FF; color: #3730A3; }
+
+/* Progress Meter Bar */
+.cs-bar-wrap {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.cs-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #059669 0%, #34D399 100%);
+}
+
+/* Honest Scientific Notice Footer */
+.cs-honest-box {
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid var(--cs-forest);
+  color: #334155;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  margin-top: 1.25rem;
+}
+
+/* Clean rounded Streamlit native buttons & containers */
+div.stButton > button {
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  padding: 0.55rem 1.15rem !important;
+  box-shadow: 0 6px 16px -4px rgba(5, 150, 105, 0.25) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div.stButton > button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 22px -4px rgba(5, 150, 105, 0.35) !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  border-radius: 18px !important;
+  border-color: var(--cs-border) !important;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--cs-shadow-sm);
+}

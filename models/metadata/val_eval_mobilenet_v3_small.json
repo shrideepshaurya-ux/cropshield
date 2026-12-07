@@ -1,0 +1,76 @@
+{
+  "backbone": "mobilenet_v3_small",
+  "onnx_size_mb": 5.859,
+  "cpu_latency_ms": 10.35,
+  "temperature_scaling": {
+    "temperature": 0.8880951023921432,
+    "cal_nll_before": 0.034062857668914266,
+    "cal_nll_after": 0.03366832858688647,
+    "val_ece_before": 0.004753172587492301,
+    "val_ece_after": 0.002675271502257422,
+    "val_brier_before": 0.014004532254529453,
+    "val_brier_after": 0.013829543238517124
+  },
+  "val_aurc": 0.00017373914329939035,
+  "reliability_thresholds": {
+    "max_normalized_entropy": 0.07531423325065678,
+    "max_ood_energy": -9.8316885455209,
+    "min_confidence": 0.9530142308529529,
+    "target_tpr_for_ood": 0.95
+  },
+  "ood_metrics": {
+    "unfamiliar_crops_256x256": {
+      "energy": {
+        "auroc": 0.9644869486948695,
+        "aupr": 0.9595795238849485,
+        "fpr_at_95_id_tpr": 0.184
+      },
+      "neg_msp": {
+        "auroc": 0.9446334383438345,
+        "aupr": 0.9274665324148683,
+        "fpr_at_95_id_tpr": 0.345
+      }
+    },
+    "non_leaf_cifar10_32x32": {
+      "energy": {
+        "auroc": 0.9629993249324932,
+        "aupr": 0.9440447020607448,
+        "fpr_at_95_id_tpr": 0.2435
+      },
+      "neg_msp": {
+        "auroc": 0.9501669666966697,
+        "aupr": 0.9318970868350946,
+        "fpr_at_95_id_tpr": 0.3195
+      }
+    },
+    "combined_ood": {
+      "energy": {
+        "auroc": 0.9637431368136814,
+        "aupr": 0.975455669005251,
+        "fpr_at_95_id_tpr": 0.21375
+      },
+      "neg_msp": {
+        "auroc": 0.947400202520252,
+        "aupr": 0.9625552955631564,
+        "fpr_at_95_id_tpr": 0.33225
+      }
+    }
+  },
+  "plantdoc_domain_shift": {
+    "all_879_matched": {
+      "num_samples": 879,
+      "accuracy": 0.2514220705346985,
+      "macro_f1_present_11_classes": 0.17214403889002663
+    },
+    "pd_test_folder_only": {
+      "num_samples": 89,
+      "accuracy": 0.3258426966292135,
+      "macro_f1_present_10_classes": 0.25335918982977806
+    },
+    "absent_classes_in_plantdoc": [
+      "Grape___Esca_(Black_Measles)",
+      "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "Tomato___Target_Spot"
+    ]
+  }
+}

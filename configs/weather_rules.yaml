@@ -1,0 +1,48 @@
+# Weather rules configuration with cited official agricultural extension sources
+seed: 42
+
+provider:
+  name: "open-meteo"
+  endpoint: "https://api.open-meteo.com/v1/forecast"
+  timeout_seconds: 10
+
+rules:
+  wind_speed_kmh:
+    ideal_min: 3.0
+    ideal_max: 7.0
+    inversion_calm_threshold: 2.0
+    max_safe_ground_spray: 12.0
+    source_id: "FAO_2001_GROUND"
+    rationale: "Avoid dead calm (<2 km/h, inversion risk) and high wind (>12 km/h, spray drift)."
+
+  temperature_c:
+    min_c: 5.0
+    max_safe_c: 30.0
+    source_id: "FAO_2001_GROUND"
+    rationale: "Temperatures >30 C accelerate droplet evaporation, volatilization, drift, and crop scorch."
+
+  relative_humidity_pct:
+    min_safe_pct: 50.0
+    max_dew_runoff_pct: 95.0
+    source_id: "FAO_2001_GROUND"
+    rationale: "Relative humidity <50% increases rapid droplet evaporation; >95% increases leaf runoff."
+
+  rainfastness_forecast:
+    lookahead_hours: 4
+    rain_prob_delay_pct: 50.0
+    rain_mm_delay_threshold: 0.5
+    current_rain_mm_delay_threshold: 0.1
+    source_id: "CORNELL_RAINFASTNESS"
+    rationale: "Do not spray if rain is active or forecast within the 2-6 hour drying/rainfastness window."
+
+sources:
+  - id: "FAO_2001_GROUND"
+    title: "Guidelines on Good Practice for Ground Application of Pesticides"
+    organization: "Food and Agriculture Organization of the United Nations (FAO)"
+    url: "https://www.fao.org/home/en/"
+    accessed_date: "2026-12-07"
+  - id: "CORNELL_RAINFASTNESS"
+    title: "Pesticide Application Weather & Rainfastness Guidance"
+    organization: "Cornell University Pesticide Safety Education Program / Extension"
+    url: "https://psep.cce.cornell.edu/"
+    accessed_date: "2026-12-07"

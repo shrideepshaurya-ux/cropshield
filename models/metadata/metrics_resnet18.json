@@ -1,0 +1,517 @@
+{
+  "backbone": "resnet18",
+  "val_eval": {
+    "backbone": "resnet18",
+    "onnx_size_mb": 42.655,
+    "cpu_latency_ms": 65.8,
+    "temperature_scaling": {
+      "temperature": 1.0060215468774492,
+      "cal_nll_before": 0.01830568367611756,
+      "cal_nll_after": 0.018305031017683538,
+      "val_ece_before": 0.003169714817572807,
+      "val_ece_after": 0.0031457164275807267,
+      "val_brier_before": 0.009501071465439269,
+      "val_brier_after": 0.009503053858611013
+    },
+    "val_aurc": 0.0002342443220877639,
+    "reliability_thresholds": {
+      "max_normalized_entropy": 0.020770466065570602,
+      "max_ood_energy": -8.377615831231598,
+      "min_confidence": 0.9907199950221127,
+      "target_tpr_for_ood": 0.95
+    },
+    "ood_metrics": {
+      "unfamiliar_crops_256x256": {
+        "energy": {
+          "auroc": 0.9618175067506751,
+          "aupr": 0.9619380919028611,
+          "fpr_at_95_id_tpr": 0.1425
+        },
+        "neg_msp": {
+          "auroc": 0.9587045454545455,
+          "aupr": 0.9495542281797699,
+          "fpr_at_95_id_tpr": 0.177
+        }
+      },
+      "non_leaf_cifar10_32x32": {
+        "energy": {
+          "auroc": 0.971915391539154,
+          "aupr": 0.9663667451646651,
+          "fpr_at_95_id_tpr": 0.146
+        },
+        "neg_msp": {
+          "auroc": 0.9481759675967596,
+          "aupr": 0.9284277907027217,
+          "fpr_at_95_id_tpr": 0.298
+        }
+      },
+      "combined_ood": {
+        "energy": {
+          "auroc": 0.9668664491449144,
+          "aupr": 0.980583212094126,
+          "fpr_at_95_id_tpr": 0.14425
+        },
+        "neg_msp": {
+          "auroc": 0.9534402565256526,
+          "aupr": 0.9677679025159005,
+          "fpr_at_95_id_tpr": 0.2375
+        }
+      }
+    },
+    "plantdoc_domain_shift": {
+      "all_879_matched": {
+        "num_samples": 879,
+        "accuracy": 0.28896473265073946,
+        "macro_f1_present_11_classes": 0.22041649986199682
+      },
+      "pd_test_folder_only": {
+        "num_samples": 89,
+        "accuracy": 0.29213483146067415,
+        "macro_f1_present_10_classes": 0.25384315505283245
+      },
+      "absent_classes_in_plantdoc": [
+        "Grape___Esca_(Black_Measles)",
+        "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+        "Tomato___Target_Spot"
+      ]
+    }
+  },
+  "locked_test_classification": {
+    "num_samples": 2216,
+    "accuracy": 0.9977436823104693,
+    "macro_f1": 0.9974795611439135,
+    "per_class": {
+      "Grape___Black_rot": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 118
+      },
+      "Grape___Esca_(Black_Measles)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 138
+      },
+      "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 108
+      },
+      "Grape___healthy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42
+      },
+      "Tomato___Bacterial_spot": {
+        "precision": 0.9953051643192489,
+        "recall": 1.0,
+        "f1": 0.9976470588235294,
+        "support": 212
+      },
+      "Tomato___Early_blight": {
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9795918367346939,
+        "support": 100
+      },
+      "Tomato___Late_blight": {
+        "precision": 0.9895833333333334,
+        "recall": 1.0,
+        "f1": 0.9947643979057592,
+        "support": 190
+      },
+      "Tomato___Leaf_Mold": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 95
+      },
+      "Tomato___Septoria_leaf_spot": {
+        "precision": 0.9943820224719101,
+        "recall": 1.0,
+        "f1": 0.9971830985915493,
+        "support": 177
+      },
+      "Tomato___Spider_mites Two-spotted_spider_mite": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 167
+      },
+      "Tomato___Target_Spot": {
+        "precision": 0.9929577464788732,
+        "recall": 1.0,
+        "f1": 0.9964664310954063,
+        "support": 141
+      },
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+        "precision": 1.0,
+        "recall": 0.99812382739212,
+        "f1": 0.9990610328638497,
+        "support": 533
+      },
+      "Tomato___Tomato_mosaic_virus": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 37
+      },
+      "Tomato___healthy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 158
+      }
+    },
+    "confusion_matrix": [
+      [
+        118,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        138,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        108,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        42,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        212,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        96,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        190,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        95,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        177,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        167,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        141,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        532,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        158
+      ]
+    ]
+  },
+  "locked_test_ece_before": 0.003323372810017242,
+  "locked_test_ece_after": 0.0033672759648800017,
+  "locked_test_brier_before": 0.004158731037253658,
+  "locked_test_brier_after": 0.004169075217637123,
+  "locked_test_aurc": 5.032226948332293e-05,
+  "decision_benchmark": {
+    "systems": {
+      "A_standard_classifier": {
+        "unnecessary_intervention_rate": 0.8924,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.0,
+        "mean_expected_cost": 1.6926
+      },
+      "B_calibrated_classifier": {
+        "unnecessary_intervention_rate": 0.8924,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.0,
+        "mean_expected_cost": 1.6926
+      },
+      "C_confidence_selective": {
+        "unnecessary_intervention_rate": 0.2221,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.509,
+        "mean_expected_cost": 1.4289
+      },
+      "D_ood_aware_selective": {
+        "unnecessary_intervention_rate": 0.1138,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.5927,
+        "mean_expected_cost": 1.3833
+      },
+      "E_full_proposed_framework": {
+        "unnecessary_intervention_rate": 0.0817,
+        "missed_disease_rate": 0.0188,
+        "expert_verification_rate": 0.5927,
+        "mean_expected_cost": 1.3768
+      }
+    },
+    "ablations": {
+      "full_framework": {
+        "unnecessary_intervention_rate": 0.0817,
+        "missed_disease_rate": 0.0188,
+        "expert_verification_rate": 0.5927,
+        "mean_expected_cost": 1.3768
+      },
+      "wo_calibration": {
+        "unnecessary_intervention_rate": 0.0819,
+        "missed_disease_rate": 0.0188,
+        "expert_verification_rate": 0.592,
+        "mean_expected_cost": 1.3764
+      },
+      "wo_abstention": {
+        "unnecessary_intervention_rate": 0.0988,
+        "missed_disease_rate": 0.0188,
+        "expert_verification_rate": 0.5709,
+        "mean_expected_cost": 1.3747
+      },
+      "wo_ood_check": {
+        "unnecessary_intervention_rate": 0.1498,
+        "missed_disease_rate": 0.0193,
+        "expert_verification_rate": 0.5172,
+        "mean_expected_cost": 1.3748
+      },
+      "wo_weather": {
+        "unnecessary_intervention_rate": 0.1121,
+        "missed_disease_rate": 0.0188,
+        "expert_verification_rate": 0.5927,
+        "mean_expected_cost": 1.3999
+      },
+      "wo_area_threshold": {
+        "unnecessary_intervention_rate": 0.0829,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.5927,
+        "mean_expected_cost": 1.3601
+      },
+      "wo_decision_policy": {
+        "unnecessary_intervention_rate": 0.1138,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.5927,
+        "mean_expected_cost": 1.3833
+      }
+    },
+    "cost_sweep": [
+      {
+        "cost_ratio": 1.0,
+        "unnecessary_intervention_rate": 0.0,
+        "missed_disease_rate": 0.5893,
+        "expert_verification_rate": 0.0767
+      },
+      {
+        "cost_ratio": 2.0,
+        "unnecessary_intervention_rate": 0.0,
+        "missed_disease_rate": 0.0188,
+        "expert_verification_rate": 0.0767
+      },
+      {
+        "cost_ratio": 4.0,
+        "unnecessary_intervention_rate": 0.0,
+        "missed_disease_rate": 0.0188,
+        "expert_verification_rate": 0.0767
+      },
+      {
+        "cost_ratio": 6.0,
+        "unnecessary_intervention_rate": 0.0,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.0767
+      },
+      {
+        "cost_ratio": 8.0,
+        "unnecessary_intervention_rate": 0.0,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.0767
+      },
+      {
+        "cost_ratio": 12.0,
+        "unnecessary_intervention_rate": 0.0,
+        "missed_disease_rate": 0.0,
+        "expert_verification_rate": 0.0767
+      }
+    ]
+  }
+}

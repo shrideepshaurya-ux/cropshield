@@ -1,0 +1,1450 @@
+{
+  "seed": 42,
+  "target_crops": [
+    "Tomato",
+    "Grape"
+  ],
+  "max_hamming_distance": 4,
+  "datasets": {
+    "plantvillage": {
+      "found": true,
+      "resolved_root": "C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\plantvillage\\raw\\color",
+      "discovery_notes": [
+        "Selected preferred subdirectory 'raw/color' inside 'C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\plantvillage'."
+      ],
+      "layout": "flat_classes",
+      "total_valid_images": 54305,
+      "total_corrupt_images": 0,
+      "corrupt_files_sample": [],
+      "non_image_files_count": 0,
+      "top_resolutions": {
+        "256x256": 54305
+      },
+      "color_modes": {
+        "RGB": 54304,
+        "RGBA": 1
+      },
+      "partition": {
+        "target_classes": {
+          "Grape___Black_rot": 1180,
+          "Grape___Esca_(Black_Measles)": 1383,
+          "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 1076,
+          "Grape___healthy": 423,
+          "Tomato___Bacterial_spot": 2127,
+          "Tomato___Early_blight": 1000,
+          "Tomato___Late_blight": 1909,
+          "Tomato___Leaf_Mold": 952,
+          "Tomato___Septoria_leaf_spot": 1771,
+          "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+          "Tomato___Target_Spot": 1404,
+          "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357,
+          "Tomato___Tomato_mosaic_virus": 373,
+          "Tomato___healthy": 1591
+        },
+        "target_total_images": 22222,
+        "ood_crop_classes": {
+          "Apple___Apple_scab": 630,
+          "Apple___Black_rot": 621,
+          "Apple___Cedar_apple_rust": 275,
+          "Apple___healthy": 1645,
+          "Blueberry___healthy": 1502,
+          "Cherry_(including_sour)___Powdery_mildew": 1052,
+          "Cherry_(including_sour)___healthy": 854,
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 513,
+          "Corn_(maize)___Common_rust_": 1192,
+          "Corn_(maize)___Northern_Leaf_Blight": 985,
+          "Corn_(maize)___healthy": 1162,
+          "Orange___Haunglongbing_(Citrus_greening)": 5507,
+          "Peach___Bacterial_spot": 2297,
+          "Peach___healthy": 360,
+          "Pepper,_bell___Bacterial_spot": 997,
+          "Pepper,_bell___healthy": 1478,
+          "Potato___Early_blight": 1000,
+          "Potato___Late_blight": 1000,
+          "Potato___healthy": 152,
+          "Raspberry___healthy": 371,
+          "Soybean___healthy": 5090,
+          "Squash___Powdery_mildew": 1835,
+          "Strawberry___Leaf_scorch": 1109,
+          "Strawberry___healthy": 456
+        },
+        "ood_total_images": 32083,
+        "ood_crops_seen": [
+          "Apple",
+          "Blueberry",
+          "Cherry_(including_sour)",
+          "Corn_(maize)",
+          "Orange",
+          "Peach",
+          "Pepper,_bell",
+          "Potato",
+          "Raspberry",
+          "Soybean",
+          "Squash",
+          "Strawberry"
+        ],
+        "unrecognized_classes": {}
+      },
+      "target_phash_duplicates": {
+        "total_pairs": 72,
+        "exact_pairs": 14,
+        "near_pairs": 58,
+        "within_class_pairs": 67,
+        "cross_class_pairs": 5,
+        "num_clusters": 71,
+        "images_in_clusters": 143,
+        "redundant_images_estimate": 72,
+        "clusters": [
+          {
+            "cluster_id": 0,
+            "size": 3,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/02cb40d6-550a-42fb-99ce-247e4406a322___UF.GRC_YLCV_Lab 02991.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/79fa18a3-cf77-4211-b105-893ea4eb7498___UF.GRC_YLCV_Lab 02978.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/acb9169b-21bc-4b31-ba3c-a24909521156___UF.GRC_YLCV_Lab 02981.JPG"
+            ]
+          },
+          {
+            "cluster_id": 1,
+            "size": 2,
+            "classes": [
+              "Grape___Black_rot"
+            ],
+            "cross_class": false,
+            "members": [
+              "Grape___Black_rot/00090b0f-c140-4e77-8d20-d39f67b75fcc___FAM_B.Rot 0376.JPG",
+              "Grape___Black_rot/ae42a097-ae73-4526-af1e-496bb0b50b32___FAM_B.Rot 3038.JPG"
+            ]
+          },
+          {
+            "cluster_id": 2,
+            "size": 2,
+            "classes": [
+              "Grape___Esca_(Black_Measles)"
+            ],
+            "cross_class": false,
+            "members": [
+              "Grape___Esca_(Black_Measles)/0753c4a8-1037-4fc2-8f5d-d442fc7c6b95___FAM_B.Msls 4085.JPG",
+              "Grape___Esca_(Black_Measles)/1aeac161-7472-4d64-bd17-da030db1fdcb___FAM_B.Msls 1137.JPG"
+            ]
+          },
+          {
+            "cluster_id": 3,
+            "size": 2,
+            "classes": [
+              "Grape___Esca_(Black_Measles)"
+            ],
+            "cross_class": false,
+            "members": [
+              "Grape___Esca_(Black_Measles)/2be6cf2c-439e-4db0-8331-48daf39cbe58___FAM_B.Msls 1133.JPG",
+              "Grape___Esca_(Black_Measles)/6a5b84d5-b309-4745-8655-ba6cd34f0d90___FAM_B.Msls 4077.JPG"
+            ]
+          },
+          {
+            "cluster_id": 4,
+            "size": 2,
+            "classes": [
+              "Grape___Esca_(Black_Measles)"
+            ],
+            "cross_class": false,
+            "members": [
+              "Grape___Esca_(Black_Measles)/4a534102-3e9e-4f82-b2c9-c6e8471f35e0___FAM_B.Msls 4300.JPG",
+              "Grape___Esca_(Black_Measles)/b5a6cca1-c243-4cfd-87db-fe6146c66740___FAM_B.Msls 1215.JPG"
+            ]
+          },
+          {
+            "cluster_id": 5,
+            "size": 2,
+            "classes": [
+              "Grape___Esca_(Black_Measles)",
+              "Tomato___Bacterial_spot"
+            ],
+            "cross_class": true,
+            "members": [
+              "Grape___Esca_(Black_Measles)/ab820717-e42b-490f-aa9e-a7320d3f3727___FAM_B.Msls 1335.JPG",
+              "Tomato___Bacterial_spot/6d0dd572-9911-4c87-8493-7dde760c19bf___GCREC_Bact.Sp 3055.JPG"
+            ]
+          },
+          {
+            "cluster_id": 6,
+            "size": 2,
+            "classes": [
+              "Grape___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Grape___healthy/0c1667a2-61d7-4dee-b4d9-0d141a1ceb20___Mt.N.V_HL 9127.JPG",
+              "Grape___healthy/28c615fe-bb32-4003-9178-1f130c84c0a3___Mt.N.V_HL 9129.JPG"
+            ]
+          },
+          {
+            "cluster_id": 7,
+            "size": 2,
+            "classes": [
+              "Tomato___Bacterial_spot"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Bacterial_spot/196be0af-51c3-4587-bd91-9a606631d4f3___GCREC_Bact.Sp 3453.JPG",
+              "Tomato___Bacterial_spot/6d746b6c-52f8-4831-b541-c74d0984c130___GCREC_Bact.Sp 3169.JPG"
+            ]
+          },
+          {
+            "cluster_id": 8,
+            "size": 2,
+            "classes": [
+              "Tomato___Bacterial_spot"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Bacterial_spot/29184f19-db21-475d-8032-a8b7c3a9c7f4___GCREC_Bact.Sp 5784.JPG",
+              "Tomato___Bacterial_spot/5c5dbca4-4322-4227-a543-6ff6f876a531___GCREC_Bact.Sp 5785.JPG"
+            ]
+          },
+          {
+            "cluster_id": 9,
+            "size": 2,
+            "classes": [
+              "Tomato___Bacterial_spot"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Bacterial_spot/2b1247ef-594a-4ada-9377-1f46af51859c___GCREC_Bact.Sp 3095.JPG",
+              "Tomato___Bacterial_spot/dfca025b-a6d9-431a-977e-4bd174daa3a1___GCREC_Bact.Sp 5948.JPG"
+            ]
+          },
+          {
+            "cluster_id": 10,
+            "size": 2,
+            "classes": [
+              "Tomato___Bacterial_spot",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": true,
+            "members": [
+              "Tomato___Bacterial_spot/5d1f3889-f029-4ebd-834d-9e39d775b070___GCREC_Bact.Sp 5996.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/6c74c99f-0377-4870-ac98-c1ad619d8a7a___YLCV_GCREC 2623.JPG"
+            ]
+          },
+          {
+            "cluster_id": 11,
+            "size": 2,
+            "classes": [
+              "Tomato___Bacterial_spot"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Bacterial_spot/611c6fa8-d805-4956-a786-2a4522c59f71___GCREC_Bact.Sp 5616.JPG",
+              "Tomato___Bacterial_spot/efd6193d-7d5b-4207-999d-2aeb08cd64e2___GCREC_Bact.Sp 5739.JPG"
+            ]
+          },
+          {
+            "cluster_id": 12,
+            "size": 2,
+            "classes": [
+              "Tomato___Bacterial_spot"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Bacterial_spot/741e2f09-1b62-42c2-b218-6504d57c0f27___GCREC_Bact.Sp 3302.JPG",
+              "Tomato___Bacterial_spot/e2286f6d-1e30-4528-ab51-84c18a16b7e1___GCREC_Bact.Sp 3503.JPG"
+            ]
+          },
+          {
+            "cluster_id": 13,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/1a69b38b-c4eb-42c4-9584-bcb14fb8db0c___GHLB2 Leaf 9011.JPG",
+              "Tomato___Late_blight/2c47b891-3c97-48f1-a2cc-5aa53d3a1148___GHLB2 Leaf 9011.JPG"
+            ]
+          },
+          {
+            "cluster_id": 14,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/2159d0f7-09ef-46ad-ad49-749e8ce1becc___GHLB2 Leaf 8836.JPG",
+              "Tomato___Late_blight/7f533ee8-1d72-486e-b2a6-b5ef2ac7cc88___GHLB2 Leaf 8837.JPG"
+            ]
+          },
+          {
+            "cluster_id": 15,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/3fae9c64-18f0-4a67-9f97-554248bb1bed___GHLB_PS Leaf 24 Day 16.jpg",
+              "Tomato___Late_blight/5de6da85-f8c4-48c4-b463-3e6bd78884cc___GHLB_PS Leaf 24 Day 16.jpg"
+            ]
+          },
+          {
+            "cluster_id": 16,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/48c55974-9fe9-4f4b-94f7-c8cd127d1e05___GHLB_PS Leaf 23.7 Day 13.jpg",
+              "Tomato___Late_blight/bd4f09bd-ee85-4ab1-bce0-8cde3fdd7f1b___GHLB_PS Leaf 23.7 Day 13.jpg"
+            ]
+          },
+          {
+            "cluster_id": 17,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/5688ea99-c949-41d0-bbab-9cbf0ffb8bcd___GHLB2 Leaf 8677.JPG",
+              "Tomato___Late_blight/e20107e7-137f-400e-817f-5dc4c58e5d70___GHLB2 Leaf 8677.JPG"
+            ]
+          },
+          {
+            "cluster_id": 18,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/5f21282c-e2ef-4c4a-ace1-b5701fe7effc___GHLB2 Leaf 8999.JPG",
+              "Tomato___Late_blight/e5d707cd-077c-43af-bda9-6138e516ff51___GHLB2 Leaf 8999.JPG"
+            ]
+          },
+          {
+            "cluster_id": 19,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/861d8b00-57a4-46b0-b51a-09d102dbe119___GHLB_PS Leaf 24 Day 13.jpg",
+              "Tomato___Late_blight/d82b634e-9a19-497b-b698-aaf100d622a1___GHLB_PS Leaf 24 Day 13.jpg"
+            ]
+          },
+          {
+            "cluster_id": 20,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/98586693-fe1f-4ea0-8e27-4501b61cf09b___GHLB_PS Leaf 23.5 Day 13.jpg",
+              "Tomato___Late_blight/c1775bad-7c02-41fb-bb7d-f8df91d60ac3___GHLB_PS Leaf 23.5 Day 13.jpg"
+            ]
+          },
+          {
+            "cluster_id": 21,
+            "size": 2,
+            "classes": [
+              "Tomato___Late_blight"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Late_blight/d6e6897a-5083-4914-9903-804c5684a956___GHLB2 Leaf 102.JPG",
+              "Tomato___Late_blight/d81682aa-746b-4e07-af2b-52ebb6f4c017___GHLB2 Leaf 102.JPG"
+            ]
+          },
+          {
+            "cluster_id": 22,
+            "size": 2,
+            "classes": [
+              "Tomato___Leaf_Mold"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Leaf_Mold/76e5026d-dc54-4129-8250-573317cc91da___Crnl_L.Mold 6700.JPG",
+              "Tomato___Leaf_Mold/78cfaa28-9259-4225-8641-5dfaceab2118___Crnl_L.Mold 6690.JPG"
+            ]
+          },
+          {
+            "cluster_id": 23,
+            "size": 2,
+            "classes": [
+              "Tomato___Leaf_Mold",
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ],
+            "cross_class": true,
+            "members": [
+              "Tomato___Leaf_Mold/fcfc6758-32cd-4e18-8d56-e3ffde988921___Crnl_L.Mold 6591.JPG",
+              "Tomato___Spider_mites Two-spotted_spider_mite/20f78207-e650-4e62-8648-f660f5f1eea9___Com.G_SpM_FL 9340.JPG"
+            ]
+          },
+          {
+            "cluster_id": 24,
+            "size": 2,
+            "classes": [
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ],
+            "cross_class": true,
+            "members": [
+              "Tomato___Septoria_leaf_spot/648d66b5-7f12-4baa-beba-4938ede59013___JR_Sept.L.S 2625.JPG",
+              "Tomato___Spider_mites Two-spotted_spider_mite/646aa524-ba89-4228-bd91-16d693ff1283___Com.G_SpM_FL 8835.JPG"
+            ]
+          },
+          {
+            "cluster_id": 25,
+            "size": 2,
+            "classes": [
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Spider_mites Two-spotted_spider_mite/45d0aca4-ce49-43cb-af35-99ac8d283930___Com.G_SpM_FL 1459.JPG",
+              "Tomato___Spider_mites Two-spotted_spider_mite/e0837534-7480-4ba7-8f04-34f232f76008___Com.G_SpM_FL 8565.JPG"
+            ]
+          },
+          {
+            "cluster_id": 26,
+            "size": 2,
+            "classes": [
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Spider_mites Two-spotted_spider_mite/497393f6-55bc-4e2b-b208-fa0f54ba8c92___Com.G_SpM_FL 1420.JPG",
+              "Tomato___Spider_mites Two-spotted_spider_mite/e33fa280-f5cc-404b-a205-36966e9ceb38___Com.G_SpM_FL 8950.JPG"
+            ]
+          },
+          {
+            "cluster_id": 27,
+            "size": 2,
+            "classes": [
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Spider_mites Two-spotted_spider_mite/75c39e92-9f7a-4266-b6bb-56bb3cd48dcb___Com.G_SpM_FL 9523.JPG",
+              "Tomato___Spider_mites Two-spotted_spider_mite/82e7ae32-dee2-4e83-aeb3-aab7a4bdf04f___Com.G_SpM_FL 9263.JPG"
+            ]
+          },
+          {
+            "cluster_id": 28,
+            "size": 2,
+            "classes": [
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Spider_mites Two-spotted_spider_mite/a75666ed-91d1-4f47-bcf2-554c8a5a3fd5___Com.G_SpM_FL 9551.JPG",
+              "Tomato___Spider_mites Two-spotted_spider_mite/f7b7b4c8-1420-4ffe-ba64-97be026edeb4___Com.G_SpM_FL 8978.JPG"
+            ]
+          },
+          {
+            "cluster_id": 29,
+            "size": 2,
+            "classes": [
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Spider_mites Two-spotted_spider_mite/af0d2ecc-72f9-40ca-ad16-b3ef9419e9ec___Com.G_SpM_FL 9559.JPG",
+              "Tomato___Spider_mites Two-spotted_spider_mite/ce05bc05-0c4c-4290-903c-f46ab2ba1f53___Com.G_SpM_FL 9283.JPG"
+            ]
+          },
+          {
+            "cluster_id": 30,
+            "size": 2,
+            "classes": [
+              "Tomato___Spider_mites Two-spotted_spider_mite",
+              "Tomato___Target_Spot"
+            ],
+            "cross_class": true,
+            "members": [
+              "Tomato___Spider_mites Two-spotted_spider_mite/db678f0b-cd38-408c-9029-33296dcd568d___Com.G_SpM_FL 8522.JPG",
+              "Tomato___Target_Spot/1dcaf64c-19e6-4854-8d99-53c30dbefcef___Com.G_TgS_FL 0999.JPG"
+            ]
+          },
+          {
+            "cluster_id": 31,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/03fa456e-aa89-409f-a18c-42566f4b2882___UF.GRC_YLCV_Lab 01528.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/21a4dee8-257f-48ea-90d2-0d2402b1a88a___UF.GRC_YLCV_Lab 01524.JPG"
+            ]
+          },
+          {
+            "cluster_id": 32,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/104fc95d-88f5-4f2e-a3ea-bfcba37f6b9f___UF.GRC_YLCV_Lab 01854.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/4c773e62-28a8-4f16-a71f-7cdb1c5751e5___UF.GRC_YLCV_Lab 01855.JPG"
+            ]
+          },
+          {
+            "cluster_id": 33,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/162a2c9a-53ec-468c-bbaa-145e7acdb8db___UF.GRC_YLCV_Lab 02537.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/21401648-7356-4019-9781-516afa0ff7c4___UF.GRC_YLCV_Lab 02527.JPG"
+            ]
+          },
+          {
+            "cluster_id": 34,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/19ead445-c37c-4a22-b3fb-02510e66b553___UF.GRC_YLCV_Lab 01388.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/b379ab04-3780-4283-b388-2a038b773d79___UF.GRC_YLCV_Lab 01389.JPG"
+            ]
+          },
+          {
+            "cluster_id": 35,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/2ed63cde-c59e-45df-a38b-ee87197908bb___UF.GRC_YLCV_Lab 01623.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/7c215f7a-4aaf-4461-a727-7e4777daa562___UF.GRC_YLCV_Lab 01624.JPG"
+            ]
+          },
+          {
+            "cluster_id": 36,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/3661efa4-82dc-488c-bade-d11056803e75___UF.GRC_YLCV_Lab 01760.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/45f05974-1b81-455b-8264-539c45ca1f75___UF.GRC_YLCV_Lab 01761.JPG"
+            ]
+          },
+          {
+            "cluster_id": 37,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/37c2cc81-0d24-4030-9f76-399c29561b3f___UF.GRC_YLCV_Lab 02512.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/de775839-7363-47c7-bc42-7bff83af822a___UF.GRC_YLCV_Lab 02513.JPG"
+            ]
+          },
+          {
+            "cluster_id": 38,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/38df156b-eafd-4610-9649-67c51d016a13___UF.GRC_YLCV_Lab 01776.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/af67ecf5-473c-499e-9488-e0d349f90e9b___UF.GRC_YLCV_Lab 01777.JPG"
+            ]
+          },
+          {
+            "cluster_id": 39,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/41aad915-6a72-497f-bb47-3d73d5c2c4cf___UF.GRC_YLCV_Lab 01934.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/a9171c0c-e224-4f8b-b84f-1caba2c3c989___UF.GRC_YLCV_Lab 01935.JPG"
+            ]
+          },
+          {
+            "cluster_id": 40,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/43aae6d1-40ae-42f4-8b71-ae9351683a90___UF.GRC_YLCV_Lab 02661.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/ea824bff-58c4-402e-936c-70bc49912701___UF.GRC_YLCV_Lab 02667.JPG"
+            ]
+          },
+          {
+            "cluster_id": 41,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/4ae45072-4db3-477d-9ace-9a08ce483d46___UF.GRC_YLCV_Lab 01407.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/9836e208-f2b2-4713-b258-6faec4e0043a___UF.GRC_YLCV_Lab 01408.JPG"
+            ]
+          },
+          {
+            "cluster_id": 42,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/4bd2ccdd-172e-4314-bf8a-d04b6765b354___UF.GRC_YLCV_Lab 02469.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/b7b2732c-4481-4cbf-8dd0-8256642baf51___UF.GRC_YLCV_Lab 02455.JPG"
+            ]
+          },
+          {
+            "cluster_id": 43,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/55d128be-cc38-4493-ac46-16b931b41664___UF.GRC_YLCV_Lab 02542.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/ffb119bc-8d09-4f83-b1c5-483599a93d03___UF.GRC_YLCV_Lab 02541.JPG"
+            ]
+          },
+          {
+            "cluster_id": 44,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/61c03d35-853f-454b-8aff-7999536888a0___UF.GRC_YLCV_Lab 02448.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/b086e7d4-52fe-4779-b2a5-5927aec3e636___UF.GRC_YLCV_Lab 02437.JPG"
+            ]
+          },
+          {
+            "cluster_id": 45,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/6243f4bc-d40f-4cae-bca1-7ed1206c2d0e___UF.GRC_YLCV_Lab 02620.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/76538e40-4986-4f01-bfdd-bd3d4f0453f1___UF.GRC_YLCV_Lab 02621.JPG"
+            ]
+          },
+          {
+            "cluster_id": 46,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/68f8c73f-8682-424b-bb43-9d505c64423f___UF.GRC_YLCV_Lab 08438.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/8a92e970-1eb5-43f1-852e-2778ddde1503___UF.GRC_YLCV_Lab 08437.JPG"
+            ]
+          },
+          {
+            "cluster_id": 47,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/711f8839-09f1-4ca6-8681-57bba5be4b75___UF.GRC_YLCV_Lab 02646.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/9e962b25-a670-4e4c-bbf2-1adb5af08dfd___UF.GRC_YLCV_Lab 02648.JPG"
+            ]
+          },
+          {
+            "cluster_id": 48,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/76762a24-0c95-40b2-b861-fc743293fb7d___UF.GRC_YLCV_Lab 02094.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/8e2f397f-3ebe-4b51-964b-e5d5372e0a8b___UF.GRC_YLCV_Lab 02095.JPG"
+            ]
+          },
+          {
+            "cluster_id": 49,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/7bff3fb7-788d-414c-bf0e-92a5ce4a4757___UF.GRC_YLCV_Lab 02064.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/b89e6dce-ebc9-4eac-a0f8-19e34657f6e1___UF.GRC_YLCV_Lab 02067.JPG"
+            ]
+          },
+          {
+            "cluster_id": 50,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/86089870-b24b-4509-abc3-f6c50fd07e49___UF.GRC_YLCV_Lab 01677.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/a6d9fce3-02d6-464c-bf8e-795b78dcc7e7___UF.GRC_YLCV_Lab 01667.JPG"
+            ]
+          },
+          {
+            "cluster_id": 51,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/8ae297ec-545c-467f-89f2-910b293fb9d0___UF.GRC_YLCV_Lab 01567.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/977a0667-709d-487f-8a93-7307452ee661___UF.GRC_YLCV_Lab 01566.JPG"
+            ]
+          },
+          {
+            "cluster_id": 52,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/9dfccce4-a7a8-491c-b326-850bafbe8ff2___UF.GRC_YLCV_Lab 01640.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/a65c03a7-d1ef-4e78-931d-881d37383224___UF.GRC_YLCV_Lab 01641.JPG"
+            ]
+          },
+          {
+            "cluster_id": 53,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/a05153d6-05c7-4271-bd9e-60cbfbc8f8c7___UF.GRC_YLCV_Lab 01556.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/d6e66120-a71c-4df3-b7b2-e31bbcd83118___UF.GRC_YLCV_Lab 01557.JPG"
+            ]
+          },
+          {
+            "cluster_id": 54,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/aa8abfe6-a4c1-48f9-9349-959bb9fdd830___UF.GRC_YLCV_Lab 01492.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/cbf86900-e987-4675-b7a3-23802305f415___UF.GRC_YLCV_Lab 01493.JPG"
+            ]
+          },
+          {
+            "cluster_id": 55,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/adb5b398-73ef-481c-90da-62bad3128135___UF.GRC_YLCV_Lab 08481.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/e5b39e29-e605-41fe-98ea-ba1e47f062b8___UF.GRC_YLCV_Lab 08475.JPG"
+            ]
+          },
+          {
+            "cluster_id": 56,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/b9fee910-ba74-47a7-a83f-77d8db7391ea___UF.GRC_YLCV_Lab 03322.JPG",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus/be67f74f-648f-4ab8-9478-76be838649a8___UF.GRC_YLCV_Lab 03321.JPG"
+            ]
+          },
+          {
+            "cluster_id": 57,
+            "size": 2,
+            "classes": [
+              "Tomato___Tomato_mosaic_virus"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___Tomato_mosaic_virus/847307bc-58ab-45fc-8001-f1e07a38bc82___PSU_CG 2065.JPG",
+              "Tomato___Tomato_mosaic_virus/8e59061b-3802-4297-8724-a001efb95268___PSU_CG 2064.JPG"
+            ]
+          },
+          {
+            "cluster_id": 58,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/068e324c-faf6-40d6-8f83-578907f1cac5___GH_HL Leaf 466.1.JPG",
+              "Tomato___healthy/34c81c57-e1fa-49dd-a49d-34fe8b2385fe___GH_HL Leaf 466.1.JPG"
+            ]
+          },
+          {
+            "cluster_id": 59,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/0b330273-890c-4995-af72-cba070fc0061___GH_HL Leaf 312.JPG",
+              "Tomato___healthy/240a9583-9e6a-446d-8850-62bc23312ce9___GH_HL Leaf 312.4.JPG"
+            ]
+          },
+          {
+            "cluster_id": 60,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/0c4b06d5-4053-44fc-99b6-504934fdd3a9___GH_HL Leaf 199.1.JPG",
+              "Tomato___healthy/84991306-21f6-41fb-a723-0c7ba1dac9d3___GH_HL Leaf 199.JPG"
+            ]
+          },
+          {
+            "cluster_id": 61,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/1af0bfe1-4bcf-4b8b-be66-5d0953eb647e___GH_HL Leaf 482.2.JPG",
+              "Tomato___healthy/cfd491d6-4af5-4728-8f0e-0d330a07174a___GH_HL Leaf 482.2.JPG"
+            ]
+          },
+          {
+            "cluster_id": 62,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/2bd08574-9555-42a5-93b1-7fab8f9f8786___GH_HL Leaf 475.2.JPG",
+              "Tomato___healthy/5300bf32-485d-4978-9099-3175fb666da8___GH_HL Leaf 475.JPG"
+            ]
+          },
+          {
+            "cluster_id": 63,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/37203047-d8ba-43f7-b31e-d496c41c569c___GH_HL Leaf 389.JPG",
+              "Tomato___healthy/505465db-407b-4e0a-8110-7479dad5261c___GH_HL Leaf 389.JPG"
+            ]
+          },
+          {
+            "cluster_id": 64,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/37aad83b-7ff8-4b35-b3ed-fb8e0f54910b___GH_HL Leaf 342.1.JPG",
+              "Tomato___healthy/e786ac89-29fe-47e3-b49e-b9a9ee7edd9d___GH_HL Leaf 342.1.JPG"
+            ]
+          },
+          {
+            "cluster_id": 65,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/488feb1c-4b9f-44e7-8aa6-4103a9601f5f___GH_HL Leaf 434.JPG",
+              "Tomato___healthy/a5de43e7-fc2f-4a14-a8e6-c0f2f94c84f1___GH_HL Leaf 434.JPG"
+            ]
+          },
+          {
+            "cluster_id": 66,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/5015e0d2-a6e3-4859-aceb-78089d1b60f7___GH_HL Leaf 186.2.JPG",
+              "Tomato___healthy/a7c3088b-6aeb-4e8c-97dd-4661a4cacc38___GH_HL Leaf 186.JPG"
+            ]
+          },
+          {
+            "cluster_id": 67,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/71967e69-6356-49c1-81ce-624792b4d964___GH_HL Leaf 315.1.JPG",
+              "Tomato___healthy/9b5626b0-ea1d-45d0-bc41-c898f7253a75___GH_HL Leaf 315.2.JPG"
+            ]
+          },
+          {
+            "cluster_id": 68,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/9662364c-aaba-45e3-b907-10792d60578c___GH_HL Leaf 220.JPG",
+              "Tomato___healthy/d2ce7896-6fa4-45e6-96c5-d162da0e3e1c___GH_HL Leaf 220.JPG"
+            ]
+          },
+          {
+            "cluster_id": 69,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/ad8359a4-48b9-4469-a012-ed9b220de38e___GH_HL Leaf 285.1.JPG",
+              "Tomato___healthy/fd2fa9cc-2147-40ff-9e71-0056eb7884ed___GH_HL Leaf 285.JPG"
+            ]
+          },
+          {
+            "cluster_id": 70,
+            "size": 2,
+            "classes": [
+              "Tomato___healthy"
+            ],
+            "cross_class": false,
+            "members": [
+              "Tomato___healthy/ca4e96c1-9bf0-49fb-804f-c895905c0584___GH_HL Leaf 210.2.JPG",
+              "Tomato___healthy/d442075f-73bb-47a0-9545-9b36bca9300b___GH_HL Leaf 210.JPG"
+            ]
+          }
+        ]
+      },
+      "source_metadata": {
+        "found": true,
+        "metadata_files": [
+          "C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\plantvillage\\CITATION.cff",
+          "C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\plantvillage\\README.md",
+          "C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\plantvillage\\README_HF.md"
+        ],
+        "kaggle_metadata": null
+      }
+    },
+    "plantdoc": {
+      "found": true,
+      "resolved_root": "C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\plantdoc",
+      "discovery_notes": [],
+      "layout": "train_test_classes",
+      "total_valid_images": 2572,
+      "total_corrupt_images": 0,
+      "corrupt_files_sample": [],
+      "non_image_files_count": 0,
+      "top_resolutions": {
+        "1600x1200": 64,
+        "800x600": 58,
+        "1024x768": 56,
+        "640x480": 30,
+        "3264x2448": 25,
+        "1200x1600": 25,
+        "900x675": 22,
+        "400x300": 19,
+        "500x375": 19,
+        "1200x900": 19
+      },
+      "color_modes": {
+        "RGB": 2561,
+        "L": 1,
+        "CMYK": 5,
+        "RGBA": 5
+      },
+      "class_counts": {
+        "Apple Scab Leaf": {
+          "train": 83,
+          "test": 10
+        },
+        "Apple leaf": {
+          "train": 82,
+          "test": 9
+        },
+        "Apple rust leaf": {
+          "train": 78,
+          "test": 10
+        },
+        "Bell_pepper leaf": {
+          "train": 53,
+          "test": 8
+        },
+        "Bell_pepper leaf spot": {
+          "train": 62,
+          "test": 9
+        },
+        "Blueberry leaf": {
+          "train": 104,
+          "test": 11
+        },
+        "Cherry leaf": {
+          "train": 47,
+          "test": 10
+        },
+        "Corn Gray leaf spot": {
+          "train": 64,
+          "test": 4
+        },
+        "Corn leaf blight": {
+          "train": 179,
+          "test": 12
+        },
+        "Corn rust leaf": {
+          "train": 106,
+          "test": 10
+        },
+        "Peach leaf": {
+          "train": 102,
+          "test": 9
+        },
+        "Potato leaf early blight": {
+          "train": 108,
+          "test": 8
+        },
+        "Potato leaf late blight": {
+          "train": 97,
+          "test": 8
+        },
+        "Raspberry leaf": {
+          "train": 112,
+          "test": 7
+        },
+        "Soyabean leaf": {
+          "train": 57,
+          "test": 8
+        },
+        "Squash Powdery mildew leaf": {
+          "train": 124,
+          "test": 6
+        },
+        "Strawberry leaf": {
+          "train": 88,
+          "test": 8
+        },
+        "Tomato Early blight leaf": {
+          "train": 79,
+          "test": 9
+        },
+        "Tomato Septoria leaf spot": {
+          "train": 140,
+          "test": 11
+        },
+        "Tomato leaf": {
+          "train": 55,
+          "test": 8
+        },
+        "Tomato leaf bacterial spot": {
+          "train": 101,
+          "test": 9
+        },
+        "Tomato leaf late blight": {
+          "train": 101,
+          "test": 10
+        },
+        "Tomato leaf mosaic virus": {
+          "train": 44,
+          "test": 10
+        },
+        "Tomato leaf yellow virus": {
+          "train": 70,
+          "test": 6
+        },
+        "Tomato mold leaf": {
+          "train": 85,
+          "test": 6
+        },
+        "Tomato two spotted spider mites leaf": {
+          "train": 2
+        },
+        "grape leaf": {
+          "train": 57,
+          "test": 12
+        },
+        "grape leaf black rot": {
+          "train": 56,
+          "test": 8
+        }
+      },
+      "source_metadata": {
+        "found": true,
+        "metadata_files": [
+          "C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\plantdoc\\LICENSE.txt",
+          "C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\plantdoc\\README.md"
+        ],
+        "kaggle_metadata": null
+      }
+    },
+    "non_leaf_ood": {
+      "found": false,
+      "resolved_root": null,
+      "discovery_notes": [
+        "Configured path not found: C:\\Users\\welcome\\.gemini\\antigravity\\scratch\\smart-precision-sprayer\\data\\raw\\non_leaf"
+      ],
+      "total_valid_images": 0,
+      "source_metadata": {
+        "found": false,
+        "metadata_files": []
+      }
+    }
+  },
+  "plantdoc_mapping": {
+    "rows": [
+      {
+        "plantdoc_class": "Apple Scab Leaf",
+        "train_count": 83,
+        "test_count": 10,
+        "total_count": 93,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Apple leaf",
+        "train_count": 82,
+        "test_count": 9,
+        "total_count": 91,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Apple rust leaf",
+        "train_count": 78,
+        "test_count": 10,
+        "total_count": 88,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Bell_pepper leaf",
+        "train_count": 53,
+        "test_count": 8,
+        "total_count": 61,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Bell_pepper leaf spot",
+        "train_count": 62,
+        "test_count": 9,
+        "total_count": 71,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Blueberry leaf",
+        "train_count": 104,
+        "test_count": 11,
+        "total_count": 115,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Cherry leaf",
+        "train_count": 47,
+        "test_count": 10,
+        "total_count": 57,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Corn Gray leaf spot",
+        "train_count": 64,
+        "test_count": 4,
+        "total_count": 68,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Corn leaf blight",
+        "train_count": 179,
+        "test_count": 12,
+        "total_count": 191,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Corn rust leaf",
+        "train_count": 106,
+        "test_count": 10,
+        "total_count": 116,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Peach leaf",
+        "train_count": 102,
+        "test_count": 9,
+        "total_count": 111,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Potato leaf early blight",
+        "train_count": 108,
+        "test_count": 8,
+        "total_count": 116,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Potato leaf late blight",
+        "train_count": 97,
+        "test_count": 8,
+        "total_count": 105,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Raspberry leaf",
+        "train_count": 112,
+        "test_count": 7,
+        "total_count": 119,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Soyabean leaf",
+        "train_count": 57,
+        "test_count": 8,
+        "total_count": 65,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Squash Powdery mildew leaf",
+        "train_count": 124,
+        "test_count": 6,
+        "total_count": 130,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Strawberry leaf",
+        "train_count": 88,
+        "test_count": 8,
+        "total_count": 96,
+        "detected_crop": "other",
+        "status": "DROPPED_NON_TARGET_CROP",
+        "mapped_plantvillage_class": "",
+        "match_reason": "Crop prefix/token is not Tomato or Grape"
+      },
+      {
+        "plantdoc_class": "Tomato Early blight leaf",
+        "train_count": 79,
+        "test_count": 9,
+        "total_count": 88,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___Early_blight",
+        "match_reason": "Normalized match via 'early_blight'"
+      },
+      {
+        "plantdoc_class": "Tomato Septoria leaf spot",
+        "train_count": 140,
+        "test_count": 11,
+        "total_count": 151,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___Septoria_leaf_spot",
+        "match_reason": "Normalized match via 'septoria_spot'"
+      },
+      {
+        "plantdoc_class": "Tomato leaf",
+        "train_count": 55,
+        "test_count": 8,
+        "total_count": 63,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___healthy",
+        "match_reason": "Normalized match via 'leaf'"
+      },
+      {
+        "plantdoc_class": "Tomato leaf bacterial spot",
+        "train_count": 101,
+        "test_count": 9,
+        "total_count": 110,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___Bacterial_spot",
+        "match_reason": "Normalized match via 'bacterial_spot'"
+      },
+      {
+        "plantdoc_class": "Tomato leaf late blight",
+        "train_count": 101,
+        "test_count": 10,
+        "total_count": 111,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___Late_blight",
+        "match_reason": "Normalized match via 'late_blight'"
+      },
+      {
+        "plantdoc_class": "Tomato leaf mosaic virus",
+        "train_count": 44,
+        "test_count": 10,
+        "total_count": 54,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___Tomato_mosaic_virus",
+        "match_reason": "Normalized match via 'mosaic_virus'"
+      },
+      {
+        "plantdoc_class": "Tomato leaf yellow virus",
+        "train_count": 70,
+        "test_count": 6,
+        "total_count": 76,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "match_reason": "Normalized match via 'tomato_yellow_leaf_curl_virus'"
+      },
+      {
+        "plantdoc_class": "Tomato mold leaf",
+        "train_count": 85,
+        "test_count": 6,
+        "total_count": 91,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___Leaf_Mold",
+        "match_reason": "Normalized match via 'mold_leaf'"
+      },
+      {
+        "plantdoc_class": "Tomato two spotted spider mites leaf",
+        "train_count": 2,
+        "test_count": 0,
+        "total_count": 2,
+        "detected_crop": "tomato",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "match_reason": "Normalized match via 'two_spotted_spider_mites'"
+      },
+      {
+        "plantdoc_class": "grape leaf",
+        "train_count": 57,
+        "test_count": 12,
+        "total_count": 69,
+        "detected_crop": "grape",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Grape___healthy",
+        "match_reason": "Normalized match via 'leaf'"
+      },
+      {
+        "plantdoc_class": "grape leaf black rot",
+        "train_count": 56,
+        "test_count": 8,
+        "total_count": 64,
+        "detected_crop": "grape",
+        "status": "MATCHED",
+        "mapped_plantvillage_class": "Grape___Black_rot",
+        "match_reason": "Normalized match via 'black_rot'"
+      }
+    ],
+    "matched_tomato_classes": [
+      "Tomato___Bacterial_spot",
+      "Tomato___Early_blight",
+      "Tomato___Late_blight",
+      "Tomato___Leaf_Mold",
+      "Tomato___Septoria_leaf_spot",
+      "Tomato___Spider_mites Two-spotted_spider_mite",
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "Tomato___Tomato_mosaic_virus",
+      "Tomato___healthy"
+    ],
+    "matched_grape_classes": [
+      "Grape___Black_rot",
+      "Grape___healthy"
+    ],
+    "unmapped_target_crop_classes": [],
+    "dropped_classes": [
+      "Apple Scab Leaf",
+      "Apple leaf",
+      "Apple rust leaf",
+      "Bell_pepper leaf",
+      "Bell_pepper leaf spot",
+      "Blueberry leaf",
+      "Cherry leaf",
+      "Corn Gray leaf spot",
+      "Corn leaf blight",
+      "Corn rust leaf",
+      "Peach leaf",
+      "Potato leaf early blight",
+      "Potato leaf late blight",
+      "Raspberry leaf",
+      "Soyabean leaf",
+      "Squash Powdery mildew leaf",
+      "Strawberry leaf"
+    ],
+    "coverage_note": "Matched 9 Tomato classes and 2 Grape classes in PlantDoc."
+  }
+}

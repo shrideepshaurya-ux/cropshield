@@ -1,0 +1,20 @@
+# Runtime & cloud deployment dependencies (uses lightweight ONNX Runtime; no PyTorch needed)
+streamlit>=1.46.0
+onnxruntime>=1.17.0
+opencv-python-headless>=4.9.0
+Pillow>=10.0.0
+ImageHash>=4.3.1
+
+# Data, scientific computing & evaluation
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+scipy>=1.12.0
+matplotlib>=3.8.0
+
+# Configuration & weather API
+PyYAML>=6.0.1
+requests>=2.31.0
+
+# Testing
+pytest>=8.0.0

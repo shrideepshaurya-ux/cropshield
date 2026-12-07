@@ -1,0 +1,34 @@
+# Expected-loss decision policy configuration (Step 10)
+# IMPORTANT: All cost values below are ILLUSTRATIVE ONLY (not field-validated economic costs).
+seed: 42
+
+actions:
+  - "no_spray_monitor"
+  - "consider_intervention"
+  - "delay_and_reassess"
+  - "expert_verification"
+
+action_labels:
+  no_spray_monitor: "No spray / monitor"
+  consider_intervention: "Consider intervention"
+  delay_and_reassess: "Delay and reassess"
+  expert_verification: "Expert verification"
+
+# Illustrative baseline cost matrix (scaled relative to operational spray cost ~1.0)
+illustrative_costs:
+  spray_application_cost: 0.85             # Fixed chemical + labor + drift/resistance load per spray
+  unnecessary_spray_on_healthy: 0.65       # Additional waste penalty when spraying healthy foliage
+  unnecessary_spray_on_ood: 1.5            # Spraying an unfamiliar/OOD image
+  missed_disease_base: 4.0                 # Failing to treat active disease (scales with affected area)
+  intervention_weather_washoff_penalty: 2.2  # Applying spray during unfavorable rain/wind/heat
+  delay_reassess_on_disease: 1.15          # Short deferral cost when weather or uncertainty blocks spray
+  delay_reassess_on_healthy: 0.15          # Minor scouting overhead
+  expert_verification_cost: 1.60           # Agronomist / human review cost
+
+# Small affected-area threshold favors monitoring instead of immediate spraying
+area_thresholds:
+  monitor_below_pct: 2.0
+  min_area_multiplier: 0.18                # Small area (<2%) scales missed-disease loss toward monitoring
+
+# Cost ratio sweep: missed_disease_cost / base_spray_cost
+sweep_ratios: [1.0, 2.0, 4.0, 6.0, 8.0, 12.0]
