@@ -39,11 +39,11 @@ def test_pipeline_runs_all_demo_presets_gracefully() -> None:
 def test_cropshield_pages_assets_and_presets_load() -> None:
     ui_helpers = importlib.import_module("app.components.ui_helpers")
     i18n = importlib.import_module("app.components.i18n")
-    overview = importlib.import_module("app.pages.overview")
-    diagnostics = importlib.import_module("app.pages.diagnostics")
-    field_zones = importlib.import_module("app.pages.field_zones")
-    advisory_safety = importlib.import_module("app.pages.advisory_safety")
-    research_tab = importlib.import_module("app.pages.research_tab")
+    overview = importlib.import_module("app.views.overview")
+    diagnostics = importlib.import_module("app.views.diagnostics")
+    field_zones = importlib.import_module("app.views.field_zones")
+    advisory_safety = importlib.import_module("app.views.advisory_safety")
+    research_tab = importlib.import_module("app.views.research_tab")
     dashboard = importlib.import_module("app.dashboard")
 
     assert hasattr(dashboard, "main")

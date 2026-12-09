@@ -12,11 +12,11 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from app.components.ui_helpers import inject_global_css
-from app.pages.advisory_safety import render_advisory_safety
-from app.pages.diagnostics import render_diagnostics
-from app.pages.field_zones import render_field_zones
-from app.pages.overview import render_overview
-from app.pages.research_tab import render_research_tab
+from app.views.advisory_safety import render_advisory_safety
+from app.views.diagnostics import render_diagnostics
+from app.views.field_zones import render_field_zones
+from app.views.overview import render_overview
+from app.views.research_tab import render_research_tab
 
 
 def page_overview() -> None:
