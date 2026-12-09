@@ -14,6 +14,7 @@ import yaml
 from PIL import Image
 
 from src.advisory.lookup import lookup_advisory
+from src.calibration.conformal import load_conformal_metadata, predict_conformal_set
 from src.data.audit import resolve_repo_root
 from src.data.quality import QualityResult, check_image_bytes
 from src.decision.policy import (
@@ -24,7 +25,9 @@ from src.decision.policy import (
     load_decision_policy_config,
 )
 from src.hardware.relay_controller import RelayCommandResult, WaterRelayController
+from src.inference.explainability import compute_cam_overlay, patch_resnet_onnx_for_cam
 from src.ood.detector import check_reliability_gate
+from src.severity.field_preprocess import build_tta_views, isolate_leaf_foreground
 from src.severity.leaf_area import AffectedAreaResult, estimate_affected_leaf_area
 from src.weather.client import WeatherContext, evaluate_weather_rules, fetch_open_meteo_weather
 
@@ -55,6 +58,11 @@ class ModelPredictor:
         self.temperature: float = 1.0
         self._ort_session: Any = None
         self._torch_model: Any = None
+        self._fc_weights: np.ndarray | None = None
+        self._cam_enabled: bool = False
+        self._field_adapter_coef: np.ndarray | None = None
+        self._field_adapter_intercept: np.ndarray | None = None
+        self._field_adapter_thresholds: dict[str, float] | None = None
 
         self._load_metadata()
         self._load_weights()
@@ -70,6 +78,22 @@ class ModelPredictor:
             temp_data = json.loads(temp_path.read_text(encoding="utf-8"))
             self.temperature = float(temp_data.get("temperature", 1.0))
 
+        adapter_npz = self.repo_root / "models" / "metadata" / f"field_adapter_{self.backbone_name}.npz"
+        adapter_json = self.repo_root / "models" / "metadata" / f"field_adapter_{self.backbone_name}.json"
+        if adapter_npz.is_file() and adapter_json.is_file():
+            try:
+                npz = np.load(adapter_npz)
+                meta = json.loads(adapter_json.read_text(encoding="utf-8"))
+                self._field_adapter_coef = np.asarray(npz["coef"], dtype=np.float64)
+                self._field_adapter_intercept = np.asarray(npz["intercept"], dtype=np.float64)
+                self._field_adapter_thresholds = {
+                    k: float(v) for k, v in meta.get("thresholds", {}).items()
+                }
+            except Exception:
+                self._field_adapter_coef = None
+                self._field_adapter_intercept = None
+                self._field_adapter_thresholds = None
+
     def _load_weights(self) -> None:
         onnx_path = self.repo_root / "models" / "exported" / f"{self.backbone_name}.onnx"
         ckpt_path = self.repo_root / "models" / "checkpoints" / f"{self.backbone_name}_best.pt"
@@ -78,13 +102,24 @@ class ModelPredictor:
             try:
                 import onnxruntime as ort
 
-                self._ort_session = ort.InferenceSession(
-                    str(onnx_path), providers=["CPUExecutionProvider"]
-                )
+                raw_onnx = onnx_path.read_bytes()
+                patched_onnx, fc_w, feat_name = patch_resnet_onnx_for_cam(raw_onnx)
+                if fc_w is not None and feat_name is not None:
+                    self._ort_session = ort.InferenceSession(
+                        patched_onnx, providers=["CPUExecutionProvider"]
+                    )
+                    self._fc_weights = fc_w
+                    self._cam_enabled = True
+                else:
+                    self._ort_session = ort.InferenceSession(
+                        raw_onnx, providers=["CPUExecutionProvider"]
+                    )
                 self.backend = "onnxruntime"
                 return
             except Exception:
                 self._ort_session = None
+                self._cam_enabled = False
+                self._fc_weights = None
 
         if ckpt_path.is_file():
             try:
@@ -112,6 +147,13 @@ class ModelPredictor:
 
     def predict_logits(self, rgb: np.ndarray) -> tuple[np.ndarray, float]:
         """Run single-image forward pass in memory and return (logits_1d, latency_ms)."""
+        logits, latency_ms, _ = self.predict_logits_with_cam(rgb)
+        return logits, latency_ms
+
+    def predict_logits_with_cam(
+        self, rgb: np.ndarray
+    ) -> tuple[np.ndarray, float, np.ndarray | None]:
+        """Run single-image forward pass returning (logits_1d, latency_ms, feat_map_chw_or_None)."""
         if not self.is_ready:
             raise RuntimeError(
                 f"No trained weights found for '{self.backbone_name}'. Run Kaggle Step 4 "
@@ -120,11 +162,14 @@ class ModelPredictor:
             )
 
         tensor = preprocess_rgb_for_imagenet(rgb, image_size=self.image_size)
+        feat_map: np.ndarray | None = None
         t0 = time.perf_counter()
         if self.backend == "onnxruntime":
             input_name = self._ort_session.get_inputs()[0].name
             outputs = self._ort_session.run(None, {input_name: tensor})
             logits = np.asarray(outputs[0][0], dtype=np.float64)
+            if self._cam_enabled and len(outputs) >= 2:
+                feat_map = np.asarray(outputs[1], dtype=np.float32)
         else:
             import torch
 
@@ -132,7 +177,29 @@ class ModelPredictor:
                 out = self._torch_model(torch.from_numpy(tensor))
                 logits = out[0].cpu().numpy().astype(np.float64)
         latency_ms = (time.perf_counter() - t0) * 1000.0
-        return logits, latency_ms
+        return logits, latency_ms, feat_map
+
+    @property
+    def has_field_adapter(self) -> bool:
+        """Whether L2-normalized Indian field-adapted classification head weights are loaded."""
+        return (
+            self._field_adapter_coef is not None
+            and self._field_adapter_intercept is not None
+        )
+
+    def adapt_logits_from_feat_map(self, feat_map: np.ndarray) -> np.ndarray:
+        """Compute L2-normalized 512-d Indian field-adapted logits from pre-GAP feature map."""
+        if not self.has_field_adapter:
+            raise RuntimeError("Field adapter weights are not loaded.")
+        fmap = np.asarray(feat_map, dtype=np.float64)
+        if fmap.ndim == 4:
+            emb = fmap.mean(axis=(2, 3))[0]
+        elif fmap.ndim == 3:
+            emb = fmap.mean(axis=(1, 2))
+        else:
+            raise ValueError(f"Expected 3D or 4D feature map, got shape {fmap.shape}")
+        emb = emb / max(float(np.linalg.norm(emb)), 1e-12)
+        return emb @ self._field_adapter_coef.T + self._field_adapter_intercept
 
 
 @dataclass
@@ -150,16 +217,23 @@ class PipelineOutput:
     relay: RelayCommandResult | None = None
     latency_ms: float | None = None
     backend: str = "none"
+    cam_overlay_rgb: np.ndarray | None = None
+    cam_meta: dict[str, Any] = field(default_factory=dict)
+    conformal: dict[str, Any] = field(default_factory=dict)
+    field_preprocess_info: dict[str, Any] = field(default_factory=dict)
+    field_adapter_info: dict[str, Any] = field(default_factory=dict)
 
 
 class SprayerPipeline:
-    """Orchestrates all 10 pipeline stages cleanly in memory (uploads never saved)."""
+    """Orchestrates all pipeline stages cleanly in memory (uploads never saved)."""
 
     def __init__(
         self,
         repo_root: Path | None = None,
         backbone_name: str | None = None,
         predictor: Any | None = None,
+        serial_port: str | None = None,
+        dry_run: bool = True,
     ) -> None:
         self.repo_root = repo_root or resolve_repo_root()
         with (self.repo_root / "configs" / "calibration.yaml").open("r", encoding="utf-8") as h:
@@ -172,7 +246,11 @@ class SprayerPipeline:
 
         chosen_backbone = backbone_name or self._auto_select_backbone()
         self.predictor = predictor if predictor is not None else ModelPredictor(self.repo_root, chosen_backbone)
-        self.relay_controller = WaterRelayController(dry_run=True)
+        self.relay_controller = WaterRelayController(serial_port=serial_port, dry_run=dry_run)
+        self.conformal_meta = load_conformal_metadata(
+            self.repo_root / "models" / "metadata",
+            getattr(self.predictor, "backbone_name", chosen_backbone),
+        )
 
     def _auto_select_backbone(self) -> str:
         comp_path = self.repo_root / "models" / "metadata" / "val_model_comparison.json"
@@ -189,6 +267,10 @@ class SprayerPipeline:
         weather_data: dict[str, Any] | None = None,
         latitude: float | None = None,
         longitude: float | None = None,
+        field_mode: bool = False,
+        use_field_adapter: bool = True,
+        relay_serial_port: str | None = None,
+        relay_dry_run: bool = True,
     ) -> PipelineOutput:
         """Execute full gated pipeline from raw uploaded bytes (in memory only)."""
         q_cfg = self.cal_cfg["quality_check"]
@@ -210,6 +292,12 @@ class SprayerPipeline:
             )
         weather_ctx = evaluate_weather_rules(weather_data, self.weather_cfg_path)
 
+        active_relay = (
+            WaterRelayController(serial_port=relay_serial_port, dry_run=relay_dry_run)
+            if (relay_serial_port or not relay_dry_run)
+            else self.relay_controller
+        )
+
         # Stage 2 gate: Failed image quality -> immediate retake decision, pump OFF, no advisory
         if not quality.passed or quality.rgb_array is None:
             decision = decide_action(
@@ -223,7 +311,7 @@ class SprayerPipeline:
                 policy_cfg=self.policy_cfg,
             )
             advisory = lookup_advisory(None, abstained=True, csv_path=self.advisory_csv_path)
-            relay = self.relay_controller.evaluate_and_actuate(
+            relay = active_relay.evaluate_and_actuate(
                 action=decision.action, quality_passed=False, abstained=True
             )
             return PipelineOutput(
@@ -236,8 +324,16 @@ class SprayerPipeline:
                 backend=self.predictor.backend,
             )
 
+        # Optional wild-field background isolation (GrabCut + ExG) before severity & inference
+        model_rgb = quality.rgb_array
+        field_info: dict[str, Any] = {"applied": False, "field_mode": field_mode}
+        if field_mode:
+            iso_rgb, _mask, iso_meta = isolate_leaf_foreground(quality.rgb_array, crop_to_leaf=True)
+            model_rgb = iso_rgb
+            field_info = {**iso_meta, "field_mode": True}
+
         # Stage 6 (pre-check): Affected-area overlay runs cleanly in OpenCV
-        severity = estimate_affected_leaf_area(quality.rgb_array)
+        severity = estimate_affected_leaf_area(quality.rgb_array, suppress_nonleaf_bg=field_mode)
 
         if not self.predictor.is_ready:
             decision = DecisionResult(
@@ -250,7 +346,7 @@ class SprayerPipeline:
                 abstained=True,
             )
             advisory = lookup_advisory(None, abstained=True, csv_path=self.advisory_csv_path)
-            relay = self.relay_controller.evaluate_and_actuate(
+            relay = active_relay.evaluate_and_actuate(
                 action=decision.action, quality_passed=True, abstained=True
             )
             return PipelineOutput(
@@ -262,24 +358,106 @@ class SprayerPipeline:
                 advisory=advisory,
                 relay=relay,
                 backend=self.predictor.backend,
+                field_preprocess_info=field_info,
             )
 
-        # Stages 3, 4, 5: Predict logits, temperature scale, check reliability & OOD gate
-        logits, latency_ms = self.predictor.predict_logits(quality.rgb_array)
+        # Stages 3, 4, 5: Predict logits (+ optional 4-crop TTA in field mode, pre-GAP CAM, & 512-d field adapter)
+        feat_map: np.ndarray | None = None
+        adapter_available = bool(getattr(self.predictor, "has_field_adapter", False))
+        adapter_applied = False
+        adapted_view_logits: list[np.ndarray] = []
+
+        if hasattr(self.predictor, "predict_logits_with_cam"):
+            if field_mode:
+                tta_views = build_tta_views(model_rgb)
+                view_logits = []
+                total_ms = 0.0
+                for idx, v_img in enumerate(tta_views):
+                    l_v, ms_v, fmap_v = self.predictor.predict_logits_with_cam(v_img)
+                    view_logits.append(l_v)
+                    total_ms += ms_v
+                    if idx == 0:
+                        feat_map = fmap_v
+                    if use_field_adapter and adapter_available and fmap_v is not None:
+                        adapted_view_logits.append(self.predictor.adapt_logits_from_feat_map(fmap_v))
+                raw_logits = np.mean(np.stack(view_logits, axis=0), axis=0)
+                latency_ms = total_ms
+            else:
+                raw_logits, latency_ms, feat_map = self.predictor.predict_logits_with_cam(model_rgb)
+                if use_field_adapter and adapter_available and feat_map is not None:
+                    adapted_view_logits.append(self.predictor.adapt_logits_from_feat_map(feat_map))
+        else:
+            raw_logits, latency_ms = self.predictor.predict_logits(model_rgb)
+
         gate_cfg = self.cal_cfg["reliability_gate"]
-        reliability = check_reliability_gate(
-            logits_1d=logits,
+        base_rel = check_reliability_gate(
+            logits_1d=raw_logits,
             temperature=self.predictor.temperature,
             max_normalized_entropy=float(gate_cfg.get("max_normalized_entropy", 0.45)),
             min_confidence=float(gate_cfg.get("min_confidence", 0.55)),
             max_ood_energy=float(gate_cfg.get("max_ood_energy", -3.0)),
         )
+        base_probs = base_rel["probs"]
+        base_top_idx = int(np.argmax(base_probs))
+
+        if use_field_adapter and adapted_view_logits:
+            logits = np.mean(np.stack(adapted_view_logits, axis=0), axis=0)
+            adapter_applied = True
+            a_thr = getattr(self.predictor, "_field_adapter_thresholds", None) or {}
+            reliability = check_reliability_gate(
+                logits_1d=logits,
+                temperature=1.0,
+                max_normalized_entropy=float(a_thr.get("max_normalized_entropy", 0.28)),
+                min_confidence=float(a_thr.get("min_confidence", 0.80)),
+                max_ood_energy=float(a_thr.get("max_ood_energy", -4.8)),
+            )
+        else:
+            logits = raw_logits
+            reliability = base_rel
+
+        field_adapter_info = {
+            "requested": bool(use_field_adapter),
+            "available": adapter_available,
+            "applied": adapter_applied,
+            "baseline_class": self.predictor.classes[base_top_idx],
+            "baseline_confidence": float(base_probs[base_top_idx]),
+            "baseline_reliable": bool(base_rel["reliable"]),
+        }
+
         probs = reliability["probs"]
         order = np.argsort(probs)[::-1][:3]
         top_preds = [
             {"class_name": self.predictor.classes[int(i)], "probability": float(probs[int(i)])}
             for i in order
         ]
+
+        # Build exact Grad-CAM visual overlay for top predicted class when available
+        cam_overlay_rgb: np.ndarray | None = None
+        cam_meta: dict[str, Any] = {}
+        fc_w = (
+            getattr(self.predictor, "_field_adapter_coef", None)
+            if adapter_applied
+            else getattr(self.predictor, "_fc_weights", None)
+        )
+        if feat_map is not None and fc_w is not None and len(order) > 0:
+            try:
+                cam_overlay_rgb, _cam_raw, cam_meta = compute_cam_overlay(
+                    model_rgb, feat_map, fc_w, int(order[0])
+                )
+            except Exception:
+                cam_overlay_rgb = None
+                cam_meta = {}
+
+        # Compute Split Conformal Prediction Set (guarantee >= 95% empirical coverage)
+        conformal_info: dict[str, Any] = {}
+        if self.conformal_meta and "conformal_fit" in self.conformal_meta:
+            c_fit = self.conformal_meta["conformal_fit"]
+            conformal_info = predict_conformal_set(
+                probs_1d=probs,
+                class_names=self.predictor.classes,
+                prob_cutoff=float(c_fit["prob_cutoff"]),
+            )
+            conformal_info["target_coverage"] = float(c_fit.get("target_coverage", 0.95))
 
         abstained = bool(reliability["abstain"])
         top_class = top_preds[0]["class_name"] if (not abstained and top_preds) else None
@@ -303,7 +481,7 @@ class SprayerPipeline:
         )
 
         # Stage 10: Hardware relay safety gate
-        relay = self.relay_controller.evaluate_and_actuate(
+        relay = active_relay.evaluate_and_actuate(
             action=decision.action, quality_passed=True, abstained=abstained
         )
 
@@ -319,4 +497,9 @@ class SprayerPipeline:
             relay=relay,
             latency_ms=round(latency_ms, 2),
             backend=self.predictor.backend,
+            cam_overlay_rgb=cam_overlay_rgb,
+            cam_meta=cam_meta,
+            conformal=conformal_info,
+            field_preprocess_info=field_info,
+            field_adapter_info=field_adapter_info,
         )

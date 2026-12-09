@@ -1,0 +1,19 @@
+{
+  "dataset": "PlantDoc matched (zero-shot field shift)",
+  "num_images": 879,
+  "backbone": "resnet18.onnx",
+  "modes": {
+    "baseline_standard_resize": {
+      "accuracy": 0.2844
+    },
+    "raw_4crop_tta": {
+      "accuracy": 0.2947
+    },
+    "exg_grabcut_leaf_isolation": {
+      "accuracy": 0.3106
+    },
+    "field_mode_isolation_plus_4tta": {
+      "accuracy": 0.3254
+    }
+  }
+}

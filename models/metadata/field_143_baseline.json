@@ -1,0 +1,3460 @@
+{
+  "num_images": 143,
+  "quality_passed_count": 143,
+  "normal_actions": {
+    "Expert verification": 131,
+    "Consider intervention": 12
+  },
+  "field_mode_actions": {
+    "Expert verification": 57,
+    "Consider intervention": 86
+  },
+  "normal_mean_hsv_pct": 81.27,
+  "field_mode_mean_hsv_pct": 50.95,
+  "normal_top_classes": {
+    "Tomato___Late_blight": 123,
+    "Tomato___Early_blight": 8,
+    "Grape___Esca_(Black_Measles)": 4,
+    "Tomato___Septoria_leaf_spot": 3,
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2,
+    "Tomato___Spider_mites Two-spotted_spider_mite": 1
+  },
+  "field_mode_top_classes": {
+    "Tomato___Late_blight": 139,
+    "Tomato___Early_blight": 4
+  },
+  "records": [
+    {
+      "file": "img 3.jpeg",
+      "quality_passed": true,
+      "sharpness": 370.7,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9941,
+        "ood_energy": -7.974,
+        "hsv_area_pct": 44.25
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9957,
+        "ood_energy": -7.69,
+        "hsv_area_pct": 44.25,
+        "kept_fg_pct": null
+      }
+    },
+    {
+      "file": "img1.jpeg",
+      "quality_passed": true,
+      "sharpness": 515.98,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "top_prob": 0.8174,
+        "ood_energy": -5.614,
+        "hsv_area_pct": 53.8
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6674,
+        "ood_energy": -6.271,
+        "hsv_area_pct": 53.8,
+        "kept_fg_pct": null
+      }
+    },
+    {
+      "file": "img10.jpeg",
+      "quality_passed": true,
+      "sharpness": 8046.1,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "top_prob": 0.7138,
+        "ood_energy": -2.785,
+        "hsv_area_pct": 82.13
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6817,
+        "ood_energy": -2.925,
+        "hsv_area_pct": 78.86,
+        "kept_fg_pct": 84.03
+      }
+    },
+    {
+      "file": "img100.jpeg",
+      "quality_passed": true,
+      "sharpness": 4127.75,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9921,
+        "ood_energy": -7.018,
+        "hsv_area_pct": 84.14
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9892,
+        "ood_energy": -11.48,
+        "hsv_area_pct": 54.65,
+        "kept_fg_pct": 22.29
+      }
+    },
+    {
+      "file": "img101.jpeg",
+      "quality_passed": true,
+      "sharpness": 2224.63,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6501,
+        "ood_energy": -3.372,
+        "hsv_area_pct": 83.13
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -14.238,
+        "hsv_area_pct": 49.43,
+        "kept_fg_pct": 17.46
+      }
+    },
+    {
+      "file": "img103.jpeg",
+      "quality_passed": true,
+      "sharpness": 2713.26,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9988,
+        "ood_energy": -7.722,
+        "hsv_area_pct": 84.35
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9996,
+        "ood_energy": -10.37,
+        "hsv_area_pct": 53.08,
+        "kept_fg_pct": 26.61
+      }
+    },
+    {
+      "file": "img104.jpeg",
+      "quality_passed": true,
+      "sharpness": 1844.84,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9583,
+        "ood_energy": -3.998,
+        "hsv_area_pct": 81.61
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -9.633,
+        "hsv_area_pct": 43.7,
+        "kept_fg_pct": 28.48
+      }
+    },
+    {
+      "file": "img105.jpeg",
+      "quality_passed": true,
+      "sharpness": 1135.12,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5745,
+        "ood_energy": -4.669,
+        "hsv_area_pct": 81.13
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8851,
+        "ood_energy": -6.049,
+        "hsv_area_pct": 50.2,
+        "kept_fg_pct": 36.87
+      }
+    },
+    {
+      "file": "img106.jpeg",
+      "quality_passed": true,
+      "sharpness": 1302.28,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.973,
+        "ood_energy": -6.981,
+        "hsv_area_pct": 80.54
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9895,
+        "ood_energy": -6.815,
+        "hsv_area_pct": 29.1,
+        "kept_fg_pct": 28.24
+      }
+    },
+    {
+      "file": "img107.jpeg",
+      "quality_passed": true,
+      "sharpness": 2102.84,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9961,
+        "ood_energy": -7.724,
+        "hsv_area_pct": 83.46
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -12.881,
+        "hsv_area_pct": 52.98,
+        "kept_fg_pct": 27.74
+      }
+    },
+    {
+      "file": "img108.jpeg",
+      "quality_passed": true,
+      "sharpness": 2781.01,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9613,
+        "ood_energy": -4.757,
+        "hsv_area_pct": 82.33
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9963,
+        "ood_energy": -8.244,
+        "hsv_area_pct": 63.77,
+        "kept_fg_pct": 40.76
+      }
+    },
+    {
+      "file": "img109.jpeg",
+      "quality_passed": true,
+      "sharpness": 1380.35,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8509,
+        "ood_energy": -6.262,
+        "hsv_area_pct": 86.98
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9994,
+        "ood_energy": -10.619,
+        "hsv_area_pct": 36.44,
+        "kept_fg_pct": 16.32
+      }
+    },
+    {
+      "file": "img11.jpeg",
+      "quality_passed": true,
+      "sharpness": 289.82,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.8403,
+        "ood_energy": -3.317,
+        "hsv_area_pct": 67.84
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.7084,
+        "ood_energy": -3.702,
+        "hsv_area_pct": 64.18,
+        "kept_fg_pct": 83.37
+      }
+    },
+    {
+      "file": "img110.jpeg",
+      "quality_passed": true,
+      "sharpness": 1495.12,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7965,
+        "ood_energy": -4.101,
+        "hsv_area_pct": 86.09
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -11.554,
+        "hsv_area_pct": 27.49,
+        "kept_fg_pct": 11.99
+      }
+    },
+    {
+      "file": "img111.jpeg",
+      "quality_passed": true,
+      "sharpness": 4527.71,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9949,
+        "ood_energy": -6.667,
+        "hsv_area_pct": 87.31
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.994,
+        "ood_energy": -8.15,
+        "hsv_area_pct": 56.53,
+        "kept_fg_pct": 13.57
+      }
+    },
+    {
+      "file": "img112.jpeg",
+      "quality_passed": true,
+      "sharpness": 1209.07,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.9515,
+        "ood_energy": -5.819,
+        "hsv_area_pct": 77.48
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9728,
+        "ood_energy": -7.713,
+        "hsv_area_pct": 62.47,
+        "kept_fg_pct": 53.68
+      }
+    },
+    {
+      "file": "img113.jpeg",
+      "quality_passed": true,
+      "sharpness": 2515.92,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9539,
+        "ood_energy": -4.006,
+        "hsv_area_pct": 89.38
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -11.207,
+        "hsv_area_pct": 70.68,
+        "kept_fg_pct": 23.72
+      }
+    },
+    {
+      "file": "img114.jpeg",
+      "quality_passed": true,
+      "sharpness": 2196.03,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9288,
+        "ood_energy": -4.115,
+        "hsv_area_pct": 85.66
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -12.356,
+        "hsv_area_pct": 59.75,
+        "kept_fg_pct": 26.33
+      }
+    },
+    {
+      "file": "img115.jpeg",
+      "quality_passed": true,
+      "sharpness": 4013.85,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9852,
+        "ood_energy": -4.677,
+        "hsv_area_pct": 85.47
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9986,
+        "ood_energy": -9.222,
+        "hsv_area_pct": 54.87,
+        "kept_fg_pct": 31.04
+      }
+    },
+    {
+      "file": "img116.jpeg",
+      "quality_passed": true,
+      "sharpness": 991.0,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.45,
+        "ood_energy": -3.834,
+        "hsv_area_pct": 82.13
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6538,
+        "ood_energy": -7.901,
+        "hsv_area_pct": 48.92,
+        "kept_fg_pct": 41.26
+      }
+    },
+    {
+      "file": "img117.jpeg",
+      "quality_passed": true,
+      "sharpness": 1465.9,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8562,
+        "ood_energy": -5.383,
+        "hsv_area_pct": 84.45
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -14.357,
+        "hsv_area_pct": 32.04,
+        "kept_fg_pct": 21.58
+      }
+    },
+    {
+      "file": "img118.jpeg",
+      "quality_passed": true,
+      "sharpness": 627.78,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.9356,
+        "ood_energy": -6.895,
+        "hsv_area_pct": 78.65
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9351,
+        "ood_energy": -6.575,
+        "hsv_area_pct": 39.77,
+        "kept_fg_pct": 34.21
+      }
+    },
+    {
+      "file": "img119.jpeg",
+      "quality_passed": true,
+      "sharpness": 2295.16,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9945,
+        "ood_energy": -6.381,
+        "hsv_area_pct": 84.56
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -12.94,
+        "hsv_area_pct": 37.46,
+        "kept_fg_pct": 22.94
+      }
+    },
+    {
+      "file": "img12.jpeg",
+      "quality_passed": true,
+      "sharpness": 1113.61,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5906,
+        "ood_energy": -2.289,
+        "hsv_area_pct": 79.36
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9866,
+        "ood_energy": -4.754,
+        "hsv_area_pct": 76.33,
+        "kept_fg_pct": 84.13
+      }
+    },
+    {
+      "file": "img120.jpeg",
+      "quality_passed": true,
+      "sharpness": 500.59,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5553,
+        "ood_energy": -2.904,
+        "hsv_area_pct": 76.03
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9484,
+        "ood_energy": -5.648,
+        "hsv_area_pct": 37.62,
+        "kept_fg_pct": 36.56
+      }
+    },
+    {
+      "file": "img121.jpeg",
+      "quality_passed": true,
+      "sharpness": 1691.45,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6038,
+        "ood_energy": -4.307,
+        "hsv_area_pct": 81.7
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.987,
+        "ood_energy": -10.519,
+        "hsv_area_pct": 42.14,
+        "kept_fg_pct": 20.41
+      }
+    },
+    {
+      "file": "img122.jpeg",
+      "quality_passed": true,
+      "sharpness": 3761.56,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Septoria_leaf_spot",
+        "top_prob": 0.4929,
+        "ood_energy": -1.741,
+        "hsv_area_pct": 81.9
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9742,
+        "ood_energy": -7.814,
+        "hsv_area_pct": 37.6,
+        "kept_fg_pct": 20.99
+      }
+    },
+    {
+      "file": "img123.jpeg",
+      "quality_passed": true,
+      "sharpness": 1255.14,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5399,
+        "ood_energy": -2.295,
+        "hsv_area_pct": 81.87
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9995,
+        "ood_energy": -7.577,
+        "hsv_area_pct": 53.57,
+        "kept_fg_pct": 33.02
+      }
+    },
+    {
+      "file": "img124.jpeg",
+      "quality_passed": true,
+      "sharpness": 1913.24,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.92,
+        "ood_energy": -5.539,
+        "hsv_area_pct": 85.0
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -9.788,
+        "hsv_area_pct": 51.29,
+        "kept_fg_pct": 20.21
+      }
+    },
+    {
+      "file": "img125.jpeg",
+      "quality_passed": true,
+      "sharpness": 593.74,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "top_prob": 0.5145,
+        "ood_energy": -2.442,
+        "hsv_area_pct": 75.42
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.929,
+        "ood_energy": -2.574,
+        "hsv_area_pct": 32.37,
+        "kept_fg_pct": 36.88
+      }
+    },
+    {
+      "file": "img126.jpeg",
+      "quality_passed": true,
+      "sharpness": 791.67,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9598,
+        "ood_energy": -4.086,
+        "hsv_area_pct": 77.23
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9915,
+        "ood_energy": -5.386,
+        "hsv_area_pct": 42.42,
+        "kept_fg_pct": 26.52
+      }
+    },
+    {
+      "file": "img127.jpeg",
+      "quality_passed": true,
+      "sharpness": 961.64,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9543,
+        "ood_energy": -3.325,
+        "hsv_area_pct": 69.77
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9751,
+        "ood_energy": -4.493,
+        "hsv_area_pct": 31.01,
+        "kept_fg_pct": 33.82
+      }
+    },
+    {
+      "file": "img128.jpeg",
+      "quality_passed": true,
+      "sharpness": 1037.15,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7791,
+        "ood_energy": -3.991,
+        "hsv_area_pct": 81.3
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5221,
+        "ood_energy": -4.726,
+        "hsv_area_pct": 48.46,
+        "kept_fg_pct": 36.44
+      }
+    },
+    {
+      "file": "img129.jpeg",
+      "quality_passed": true,
+      "sharpness": 536.85,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5514,
+        "ood_energy": -2.72,
+        "hsv_area_pct": 79.5
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9962,
+        "ood_energy": -7.813,
+        "hsv_area_pct": 38.06,
+        "kept_fg_pct": 29.76
+      }
+    },
+    {
+      "file": "img13.jpeg",
+      "quality_passed": true,
+      "sharpness": 177.88,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.9996,
+        "ood_energy": -12.283,
+        "hsv_area_pct": 36.75
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.7335,
+        "ood_energy": -5.8,
+        "hsv_area_pct": 6.6,
+        "kept_fg_pct": 66.7
+      }
+    },
+    {
+      "file": "img130.jpeg",
+      "quality_passed": true,
+      "sharpness": 714.52,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.6701,
+        "ood_energy": -3.783,
+        "hsv_area_pct": 80.03
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9989,
+        "ood_energy": -7.476,
+        "hsv_area_pct": 54.73,
+        "kept_fg_pct": 33.67
+      }
+    },
+    {
+      "file": "img131.jpeg",
+      "quality_passed": true,
+      "sharpness": 1224.23,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9636,
+        "ood_energy": -4.474,
+        "hsv_area_pct": 75.25
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9974,
+        "ood_energy": -8.352,
+        "hsv_area_pct": 50.86,
+        "kept_fg_pct": 50.29
+      }
+    },
+    {
+      "file": "img132.jpeg",
+      "quality_passed": true,
+      "sharpness": 814.09,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7043,
+        "ood_energy": -3.338,
+        "hsv_area_pct": 86.63
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -11.789,
+        "hsv_area_pct": 24.54,
+        "kept_fg_pct": 11.12
+      }
+    },
+    {
+      "file": "img133.jpeg",
+      "quality_passed": true,
+      "sharpness": 2520.11,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6476,
+        "ood_energy": -3.181,
+        "hsv_area_pct": 81.25
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9962,
+        "ood_energy": -5.379,
+        "hsv_area_pct": 48.2,
+        "kept_fg_pct": 28.83
+      }
+    },
+    {
+      "file": "img134.jpeg",
+      "quality_passed": true,
+      "sharpness": 1882.39,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7226,
+        "ood_energy": -2.396,
+        "hsv_area_pct": 81.92
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -10.143,
+        "hsv_area_pct": 27.88,
+        "kept_fg_pct": 23.43
+      }
+    },
+    {
+      "file": "img135.jpeg",
+      "quality_passed": true,
+      "sharpness": 1028.37,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9359,
+        "ood_energy": -5.876,
+        "hsv_area_pct": 83.9
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9988,
+        "ood_energy": -10.137,
+        "hsv_area_pct": 72.23,
+        "kept_fg_pct": 40.17
+      }
+    },
+    {
+      "file": "img136.jpeg",
+      "quality_passed": true,
+      "sharpness": 1920.4,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9319,
+        "ood_energy": -4.1,
+        "hsv_area_pct": 83.94
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8353,
+        "ood_energy": -7.545,
+        "hsv_area_pct": 54.74,
+        "kept_fg_pct": 32.52
+      }
+    },
+    {
+      "file": "img137.jpeg",
+      "quality_passed": true,
+      "sharpness": 3045.94,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8498,
+        "ood_energy": -5.372,
+        "hsv_area_pct": 85.14
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.999,
+        "ood_energy": -12.76,
+        "hsv_area_pct": 42.73,
+        "kept_fg_pct": 18.09
+      }
+    },
+    {
+      "file": "img138.jpeg",
+      "quality_passed": true,
+      "sharpness": 828.72,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.5263,
+        "ood_energy": -3.988,
+        "hsv_area_pct": 87.52
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9997,
+        "ood_energy": -8.326,
+        "hsv_area_pct": 6.23,
+        "kept_fg_pct": 8.93
+      }
+    },
+    {
+      "file": "img139.jpeg",
+      "quality_passed": true,
+      "sharpness": 581.09,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7957,
+        "ood_energy": -3.741,
+        "hsv_area_pct": 75.42
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9955,
+        "ood_energy": -8.512,
+        "hsv_area_pct": 46.11,
+        "kept_fg_pct": 37.78
+      }
+    },
+    {
+      "file": "img14.jpeg",
+      "quality_passed": true,
+      "sharpness": 5987.82,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9807,
+        "ood_energy": -4.907,
+        "hsv_area_pct": 85.23
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -13.05,
+        "hsv_area_pct": 75.31,
+        "kept_fg_pct": 43.73
+      }
+    },
+    {
+      "file": "img140.jpeg",
+      "quality_passed": true,
+      "sharpness": 1324.49,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___healthy",
+        "top_prob": 0.835,
+        "ood_energy": -3.013,
+        "hsv_area_pct": 69.39
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -10.078,
+        "hsv_area_pct": 41.39,
+        "kept_fg_pct": 28.41
+      }
+    },
+    {
+      "file": "img141.jpeg",
+      "quality_passed": true,
+      "sharpness": 1241.32,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Grape___Esca_(Black_Measles)",
+        "top_prob": 0.4252,
+        "ood_energy": -1.61,
+        "hsv_area_pct": 77.62
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -9.614,
+        "hsv_area_pct": 41.86,
+        "kept_fg_pct": 27.11
+      }
+    },
+    {
+      "file": "img142.jpeg",
+      "quality_passed": true,
+      "sharpness": 732.4,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6818,
+        "ood_energy": -3.086,
+        "hsv_area_pct": 81.32
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -8.416,
+        "hsv_area_pct": 16.86,
+        "kept_fg_pct": 10.41
+      }
+    },
+    {
+      "file": "img143.jpeg",
+      "quality_passed": true,
+      "sharpness": 1431.99,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Septoria_leaf_spot",
+        "top_prob": 0.8305,
+        "ood_energy": -3.696,
+        "hsv_area_pct": 78.37
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9958,
+        "ood_energy": -6.677,
+        "hsv_area_pct": 12.35,
+        "kept_fg_pct": 13.33
+      }
+    },
+    {
+      "file": "img144.jpeg",
+      "quality_passed": true,
+      "sharpness": 6594.32,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Septoria_leaf_spot",
+        "top_prob": 0.4717,
+        "ood_energy": -2.779,
+        "hsv_area_pct": 83.2
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9997,
+        "ood_energy": -8.734,
+        "hsv_area_pct": 56.14,
+        "kept_fg_pct": 12.09
+      }
+    },
+    {
+      "file": "img145.jpeg",
+      "quality_passed": true,
+      "sharpness": 1185.37,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Grape___Esca_(Black_Measles)",
+        "top_prob": 0.8179,
+        "ood_energy": -3.664,
+        "hsv_area_pct": 73.78
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9996,
+        "ood_energy": -7.833,
+        "hsv_area_pct": 12.55,
+        "kept_fg_pct": 22.74
+      }
+    },
+    {
+      "file": "img15.jpeg",
+      "quality_passed": true,
+      "sharpness": 5993.7,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.97,
+        "ood_energy": -6.313,
+        "hsv_area_pct": 86.19
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9989,
+        "ood_energy": -11.28,
+        "hsv_area_pct": 45.86,
+        "kept_fg_pct": 18.84
+      }
+    },
+    {
+      "file": "img16.jpeg",
+      "quality_passed": true,
+      "sharpness": 2406.88,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9076,
+        "ood_energy": -5.027,
+        "hsv_area_pct": 84.62
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9875,
+        "ood_energy": -8.943,
+        "hsv_area_pct": 65.26,
+        "kept_fg_pct": 42.17
+      }
+    },
+    {
+      "file": "img17.jpeg",
+      "quality_passed": true,
+      "sharpness": 2001.83,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9895,
+        "ood_energy": -6.793,
+        "hsv_area_pct": 85.83
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -12.864,
+        "hsv_area_pct": 68.79,
+        "kept_fg_pct": 47.31
+      }
+    },
+    {
+      "file": "img18.jpeg",
+      "quality_passed": true,
+      "sharpness": 6484.92,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9124,
+        "ood_energy": -4.116,
+        "hsv_area_pct": 85.53
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.992,
+        "ood_energy": -7.46,
+        "hsv_area_pct": 46.93,
+        "kept_fg_pct": 28.05
+      }
+    },
+    {
+      "file": "img19.jpeg",
+      "quality_passed": true,
+      "sharpness": 6013.09,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9873,
+        "ood_energy": -5.81,
+        "hsv_area_pct": 87.4
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -12.291,
+        "hsv_area_pct": 72.99,
+        "kept_fg_pct": 34.46
+      }
+    },
+    {
+      "file": "img2.jpeg",
+      "quality_passed": true,
+      "sharpness": 254.26,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.897,
+        "ood_energy": -5.454,
+        "hsv_area_pct": 26.11
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9973,
+        "ood_energy": -6.94,
+        "hsv_area_pct": 20.38,
+        "kept_fg_pct": 92.7
+      }
+    },
+    {
+      "file": "img20.jpeg",
+      "quality_passed": true,
+      "sharpness": 7516.61,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9988,
+        "ood_energy": -8.121,
+        "hsv_area_pct": 84.47
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9983,
+        "ood_energy": -13.993,
+        "hsv_area_pct": 48.35,
+        "kept_fg_pct": 20.76
+      }
+    },
+    {
+      "file": "img21.jpeg",
+      "quality_passed": true,
+      "sharpness": 3958.81,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8483,
+        "ood_energy": -3.852,
+        "hsv_area_pct": 84.96
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -10.119,
+        "hsv_area_pct": 36.92,
+        "kept_fg_pct": 19.94
+      }
+    },
+    {
+      "file": "img22.jpeg",
+      "quality_passed": true,
+      "sharpness": 6946.05,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9355,
+        "ood_energy": -5.026,
+        "hsv_area_pct": 86.82
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -11.806,
+        "hsv_area_pct": 56.15,
+        "kept_fg_pct": 28.24
+      }
+    },
+    {
+      "file": "img23.jpeg",
+      "quality_passed": true,
+      "sharpness": 8485.22,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9984,
+        "ood_energy": -7.603,
+        "hsv_area_pct": 88.61
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -13.041,
+        "hsv_area_pct": 73.6,
+        "kept_fg_pct": 30.91
+      }
+    },
+    {
+      "file": "img24.jpeg",
+      "quality_passed": true,
+      "sharpness": 8734.12,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9997,
+        "ood_energy": -9.313,
+        "hsv_area_pct": 76.72
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -12.322,
+        "hsv_area_pct": 58.92,
+        "kept_fg_pct": 39.18
+      }
+    },
+    {
+      "file": "img25.jpeg",
+      "quality_passed": true,
+      "sharpness": 10365.34,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -8.763,
+        "hsv_area_pct": 84.93
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -12.261,
+        "hsv_area_pct": 57.17,
+        "kept_fg_pct": 27.98
+      }
+    },
+    {
+      "file": "img26.jpeg",
+      "quality_passed": true,
+      "sharpness": 10187.28,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9997,
+        "ood_energy": -8.814,
+        "hsv_area_pct": 84.84
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -15.759,
+        "hsv_area_pct": 63.87,
+        "kept_fg_pct": 32.85
+      }
+    },
+    {
+      "file": "img27.jpeg",
+      "quality_passed": true,
+      "sharpness": 9101.01,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.999,
+        "ood_energy": -7.435,
+        "hsv_area_pct": 75.65
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -12.672,
+        "hsv_area_pct": 52.16,
+        "kept_fg_pct": 40.66
+      }
+    },
+    {
+      "file": "img28.jpeg",
+      "quality_passed": true,
+      "sharpness": 5132.62,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9997,
+        "ood_energy": -8.754,
+        "hsv_area_pct": 91.02
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -15.768,
+        "hsv_area_pct": 56.74,
+        "kept_fg_pct": 12.81
+      }
+    },
+    {
+      "file": "img29.jpeg",
+      "quality_passed": true,
+      "sharpness": 4041.38,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.999,
+        "ood_energy": -9.06,
+        "hsv_area_pct": 86.74
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -12.301,
+        "hsv_area_pct": 68.29,
+        "kept_fg_pct": 38.47
+      }
+    },
+    {
+      "file": "img30.jpeg",
+      "quality_passed": true,
+      "sharpness": 4942.42,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9861,
+        "ood_energy": -5.996,
+        "hsv_area_pct": 81.72
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9952,
+        "ood_energy": -10.278,
+        "hsv_area_pct": 69.97,
+        "kept_fg_pct": 32.53
+      }
+    },
+    {
+      "file": "img31.jpeg",
+      "quality_passed": true,
+      "sharpness": 6849.65,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9734,
+        "ood_energy": -5.759,
+        "hsv_area_pct": 82.59
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -12.469,
+        "hsv_area_pct": 63.54,
+        "kept_fg_pct": 32.2
+      }
+    },
+    {
+      "file": "img32.jpeg",
+      "quality_passed": true,
+      "sharpness": 4053.23,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9853,
+        "ood_energy": -6.281,
+        "hsv_area_pct": 82.88
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9994,
+        "ood_energy": -10.161,
+        "hsv_area_pct": 69.89,
+        "kept_fg_pct": 45.25
+      }
+    },
+    {
+      "file": "img33.jpeg",
+      "quality_passed": true,
+      "sharpness": 4690.31,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9933,
+        "ood_energy": -7.051,
+        "hsv_area_pct": 83.92
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.999,
+        "ood_energy": -8.928,
+        "hsv_area_pct": 75.96,
+        "kept_fg_pct": 60.7
+      }
+    },
+    {
+      "file": "img34.jpeg",
+      "quality_passed": true,
+      "sharpness": 5998.09,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9968,
+        "ood_energy": -8.483,
+        "hsv_area_pct": 84.0
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -14.044,
+        "hsv_area_pct": 75.7,
+        "kept_fg_pct": 47.39
+      }
+    },
+    {
+      "file": "img35.jpeg",
+      "quality_passed": true,
+      "sharpness": 5588.61,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9989,
+        "ood_energy": -8.534,
+        "hsv_area_pct": 84.1
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9989,
+        "ood_energy": -12.773,
+        "hsv_area_pct": 70.14,
+        "kept_fg_pct": 39.37
+      }
+    },
+    {
+      "file": "img37.jpeg",
+      "quality_passed": true,
+      "sharpness": 6064.16,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9966,
+        "ood_energy": -6.621,
+        "hsv_area_pct": 85.46
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -14.321,
+        "hsv_area_pct": 76.17,
+        "kept_fg_pct": 23.93
+      }
+    },
+    {
+      "file": "img38.jpeg",
+      "quality_passed": true,
+      "sharpness": 6805.74,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7896,
+        "ood_energy": -4.356,
+        "hsv_area_pct": 83.96
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9988,
+        "ood_energy": -12.057,
+        "hsv_area_pct": 76.09,
+        "kept_fg_pct": 29.25
+      }
+    },
+    {
+      "file": "img39.jpeg",
+      "quality_passed": true,
+      "sharpness": 4858.11,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9921,
+        "ood_energy": -6.91,
+        "hsv_area_pct": 86.44
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -13.23,
+        "hsv_area_pct": 67.36,
+        "kept_fg_pct": 30.16
+      }
+    },
+    {
+      "file": "img4.jpeg",
+      "quality_passed": true,
+      "sharpness": 190.87,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9919,
+        "ood_energy": -7.153,
+        "hsv_area_pct": 29.45
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9965,
+        "ood_energy": -7.291,
+        "hsv_area_pct": 29.45,
+        "kept_fg_pct": null
+      }
+    },
+    {
+      "file": "img40.jpeg",
+      "quality_passed": true,
+      "sharpness": 5392.61,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -10.668,
+        "hsv_area_pct": 83.27
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -15.467,
+        "hsv_area_pct": 58.33,
+        "kept_fg_pct": 17.84
+      }
+    },
+    {
+      "file": "img41.jpeg",
+      "quality_passed": true,
+      "sharpness": 1644.08,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9858,
+        "ood_energy": -7.011,
+        "hsv_area_pct": 86.56
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9994,
+        "ood_energy": -9.556,
+        "hsv_area_pct": 54.36,
+        "kept_fg_pct": 27.42
+      }
+    },
+    {
+      "file": "img42.jpeg",
+      "quality_passed": true,
+      "sharpness": 3382.77,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8699,
+        "ood_energy": -3.433,
+        "hsv_area_pct": 82.07
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -9.823,
+        "hsv_area_pct": 60.36,
+        "kept_fg_pct": 48.15
+      }
+    },
+    {
+      "file": "img43.jpeg",
+      "quality_passed": true,
+      "sharpness": 2684.59,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9875,
+        "ood_energy": -6.08,
+        "hsv_area_pct": 81.65
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9991,
+        "ood_energy": -10.691,
+        "hsv_area_pct": 57.14,
+        "kept_fg_pct": 39.07
+      }
+    },
+    {
+      "file": "img44.jpeg",
+      "quality_passed": true,
+      "sharpness": 3996.6,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -9.486,
+        "hsv_area_pct": 85.41
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -12.835,
+        "hsv_area_pct": 71.2,
+        "kept_fg_pct": 43.09
+      }
+    },
+    {
+      "file": "img45.jpeg",
+      "quality_passed": true,
+      "sharpness": 5667.33,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.994,
+        "ood_energy": -5.399,
+        "hsv_area_pct": 83.76
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -10.892,
+        "hsv_area_pct": 67.81,
+        "kept_fg_pct": 31.29
+      }
+    },
+    {
+      "file": "img46.jpeg",
+      "quality_passed": true,
+      "sharpness": 4674.25,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9929,
+        "ood_energy": -8.277,
+        "hsv_area_pct": 87.57
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -13.296,
+        "hsv_area_pct": 76.88,
+        "kept_fg_pct": 19.84
+      }
+    },
+    {
+      "file": "img47.jpeg",
+      "quality_passed": true,
+      "sharpness": 6737.16,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9985,
+        "ood_energy": -8.161,
+        "hsv_area_pct": 81.85
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9997,
+        "ood_energy": -11.237,
+        "hsv_area_pct": 42.46,
+        "kept_fg_pct": 18.76
+      }
+    },
+    {
+      "file": "img48.jpeg",
+      "quality_passed": true,
+      "sharpness": 4530.57,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9965,
+        "ood_energy": -6.625,
+        "hsv_area_pct": 82.89
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9983,
+        "ood_energy": -8.579,
+        "hsv_area_pct": 70.4,
+        "kept_fg_pct": 37.85
+      }
+    },
+    {
+      "file": "img49.jpeg",
+      "quality_passed": true,
+      "sharpness": 4688.67,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.999,
+        "ood_energy": -7.168,
+        "hsv_area_pct": 81.88
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -11.011,
+        "hsv_area_pct": 56.29,
+        "kept_fg_pct": 33.37
+      }
+    },
+    {
+      "file": "img5.jpeg",
+      "quality_passed": true,
+      "sharpness": 510.5,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9925,
+        "ood_energy": -7.4,
+        "hsv_area_pct": 68.32
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9975,
+        "ood_energy": -7.633,
+        "hsv_area_pct": 68.32,
+        "kept_fg_pct": null
+      }
+    },
+    {
+      "file": "img50.jpeg",
+      "quality_passed": true,
+      "sharpness": 5454.63,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9929,
+        "ood_energy": -7.525,
+        "hsv_area_pct": 86.84
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -16.628,
+        "hsv_area_pct": 78.57,
+        "kept_fg_pct": 35.26
+      }
+    },
+    {
+      "file": "img51.jpeg",
+      "quality_passed": true,
+      "sharpness": 6362.1,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9966,
+        "ood_energy": -7.202,
+        "hsv_area_pct": 87.24
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -14.757,
+        "hsv_area_pct": 50.84,
+        "kept_fg_pct": 13.03
+      }
+    },
+    {
+      "file": "img52.jpeg",
+      "quality_passed": true,
+      "sharpness": 6057.26,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7458,
+        "ood_energy": -4.3,
+        "hsv_area_pct": 85.87
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9929,
+        "ood_energy": -7.487,
+        "hsv_area_pct": 24.3,
+        "kept_fg_pct": 13.7
+      }
+    },
+    {
+      "file": "img53.jpeg",
+      "quality_passed": true,
+      "sharpness": 5233.07,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.986,
+        "ood_energy": -6.615,
+        "hsv_area_pct": 86.01
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -15.772,
+        "hsv_area_pct": 64.95,
+        "kept_fg_pct": 26.41
+      }
+    },
+    {
+      "file": "img54.jpeg",
+      "quality_passed": true,
+      "sharpness": 2450.1,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9314,
+        "ood_energy": -4.867,
+        "hsv_area_pct": 86.15
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9988,
+        "ood_energy": -10.801,
+        "hsv_area_pct": 38.89,
+        "kept_fg_pct": 14.62
+      }
+    },
+    {
+      "file": "img55.jpeg",
+      "quality_passed": true,
+      "sharpness": 2670.03,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9909,
+        "ood_energy": -5.555,
+        "hsv_area_pct": 85.92
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9429,
+        "ood_energy": -9.916,
+        "hsv_area_pct": 40.86,
+        "kept_fg_pct": 14.5
+      }
+    },
+    {
+      "file": "img56.jpeg",
+      "quality_passed": true,
+      "sharpness": 6903.17,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9992,
+        "ood_energy": -7.257,
+        "hsv_area_pct": 88.29
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -16.514,
+        "hsv_area_pct": 61.49,
+        "kept_fg_pct": 18.32
+      }
+    },
+    {
+      "file": "img57.jpeg",
+      "quality_passed": true,
+      "sharpness": 7059.49,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9966,
+        "ood_energy": -6.847,
+        "hsv_area_pct": 85.82
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -16.257,
+        "hsv_area_pct": 53.28,
+        "kept_fg_pct": 23.54
+      }
+    },
+    {
+      "file": "img58.jpeg",
+      "quality_passed": true,
+      "sharpness": 4278.19,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9909,
+        "ood_energy": -5.639,
+        "hsv_area_pct": 84.09
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -10.71,
+        "hsv_area_pct": 55.79,
+        "kept_fg_pct": 31.64
+      }
+    },
+    {
+      "file": "img59.jpeg",
+      "quality_passed": true,
+      "sharpness": 5700.06,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9959,
+        "ood_energy": -6.519,
+        "hsv_area_pct": 87.11
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -13.63,
+        "hsv_area_pct": 59.98,
+        "kept_fg_pct": 27.45
+      }
+    },
+    {
+      "file": "img60.jpeg",
+      "quality_passed": true,
+      "sharpness": 4517.01,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9989,
+        "ood_energy": -7.759,
+        "hsv_area_pct": 84.87
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -14.793,
+        "hsv_area_pct": 60.03,
+        "kept_fg_pct": 18.37
+      }
+    },
+    {
+      "file": "img61.jpeg",
+      "quality_passed": true,
+      "sharpness": 1553.0,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7077,
+        "ood_energy": -2.614,
+        "hsv_area_pct": 87.87
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -10.796,
+        "hsv_area_pct": 49.99,
+        "kept_fg_pct": 17.87
+      }
+    },
+    {
+      "file": "img62.jpeg",
+      "quality_passed": true,
+      "sharpness": 3228.38,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9873,
+        "ood_energy": -5.67,
+        "hsv_area_pct": 88.61
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -12.108,
+        "hsv_area_pct": 53.46,
+        "kept_fg_pct": 13.97
+      }
+    },
+    {
+      "file": "img63.jpeg",
+      "quality_passed": true,
+      "sharpness": 6619.44,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9995,
+        "ood_energy": -9.507,
+        "hsv_area_pct": 92.37
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -14.688,
+        "hsv_area_pct": 62.85,
+        "kept_fg_pct": 5.66
+      }
+    },
+    {
+      "file": "img64.jpeg",
+      "quality_passed": true,
+      "sharpness": 5145.3,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9992,
+        "ood_energy": -7.355,
+        "hsv_area_pct": 86.83
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -16.052,
+        "hsv_area_pct": 60.51,
+        "kept_fg_pct": 19.66
+      }
+    },
+    {
+      "file": "img65.jpeg",
+      "quality_passed": true,
+      "sharpness": 3246.87,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7591,
+        "ood_energy": -2.949,
+        "hsv_area_pct": 86.07
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -14.246,
+        "hsv_area_pct": 31.55,
+        "kept_fg_pct": 13.84
+      }
+    },
+    {
+      "file": "img66.jpeg",
+      "quality_passed": true,
+      "sharpness": 1855.72,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9471,
+        "ood_energy": -4.92,
+        "hsv_area_pct": 89.2
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -10.848,
+        "hsv_area_pct": 58.44,
+        "kept_fg_pct": 22.0
+      }
+    },
+    {
+      "file": "img67.jpeg",
+      "quality_passed": true,
+      "sharpness": 1473.06,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8348,
+        "ood_energy": -3.349,
+        "hsv_area_pct": 82.45
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -11.35,
+        "hsv_area_pct": 51.86,
+        "kept_fg_pct": 25.86
+      }
+    },
+    {
+      "file": "img68.jpeg",
+      "quality_passed": true,
+      "sharpness": 2003.86,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9937,
+        "ood_energy": -5.389,
+        "hsv_area_pct": 89.17
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9968,
+        "ood_energy": -11.885,
+        "hsv_area_pct": 56.68,
+        "kept_fg_pct": 16.92
+      }
+    },
+    {
+      "file": "img69.jpeg",
+      "quality_passed": true,
+      "sharpness": 2291.98,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9954,
+        "ood_energy": -6.999,
+        "hsv_area_pct": 88.09
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9899,
+        "ood_energy": -9.694,
+        "hsv_area_pct": 58.53,
+        "kept_fg_pct": 28.55
+      }
+    },
+    {
+      "file": "img7.jpeg",
+      "quality_passed": true,
+      "sharpness": 977.68,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9165,
+        "ood_energy": -4.715,
+        "hsv_area_pct": 42.98
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9823,
+        "ood_energy": -5.915,
+        "hsv_area_pct": 28.68,
+        "kept_fg_pct": 79.88
+      }
+    },
+    {
+      "file": "img70.jpeg",
+      "quality_passed": true,
+      "sharpness": 426.57,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.7711,
+        "ood_energy": -4.649,
+        "hsv_area_pct": 79.6
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9992,
+        "ood_energy": -8.317,
+        "hsv_area_pct": 21.9,
+        "kept_fg_pct": 20.39
+      }
+    },
+    {
+      "file": "img71.jpeg",
+      "quality_passed": true,
+      "sharpness": 1315.68,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6731,
+        "ood_energy": -4.7,
+        "hsv_area_pct": 80.85
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8037,
+        "ood_energy": -5.87,
+        "hsv_area_pct": 38.77,
+        "kept_fg_pct": 28.78
+      }
+    },
+    {
+      "file": "img72.jpeg",
+      "quality_passed": true,
+      "sharpness": 2757.44,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9291,
+        "ood_energy": -5.368,
+        "hsv_area_pct": 87.24
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9287,
+        "ood_energy": -7.77,
+        "hsv_area_pct": 46.26,
+        "kept_fg_pct": 16.56
+      }
+    },
+    {
+      "file": "img73.jpeg",
+      "quality_passed": true,
+      "sharpness": 1666.07,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.4352,
+        "ood_energy": -3.875,
+        "hsv_area_pct": 87.14
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8055,
+        "ood_energy": -9.949,
+        "hsv_area_pct": 51.5,
+        "kept_fg_pct": 20.3
+      }
+    },
+    {
+      "file": "img74.jpeg",
+      "quality_passed": true,
+      "sharpness": 3030.63,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Leaf_Mold",
+        "top_prob": 0.4951,
+        "ood_energy": -2.436,
+        "hsv_area_pct": 84.77
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7979,
+        "ood_energy": -7.595,
+        "hsv_area_pct": 46.04,
+        "kept_fg_pct": 18.84
+      }
+    },
+    {
+      "file": "img75.jpeg",
+      "quality_passed": true,
+      "sharpness": 3920.97,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9379,
+        "ood_energy": -4.541,
+        "hsv_area_pct": 87.8
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.7818,
+        "ood_energy": -8.065,
+        "hsv_area_pct": 45.9,
+        "kept_fg_pct": 12.51
+      }
+    },
+    {
+      "file": "img76.jpeg",
+      "quality_passed": true,
+      "sharpness": 2509.95,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8523,
+        "ood_energy": -4.913,
+        "hsv_area_pct": 84.61
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9994,
+        "ood_energy": -11.665,
+        "hsv_area_pct": 44.15,
+        "kept_fg_pct": 19.16
+      }
+    },
+    {
+      "file": "img77.jpeg",
+      "quality_passed": true,
+      "sharpness": 3292.96,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5363,
+        "ood_energy": -4.673,
+        "hsv_area_pct": 90.43
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.974,
+        "ood_energy": -9.51,
+        "hsv_area_pct": 46.73,
+        "kept_fg_pct": 10.14
+      }
+    },
+    {
+      "file": "img78.jpeg",
+      "quality_passed": true,
+      "sharpness": 1790.64,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8202,
+        "ood_energy": -3.405,
+        "hsv_area_pct": 82.06
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9928,
+        "ood_energy": -8.815,
+        "hsv_area_pct": 48.08,
+        "kept_fg_pct": 24.57
+      }
+    },
+    {
+      "file": "img79.jpeg",
+      "quality_passed": true,
+      "sharpness": 1880.22,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9923,
+        "ood_energy": -5.25,
+        "hsv_area_pct": 84.56
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -12.166,
+        "hsv_area_pct": 63.67,
+        "kept_fg_pct": 42.62
+      }
+    },
+    {
+      "file": "img8.jpeg",
+      "quality_passed": true,
+      "sharpness": 1124.32,
+      "normal": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -10.757,
+        "hsv_area_pct": 48.01
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -10.079,
+        "hsv_area_pct": 39.5,
+        "kept_fg_pct": 86.25
+      }
+    },
+    {
+      "file": "img80.jpeg",
+      "quality_passed": true,
+      "sharpness": 597.76,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6024,
+        "ood_energy": -3.051,
+        "hsv_area_pct": 80.97
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.999,
+        "ood_energy": -8.731,
+        "hsv_area_pct": 58.69,
+        "kept_fg_pct": 44.94
+      }
+    },
+    {
+      "file": "img81.jpeg",
+      "quality_passed": true,
+      "sharpness": 2147.06,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9979,
+        "ood_energy": -8.215,
+        "hsv_area_pct": 87.24
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9913,
+        "ood_energy": -10.551,
+        "hsv_area_pct": 59.12,
+        "kept_fg_pct": 26.25
+      }
+    },
+    {
+      "file": "img82.jpeg",
+      "quality_passed": true,
+      "sharpness": 3321.89,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9986,
+        "ood_energy": -8.012,
+        "hsv_area_pct": 84.17
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -11.388,
+        "hsv_area_pct": 49.63,
+        "kept_fg_pct": 25.5
+      }
+    },
+    {
+      "file": "img83.jpeg",
+      "quality_passed": true,
+      "sharpness": 2836.38,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.945,
+        "ood_energy": -5.06,
+        "hsv_area_pct": 82.59
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9994,
+        "ood_energy": -9.244,
+        "hsv_area_pct": 55.57,
+        "kept_fg_pct": 33.2
+      }
+    },
+    {
+      "file": "img84.jpeg",
+      "quality_passed": true,
+      "sharpness": 3791.32,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9987,
+        "ood_energy": -7.075,
+        "hsv_area_pct": 84.78
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 1.0,
+        "ood_energy": -12.537,
+        "hsv_area_pct": 48.15,
+        "kept_fg_pct": 27.82
+      }
+    },
+    {
+      "file": "img85.jpeg",
+      "quality_passed": true,
+      "sharpness": 6403.39,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9826,
+        "ood_energy": -5.403,
+        "hsv_area_pct": 83.53
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9956,
+        "ood_energy": -8.256,
+        "hsv_area_pct": 37.4,
+        "kept_fg_pct": 16.63
+      }
+    },
+    {
+      "file": "img86.jpeg",
+      "quality_passed": true,
+      "sharpness": 2506.05,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6294,
+        "ood_energy": -3.574,
+        "hsv_area_pct": 88.41
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9998,
+        "ood_energy": -8.562,
+        "hsv_area_pct": 25.06,
+        "kept_fg_pct": 10.77
+      }
+    },
+    {
+      "file": "img87.jpeg",
+      "quality_passed": true,
+      "sharpness": 6324.03,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9447,
+        "ood_energy": -4.601,
+        "hsv_area_pct": 83.01
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6506,
+        "ood_energy": -5.866,
+        "hsv_area_pct": 39.76,
+        "kept_fg_pct": 21.51
+      }
+    },
+    {
+      "file": "img88.jpeg",
+      "quality_passed": true,
+      "sharpness": 6757.98,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Grape___Esca_(Black_Measles)",
+        "top_prob": 0.4529,
+        "ood_energy": -3.343,
+        "hsv_area_pct": 87.72
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.4546,
+        "ood_energy": -7.156,
+        "hsv_area_pct": 42.89,
+        "kept_fg_pct": 15.84
+      }
+    },
+    {
+      "file": "img9.jpeg",
+      "quality_passed": true,
+      "sharpness": 8233.62,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5431,
+        "ood_energy": -3.074,
+        "hsv_area_pct": 90.64
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8347,
+        "ood_energy": -4.268,
+        "hsv_area_pct": 89.01,
+        "kept_fg_pct": 85.39
+      }
+    },
+    {
+      "file": "img90.jpeg",
+      "quality_passed": true,
+      "sharpness": 6944.56,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.4944,
+        "ood_energy": -2.306,
+        "hsv_area_pct": 87.19
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9607,
+        "ood_energy": -9.587,
+        "hsv_area_pct": 35.85,
+        "kept_fg_pct": 10.25
+      }
+    },
+    {
+      "file": "img91.jpeg",
+      "quality_passed": true,
+      "sharpness": 6752.99,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Grape___Esca_(Black_Measles)",
+        "top_prob": 0.45,
+        "ood_energy": -2.697,
+        "hsv_area_pct": 83.75
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Early_blight",
+        "top_prob": 0.888,
+        "ood_energy": -5.333,
+        "hsv_area_pct": 33.16,
+        "kept_fg_pct": 12.89
+      }
+    },
+    {
+      "file": "img92.jpeg",
+      "quality_passed": true,
+      "sharpness": 6218.61,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9521,
+        "ood_energy": -4.242,
+        "hsv_area_pct": 85.0
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9971,
+        "ood_energy": -11.6,
+        "hsv_area_pct": 55.12,
+        "kept_fg_pct": 18.69
+      }
+    },
+    {
+      "file": "img93.jpeg",
+      "quality_passed": true,
+      "sharpness": 3988.44,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.6373,
+        "ood_energy": -2.777,
+        "hsv_area_pct": 84.12
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9953,
+        "ood_energy": -9.9,
+        "hsv_area_pct": 44.11,
+        "kept_fg_pct": 20.7
+      }
+    },
+    {
+      "file": "img94.jpeg",
+      "quality_passed": true,
+      "sharpness": 6658.97,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9476,
+        "ood_energy": -3.532,
+        "hsv_area_pct": 86.91
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9991,
+        "ood_energy": -11.083,
+        "hsv_area_pct": 46.21,
+        "kept_fg_pct": 12.01
+      }
+    },
+    {
+      "file": "img95.jpeg",
+      "quality_passed": true,
+      "sharpness": 4283.48,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.883,
+        "ood_energy": -3.629,
+        "hsv_area_pct": 82.36
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9983,
+        "ood_energy": -7.645,
+        "hsv_area_pct": 39.18,
+        "kept_fg_pct": 16.21
+      }
+    },
+    {
+      "file": "img96.jpeg",
+      "quality_passed": true,
+      "sharpness": 2145.17,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.5241,
+        "ood_energy": -4.917,
+        "hsv_area_pct": 81.39
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7673,
+        "ood_energy": -8.982,
+        "hsv_area_pct": 52.6,
+        "kept_fg_pct": 26.58
+      }
+    },
+    {
+      "file": "img97.jpeg",
+      "quality_passed": true,
+      "sharpness": 4893.12,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9911,
+        "ood_energy": -5.971,
+        "hsv_area_pct": 86.77
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.998,
+        "ood_energy": -10.541,
+        "hsv_area_pct": 72.86,
+        "kept_fg_pct": 31.83
+      }
+    },
+    {
+      "file": "img98.jpeg",
+      "quality_passed": true,
+      "sharpness": 3547.35,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9187,
+        "ood_energy": -5.649,
+        "hsv_area_pct": 83.03
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8157,
+        "ood_energy": -8.318,
+        "hsv_area_pct": 54.98,
+        "kept_fg_pct": 35.64
+      }
+    },
+    {
+      "file": "img99.jpeg",
+      "quality_passed": true,
+      "sharpness": 5271.2,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9983,
+        "ood_energy": -7.958,
+        "hsv_area_pct": 87.72
+      },
+      "field_mode": {
+        "action": "Consider intervention",
+        "abstained": false,
+        "pump_on": true,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9999,
+        "ood_energy": -12.523,
+        "hsv_area_pct": 52.84,
+        "kept_fg_pct": 23.23
+      }
+    },
+    {
+      "file": "ing89.jpeg",
+      "quality_passed": true,
+      "sharpness": 4178.97,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.7855,
+        "ood_energy": -2.436,
+        "hsv_area_pct": 82.2
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.9825,
+        "ood_energy": -6.885,
+        "hsv_area_pct": 47.51,
+        "kept_fg_pct": 30.12
+      }
+    },
+    {
+      "file": "\u202bimg6.jpeg",
+      "quality_passed": true,
+      "sharpness": 685.22,
+      "normal": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.885,
+        "ood_energy": -5.611,
+        "hsv_area_pct": 55.71
+      },
+      "field_mode": {
+        "action": "Expert verification",
+        "abstained": true,
+        "pump_on": false,
+        "top_class": "Tomato___Late_blight",
+        "top_prob": 0.8195,
+        "ood_energy": -5.647,
+        "hsv_area_pct": 55.71,
+        "kept_fg_pct": null
+      }
+    }
+  ]
+}

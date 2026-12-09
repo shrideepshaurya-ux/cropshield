@@ -38,8 +38,10 @@ def test_pipeline_runs_all_demo_presets_gracefully() -> None:
 
 def test_cropshield_pages_assets_and_presets_load() -> None:
     ui_helpers = importlib.import_module("app.components.ui_helpers")
+    i18n = importlib.import_module("app.components.i18n")
     overview = importlib.import_module("app.pages.overview")
     diagnostics = importlib.import_module("app.pages.diagnostics")
+    field_zones = importlib.import_module("app.pages.field_zones")
     advisory_safety = importlib.import_module("app.pages.advisory_safety")
     research_tab = importlib.import_module("app.pages.research_tab")
     dashboard = importlib.import_module("app.dashboard")
@@ -47,8 +49,10 @@ def test_cropshield_pages_assets_and_presets_load() -> None:
     assert hasattr(dashboard, "main")
     assert hasattr(overview, "render_overview")
     assert hasattr(diagnostics, "render_diagnostics")
+    assert hasattr(field_zones, "render_field_zones")
     assert hasattr(advisory_safety, "render_advisory_safety")
     assert hasattr(research_tab, "render_research_tab")
+    assert "EN" in i18n.TRANSLATIONS
     assert "Not validated in the field" in ui_helpers.HONEST_STATEMENT
 
     assets_dir = REPO_ROOT / "app" / "assets"

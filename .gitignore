@@ -16,6 +16,9 @@ Thumbs.db
 # Datasets and heavy PyTorch training checkpoints (keep lightweight ONNX exports & metadata tracked)
 data/raw/*
 !data/raw/.gitkeep
+data/field_collection/raw/*
+data/field_collection/ood_crops/*
+!data/field_collection/ood_crops/README.txt
 data/processed/*
 !data/processed/.gitkeep
 models/checkpoints/*.pt

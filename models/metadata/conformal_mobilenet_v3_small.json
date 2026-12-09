@@ -1,0 +1,26 @@
+{
+  "backbone": "mobilenet_v3_small",
+  "temperature": 0.8880951023921432,
+  "conformal_fit": {
+    "alpha": 0.05,
+    "target_coverage": 0.95,
+    "num_calibration": 2225,
+    "q_level": 0.950562,
+    "q_hat": 0.023165679779469595,
+    "prob_cutoff": 0.9768343202205304
+  },
+  "val_conformal": {
+    "num_samples": 2227,
+    "empirical_coverage": 0.9977548271216884,
+    "mean_set_size": 1.0,
+    "singleton_rate": 1.0,
+    "multi_class_ambiguous_rate": 0.0
+  },
+  "test_conformal": {
+    "num_samples": 2224,
+    "empirical_coverage": 0.9941546762589928,
+    "mean_set_size": 1.0,
+    "singleton_rate": 1.0,
+    "multi_class_ambiguous_rate": 0.0
+  }
+}

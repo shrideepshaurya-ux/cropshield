@@ -1,0 +1,26 @@
+{
+  "backbone": "resnet18",
+  "temperature": 1.0060215468774492,
+  "conformal_fit": {
+    "alpha": 0.05,
+    "target_coverage": 0.95,
+    "num_calibration": 2225,
+    "q_level": 0.950562,
+    "q_hat": 0.005837257841815102,
+    "prob_cutoff": 0.9941627421581849
+  },
+  "val_conformal": {
+    "num_samples": 2227,
+    "empirical_coverage": 0.9968567579703638,
+    "mean_set_size": 1.0,
+    "singleton_rate": 1.0,
+    "multi_class_ambiguous_rate": 0.0
+  },
+  "test_conformal": {
+    "num_samples": 2224,
+    "empirical_coverage": 0.9982014388489209,
+    "mean_set_size": 1.0,
+    "singleton_rate": 1.0,
+    "multi_class_ambiguous_rate": 0.0
+  }
+}

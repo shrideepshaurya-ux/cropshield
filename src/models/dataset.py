@@ -42,21 +42,68 @@ def build_eval_transforms(image_size: int = 224):
     )
 
 
-def build_train_transforms(image_size: int = 224):
-    """Build modest training augmentations preserving leaf color/lesion semantics."""
+class SyntheticFieldBackgroundAugment:
+    """Blend studio leaf foreground onto randomized outdoor earth/foliage textures during Colab training.
+
+    Strictly operates on PlantVillage training images to mitigate lab-to-field background shift
+    without touching external field datasets (PlantDoc).
+    """
+
+    def __init__(self, p: float = 0.65, seed: int = 42) -> None:
+        self.p = float(p)
+        import random
+        self._rng = random.Random(seed)
+
+    def __call__(self, img: Image.Image) -> Image.Image:
+        if self._rng.random() > self.p:
+            return img
+        import numpy as np
+        from src.severity.field_preprocess import isolate_leaf_foreground
+
+        rgb = np.asarray(img.convert("RGB"), dtype=np.uint8)
+        _iso, mask, info = isolate_leaf_foreground(rgb, crop_to_leaf=False)
+        if not info.get("applied", False):
+            return img
+
+        h, w = rgb.shape[:2]
+        # Generate coarse synthetic natural background texture (earth/sky/foliage noise)
+        bg = np.zeros((h, w, 3), dtype=np.float32)
+        base_r = self._rng.uniform(45, 135)
+        base_g = self._rng.uniform(45, 125)
+        base_b = self._rng.uniform(35, 110)
+        bg[:, :, 0] = base_r
+        bg[:, :, 1] = base_g
+        bg[:, :, 2] = base_b
+        grid = np.random.default_rng(self._rng.randint(0, 1_000_000)).normal(0.0, 26.0, size=(max(8, h // 8), max(8, w // 8), 3)).astype(np.float32)
+        import cv2
+        tex = cv2.resize(grid, (w, h), interpolation=cv2.INTER_CUBIC)
+        bg = np.clip(bg + tex, 0, 255).astype(np.uint8)
+
+        fg = mask > 0
+        out = bg
+        out[fg] = rgb[fg]
+        return Image.fromarray(out, mode="RGB")
+
+
+def build_train_transforms(image_size: int = 224, domain_randomize: bool = False):
+    """Build training augmentations preserving leaf semantics (+ optional outdoor bg randomization)."""
     from torchvision import transforms
 
-    return transforms.Compose(
+    ops = []
+    if domain_randomize:
+        ops.append(SyntheticFieldBackgroundAugment(p=0.65))
+    ops.extend(
         [
-            transforms.RandomResizedCrop(image_size, scale=(0.8, 1.0)),
+            transforms.RandomResizedCrop(image_size, scale=(0.75 if domain_randomize else 0.8, 1.0)),
             transforms.RandomHorizontalFlip(p=0.5),
             transforms.RandomVerticalFlip(p=0.5),
-            transforms.RandomRotation(degrees=20),
-            transforms.ColorJitter(brightness=0.15, contrast=0.15, saturation=0.1),
+            transforms.RandomRotation(degrees=25 if domain_randomize else 20),
+            transforms.ColorJitter(brightness=0.22 if domain_randomize else 0.15, contrast=0.22 if domain_randomize else 0.15, saturation=0.15 if domain_randomize else 0.1),
             transforms.ToTensor(),
             transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
         ]
     )
+    return transforms.Compose(ops)
 
 
 class SplitImageDataset:

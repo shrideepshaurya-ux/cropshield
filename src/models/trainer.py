@@ -280,3 +280,25 @@ def train_backbone(
     history_path = meta_dir / f"{backbone_name}_history.json"
     history_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
+
+
+def adapt_batchnorm_stats(
+    model: nn.Module,
+    unlabeled_loader: DataLoader,
+    device: torch.device,
+    max_batches: int = 20,
+) -> None:
+    """Unsupervised Adaptive Batch Normalization (AdaBN) pass on unlabeled target domain images."""
+    for m in model.modules():
+        if isinstance(m, (nn.BatchNorm1d, nn.BatchNorm2d)):
+            m.reset_running_stats()
+            m.momentum = None
+            m.train()
+    model.to(device)
+    with torch.no_grad():
+        for step, batch in enumerate(unlabeled_loader):
+            images = batch[0].to(device)
+            _ = model(images)
+            if step + 1 >= max_batches:
+                break
+    model.eval()

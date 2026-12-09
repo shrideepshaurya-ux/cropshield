@@ -23,6 +23,8 @@ PRESET_LABELS = {
     "02_healthy_grape.jpg": "Healthy Foliage — Grape (val)",
     "03_blurry_tomato_leaf.jpg": "Blurry Upload — Quality Gate Test",
     "04_unfamiliar_crop_apple_scab.jpg": "Unfamiliar Crop — Apple Scab (OOD)",
+    "05_real_indian_field_seedling.jpg": "Real Indian Field — Tomato Seedling #1 (Unseen Soil)",
+    "06_real_indian_field_seedling_2.jpg": "Real Indian Field — Tomato Seedling #2 (Unseen Soil)",
 }
 
 
@@ -107,13 +109,15 @@ def render_action_banner(
     reasons: list[str],
     abstained: bool,
     pump_on: bool | None = None,
+    prefix: str = "Recommended Action",
 ) -> None:
     """Render elevated 3D recommendation banner with plain-English reasons."""
-    if action == "Consider intervention":
+    raw_action = action.lower()
+    if "consider intervention" in raw_action or action == "Consider intervention":
         card_cls, pill_cls, status_tag = "cs-action-intervene", "cs-pill-red", "ACTION REQUIRED"
-    elif action == "Delay and reassess":
+    elif "delay" in raw_action or action == "Delay and reassess":
         card_cls, pill_cls, status_tag = "cs-action-delay", "cs-pill-amber", "HOLD / DEFER"
-    elif action == "Expert verification" or abstained:
+    elif "expert" in raw_action or action == "Expert verification" or abstained:
         card_cls, pill_cls, status_tag = "cs-action-expert", "cs-pill-indigo", "ABSTAINED — REVIEW"
     else:
         card_cls, pill_cls, status_tag = "cs-action-monitor", "cs-pill-green", "SAFE TO MONITOR"
@@ -128,7 +132,7 @@ def render_action_banner(
     st.html(
         f'<div class="cs-action-banner {card_cls}">'
         f'<div style="margin-bottom:0.55rem;"><span class="cs-pill {pill_cls}">{status_tag}</span>{relay_badge}</div>'
-        f'<h2 style="margin:0 0 0.55rem 0; color:#0B2B22; font-size:1.65rem;">Recommended Action: {html.escape(action)}</h2>'
+        f'<h2 style="margin:0 0 0.55rem 0; color:#0B2B22; font-size:1.65rem;">{html.escape(prefix)}: {html.escape(action)}</h2>'
         f'<ul style="margin:0; padding-left:1.25rem; color:#334155; font-size:0.93rem; line-height:1.55;">{reasons_html}</ul>'
         "</div>"
     )

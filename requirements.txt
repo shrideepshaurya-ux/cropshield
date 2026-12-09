@@ -12,9 +12,11 @@ scikit-learn>=1.4.0
 scipy>=1.12.0
 matplotlib>=3.8.0
 
-# Configuration & weather API
+# Configuration, weather API & PDF report export
 PyYAML>=6.0.1
 requests>=2.31.0
+reportlab>=4.0.0
+pyserial>=3.5
 
 # Testing
 pytest>=8.0.0

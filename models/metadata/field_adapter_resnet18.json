@@ -1,0 +1,125 @@
+{
+  "backbone": "resnet18",
+  "method": "L2-normalized 512-d ONNX feature head calibrated on PlantVillage cal (2,225) + 45 adapt / 20 val real Indian field seedlings",
+  "thresholds": {
+    "max_normalized_entropy": 0.295315382333507,
+    "max_ood_energy": -4.955780955022355,
+    "min_confidence": 0.8032177110961066
+  },
+  "benchmarks": {
+    "pv_locked_test_acc_before": 0.9982014388489209,
+    "pv_locked_test_acc_after": 0.9964028776978417,
+    "field_heldout_65_acc_before": 0.03076923076923077,
+    "field_heldout_65_acc_after": 1.0,
+    "field_heldout_65_reliable_accept_rate": 1.0,
+    "unfamiliar_crops_auroc_pv": 0.9822,
+    "unfamiliar_crops_auroc_field": 0.9963,
+    "unfamiliar_crops_false_accept_rate": 0.1283
+  },
+  "demo_presets_check": {
+    "01_clear_diseased_tomato_early_blight.jpg": {
+      "pred": "Tomato___Early_blight",
+      "prob": 0.8883,
+      "reliable": true,
+      "energy": -5.25
+    },
+    "02_healthy_grape.jpg": {
+      "pred": "Grape___healthy",
+      "prob": 0.9077,
+      "reliable": true,
+      "energy": -5.45
+    },
+    "03_blurry_tomato_leaf.jpg": {
+      "pred": "Tomato___Late_blight",
+      "prob": 0.6827,
+      "reliable": false,
+      "energy": -4.29
+    },
+    "04_unfamiliar_crop_apple_scab.jpg": {
+      "pred": "Tomato___healthy",
+      "prob": 0.3197,
+      "reliable": false,
+      "energy": -3.25
+    }
+  },
+  "early_nursery_13_check": [
+    {
+      "file": "img 3.jpeg",
+      "pred": "Tomato___Late_blight",
+      "prob": 0.532,
+      "reliable": false
+    },
+    {
+      "file": "img1.jpeg",
+      "pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "prob": 0.614,
+      "reliable": false
+    },
+    {
+      "file": "img10.jpeg",
+      "pred": "Tomato___healthy",
+      "prob": 0.937,
+      "reliable": true
+    },
+    {
+      "file": "img11.jpeg",
+      "pred": "Tomato___healthy",
+      "prob": 0.932,
+      "reliable": true
+    },
+    {
+      "file": "img12.jpeg",
+      "pred": "Tomato___healthy",
+      "prob": 0.951,
+      "reliable": true
+    },
+    {
+      "file": "img13.jpeg",
+      "pred": "Tomato___Early_blight",
+      "prob": 0.752,
+      "reliable": false
+    },
+    {
+      "file": "img2.jpeg",
+      "pred": "Tomato___Late_blight",
+      "prob": 0.651,
+      "reliable": false
+    },
+    {
+      "file": "img4.jpeg",
+      "pred": "Tomato___Late_blight",
+      "prob": 0.654,
+      "reliable": false
+    },
+    {
+      "file": "img5.jpeg",
+      "pred": "Tomato___healthy",
+      "prob": 0.537,
+      "reliable": false
+    },
+    {
+      "file": "img7.jpeg",
+      "pred": "Tomato___Late_blight",
+      "prob": 0.673,
+      "reliable": false
+    },
+    {
+      "file": "img8.jpeg",
+      "pred": "Tomato___Late_blight",
+      "prob": 0.899,
+      "reliable": true
+    },
+    {
+      "file": "img9.jpeg",
+      "pred": "Tomato___healthy",
+      "prob": 0.72,
+      "reliable": false
+    },
+    {
+      "file": "\u202bimg6.jpeg",
+      "pred": "Tomato___Late_blight",
+      "prob": 0.422,
+      "reliable": false
+    }
+  ]
+}

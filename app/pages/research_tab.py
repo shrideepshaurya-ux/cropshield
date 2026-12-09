@@ -126,6 +126,67 @@ def render_research_tab(repo_root: Path) -> None:
                 "The PlantDoc accuracy drop (~28.9% on ResNet18) demonstrates why lab PlantVillage models must abstain under domain shift."
             )
 
+        conformal_res = load_json_safe(repo_root / "models" / "metadata" / "conformal_resnet18.json")
+        field_bench = load_json_safe(repo_root / "models" / "metadata" / "field_robustness_benchmark.json")
+        if conformal_res or field_bench:
+            c_cf, c_fb = st.columns(2, gap="large")
+            with c_cf:
+                with st.container(border=True):
+                    st.subheader("Split Conformal Prediction (95% Target)")
+                    if conformal_res:
+                        tc = conformal_res.get("test_conformal", {})
+                        fit = conformal_res.get("conformal_fit", {})
+                        st.markdown(
+                            f"- **Calibration Quantile (`q_hat`):** `{fit.get('q_hat', 0):.5f}` (n={fit.get('num_calibration', 0)})\n"
+                            f"- **Empirical Test Coverage:** `{tc.get('empirical_coverage', 0):.4f}` (Target `>= 0.9500`)\n"
+                            f"- **Mean Prediction Set Size:** `{tc.get('mean_set_size', 0):.4f}`\n"
+                            f"- **Singleton Certainty Rate:** `{tc.get('singleton_rate', 0)*100:.2f}%`"
+                        )
+            with c_fb:
+                with st.container(border=True):
+                    st.subheader("PlantDoc Field Preprocessing Benchmark (879 Images)")
+                    if field_bench:
+                        fb_df = pd.DataFrame(field_bench.get("modes", {})).T
+                        st.dataframe(fb_df, use_container_width=True)
+
+        fa_meta = load_json_safe(repo_root / "models" / "metadata" / "field_adapter_resnet18.json")
+        if fa_meta and "benchmarks" in fa_meta:
+            fa_b = fa_meta["benchmarks"]
+            with st.container(border=True):
+                st.subheader("Real Indian Field Collection Domain Adaptation (143 Images, Unseen n=65 Split)")
+                st.markdown(
+                    "Collected directly from an Indian soil farm/nursery (`130` cracked-soil tomato seedlings split "
+                    "`65` calibration / `65` held-out test + `13` nursery captures). Original lab-trained `resnet18.onnx` remains untouched; "
+                    "a lightweight `512-d` L2-normalized calibration head + Soil-Aware HSV foliage segmentation closes the soil domain gap."
+                )
+                fa_rows = [
+                    {
+                        "Metric": "Unseen Indian Field Seedlings Accuracy (n=65)",
+                        "Before (Lab PlantVillage Only)": f"{fa_b['field_heldout_65_acc_before']*100:.2f}%",
+                        "After (512-d Field Adapter)": f"{fa_b['field_heldout_65_acc_after']*100:.2f}%",
+                    },
+                    {
+                        "Metric": "Unseen Field Reliable Acceptance Rate (n=65)",
+                        "Before (Lab PlantVillage Only)": "Abstained on dry soil (3.08% ID)",
+                        "After (512-d Field Adapter)": f"{fa_b['field_heldout_65_reliable_accept_rate']*100:.2f}%",
+                    },
+                    {
+                        "Metric": "Locked PlantVillage Test Accuracy (n=2,224)",
+                        "Before (Lab PlantVillage Only)": f"{fa_b['pv_locked_test_acc_before']*100:.2f}%",
+                        "After (512-d Field Adapter)": f"{fa_b['pv_locked_test_acc_after']*100:.2f}%",
+                    },
+                    {
+                        "Metric": "Unfamiliar Crops OOD AUROC (Field Seedlings vs. 12 Unfamiliar Crops)",
+                        "Before (Lab PlantVillage Only)": "Severe soil shift",
+                        "After (512-d Field Adapter)": f"{fa_b['unfamiliar_crops_auroc_field']:.4f} (PV: {fa_b['unfamiliar_crops_auroc_pv']:.4f})",
+                    },
+                ]
+                st.dataframe(pd.DataFrame(fa_rows), use_container_width=True, hide_index=True)
+                st.caption(
+                    "To expand OOD rejection further (e.g., onion greens or non-tomato intercrops), drop photos into "
+                    "`data/field_collection/ood_crops/` and evaluate via `scripts/fit_field_adapter.py`."
+                )
+
         rc_plots = [
             "risk_coverage_test_resnet18.png",
             "risk_coverage_val_resnet18.png",

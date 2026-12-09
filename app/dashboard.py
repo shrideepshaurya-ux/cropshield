@@ -14,6 +14,7 @@ if str(REPO_ROOT) not in sys.path:
 from app.components.ui_helpers import inject_global_css
 from app.pages.advisory_safety import render_advisory_safety
 from app.pages.diagnostics import render_diagnostics
+from app.pages.field_zones import render_field_zones
 from app.pages.overview import render_overview
 from app.pages.research_tab import render_research_tab
 
@@ -24,6 +25,10 @@ def page_overview() -> None:
 
 def page_diagnostics() -> None:
     render_diagnostics(REPO_ROOT)
+
+
+def page_zones() -> None:
+    render_field_zones(REPO_ROOT)
 
 
 def page_advisory() -> None:
@@ -51,17 +56,19 @@ def main() -> None:
 
     p_overview = st.Page(page_overview, title="Overview", icon=":material/shield:", url_path="overview", default=True)
     p_diagnostics = st.Page(page_diagnostics, title="Diagnostics Lab", icon=":material/biotech:", url_path="diagnostics")
+    p_zones = st.Page(page_zones, title="Field Zone Map", icon=":material/grid_view:", url_path="zones")
     p_advisory = st.Page(page_advisory, title="Advisory & Safety", icon=":material/local_hospital:", url_path="advisory")
     p_research = st.Page(page_research, title="Research & Benchmarks", icon=":material/analytics:", url_path="research")
 
     st.session_state["_pages"] = {
         "overview": p_overview,
         "diagnostics": p_diagnostics,
+        "zones": p_zones,
         "advisory": p_advisory,
         "research": p_research,
     }
 
-    pg = st.navigation([p_overview, p_diagnostics, p_advisory, p_research], position="top")
+    pg = st.navigation([p_overview, p_diagnostics, p_zones, p_advisory, p_research], position="top")
     pg.run()
 
 
