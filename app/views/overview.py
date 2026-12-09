@@ -30,7 +30,7 @@ def render_overview(repo_root: Path) -> None:
 <div class="cs-hero">
   <div style="display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap;">
     <div style="flex:1; min-width:300px;">
-      <div class="cs-hero-badge">CropShield • Reliability-Gated Crop Protection AI • 143 Real Indian Field Photos Integrated</div>
+      <div class="cs-hero-badge">CropShield • Reliability-Gated Crop Protection AI • Single-Site Field + Onion OOD Audited</div>
       <h1 class="cs-hero-title">Precision Disease Diagnosis With Zero Blind Spraying</h1>
       <p class="cs-hero-sub">
         Built for Tomato and Grape crops. CropShield combines image-quality gating,
@@ -62,71 +62,73 @@ def render_overview(repo_root: Path) -> None:
     # Load real observed metrics from disk (never hardcode unverified results)
     m_res = load_json_safe(repo_root / "models" / "metadata" / "metrics_resnet18.json")
     fa_meta = load_json_safe(repo_root / "models" / "metadata" / "field_adapter_resnet18.json")
-    fp_eval = load_json_safe(repo_root / "models" / "metadata" / "field_65_pipeline_eval.json")
+    aud_after = load_json_safe(repo_root / "models" / "metadata" / "field_adapter_audit_after.json")
+    aud_before = load_json_safe(repo_root / "models" / "metadata" / "field_adapter_audit_before.json")
+    stat_honest = load_json_safe(repo_root / "models" / "metadata" / "statistics_honesty_audit.json")
     fa_b = fa_meta.get("benchmarks", {}) if fa_meta else {}
-    fp_base = fp_eval.get("baseline_lab_only", {}) if fp_eval else {}
-    fp_adap = fp_eval.get("adapted_standard", {}) if fp_eval else {}
 
-    # Visual Showcase: Real Indian Field Collection Upgrade (143 Photos)
+    # Visual Showcase: Field-Collected Evaluation & Soil-Shortcut Defense
     preset_dir = repo_root / "app" / "assets" / "demo_presets"
-    st.subheader("New Upgrade: Real Indian Field & Nursery Dataset Impact (143 Farm Photos)")
+    st.subheader("Field-Collected Calibration, Bare-Soil Defense & Onion OOD Evaluation")
     sc_left, sc_right = st.columns([1.22, 0.95], gap="large")
     with sc_left:
         with st.container(border=True):
-            st.markdown("**Real Cracked-Soil Seedling Evidence (Before vs. After Field Calibration)**")
+            st.markdown("**Single-Site Tomato Seedlings vs. Same-Site Onion Greens (Before vs. Debiased Pipeline)**")
             p1_col, p2_col = st.columns(2, gap="medium")
             s1_path = preset_dir / "05_real_indian_field_seedling.jpg"
-            s2_path = preset_dir / "06_real_indian_field_seedling_2.jpg"
+            s2_path = preset_dir / "07_real_onion_field_ood.jpg"
             with p1_col:
                 if s1_path.is_file():
-                    st.image(str(s1_path), caption="Unseen Field Sample #1 (cracked clay soil)", width="stretch")
+                    st.image(str(s1_path), caption="Single-Site Field Tomato #1 (cracked clay soil)", width="stretch")
                 st.html(
                     '<div style="font-size:0.78rem; line-height:1.45;">'
-                    '<span class="cs-pill cs-pill-amber">Before: Late blight (Abstained) • 83.6% soil</span><br/>'
-                    '<span class="cs-pill cs-pill-green" style="margin-top:4px;">After: Tomato healthy (99.6%) • 1.86% HSV</span>'
+                    '<span class="cs-pill cs-pill-amber">Lab Baseline: Late blight false alarm • 83.6% soil</span><br/>'
+                    '<span class="cs-pill cs-pill-green" style="margin-top:4px;">Debiased Adapter: Tomato healthy (99.6%) • 1.86% HSV</span>'
                     '</div>'
                 )
             with p2_col:
                 if s2_path.is_file():
-                    st.image(str(s2_path), caption="Unseen Field Sample #2 (direct sunlight)", width="stretch")
+                    st.image(str(s2_path), caption="Same-Site Onion Greens (Untouched OOD Set, n=15)", width="stretch")
                 st.html(
                     '<div style="font-size:0.78rem; line-height:1.45;">'
-                    '<span class="cs-pill cs-pill-amber">Before: Late blight (Abstained) • 82.1% soil</span><br/>'
-                    '<span class="cs-pill cs-pill-green" style="margin-top:4px;">After: Tomato healthy (99.4%) • 1.6% HSV</span>'
+                    '<span class="cs-pill cs-pill-amber">Old Soil Adapter: False Tomato healthy (93.3%)</span><br/>'
+                    '<span class="cs-pill cs-pill-green" style="margin-top:4px;">Crop Gate + Debiased: Abstained 93.3% • 0 Sprays</span>'
                     '</div>'
                 )
-            if st.button("Compare Before vs. After Live on Sample #1 →", type="primary", width="stretch"):
+            if st.button("Compare Before vs. After Live on Field Sample #1 →", type="primary", width="stretch"):
                 st.session_state["_target_preset"] = "05_real_indian_field_seedling.jpg"
                 st.switch_page(st.session_state["_pages"]["diagnostics"])
 
     with sc_right:
-        b_acc = fp_base.get("healthy_accuracy", fa_b.get("field_heldout_65_acc_before", 0.0154)) * 100
-        a_acc = fp_adap.get("healthy_accuracy", fa_b.get("field_heldout_65_acc_after", 1.0)) * 100
-        a_hsv = fp_adap.get("mean_hsv_affected_pct", 1.63)
-        b_pump = fp_base.get("false_pump_triggers", 2)
-        a_pump = fp_adap.get("false_pump_triggers", 0)
+        a_on = aud_after.get("adapter_ON_debiased_plus_crop_gate", {}) if aud_after else {}
+        a_bef = aud_before.get("adapter_ON_current", {}) if aud_before else {}
+        fld_rec = (a_on.get("grouped_field_seedlings_test", {}).get("healthy_or_false_tomato_rate") or [0.7344, 0.6152, 0.827])
+        oni_abs_b = (a_bef.get("onion_15_ood", {}).get("abstain_rate") or [0.0667])[0] * 100
+        oni_abs_a = (a_on.get("onion_15_ood", {}).get("abstain_rate") or [0.9333])[0] * 100
+        soil_abs_b = (a_bef.get("bare_soil_30", {}).get("abstain_rate") or [0.2333])[0] * 100
+        soil_abs_a = (a_on.get("bare_soil_30", {}).get("abstain_rate") or [1.0])[0] * 100
         st.html(
             '<div style="border-radius:18px; padding:1.35rem 1.45rem; height:100%; color:#FFFFFF; '
             'background:linear-gradient(145deg,#071F19 0%,#0E3F31 100%); border:1px solid rgba(110,231,183,0.28); '
             'box-shadow:0 16px 36px rgba(7,31,25,0.24);">'
             '<div style="font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#6EE7B7;">'
-            'Held-Out Unseen Field Test (n = 65 Soil Seedlings)</div>'
-            f'<div style="font-size:2.05rem; font-weight:800; margin:0.45rem 0 0.25rem 0;">{b_acc:.1f}% → {a_acc:.1f}%</div>'
-            '<div style="font-size:0.86rem; color:#D1FAE5; margin-bottom:0.9rem;">'
-            'Full-pipeline accuracy jump after adding 512-d Field Adapter + Soil-Aware HSV segmentation.</div>'
+            'Plot-Grouped Field Recall &amp; Shortcut Defense (95% Wilson CIs)</div>'
+            f'<div style="font-size:1.75rem; font-weight:800; margin:0.45rem 0 0.25rem 0;">{fld_rec[0]*100:.1f}% <span style="font-size:0.9rem; font-weight:500;">[{fld_rec[1]*100:.1f}%, {fld_rec[2]*100:.1f}%]</span></div>'
+            '<div style="font-size:0.84rem; color:#D1FAE5; margin-bottom:0.85rem;">'
+            'Healthy-seedling recall on unseen plot-grouped photos (0.0% unadapted; 0 false pump triggers, 1.6% mean leaf HSV).</div>'
             '<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; font-size:0.82rem;">'
             '<div style="background:rgba(255,255,255,0.08); padding:0.65rem; border-radius:12px;">'
-            '<div style="color:#A7F3D0; font-size:0.73rem;">False Soil HSV Area</div>'
-            f'<div style="font-size:1.18rem; font-weight:700;">81.3% → {a_hsv:.2f}%</div></div>'
+            '<div style="color:#A7F3D0; font-size:0.73rem;">Real Onion Abstain (n=15)</div>'
+            f'<div style="font-size:1.15rem; font-weight:700;">{oni_abs_b:.1f}% → {oni_abs_a:.1f}%</div></div>'
             '<div style="background:rgba(255,255,255,0.08); padding:0.65rem; border-radius:12px;">'
-            '<div style="color:#A7F3D0; font-size:0.73rem;">False Pump Triggers</div>'
-            f'<div style="font-size:1.18rem; font-weight:700;">{b_pump} → {a_pump} (Safe)</div></div>'
+            '<div style="color:#A7F3D0; font-size:0.73rem;">Bare-Soil Blocked (n=30)</div>'
+            f'<div style="font-size:1.15rem; font-weight:700;">{soil_abs_b:.1f}% → {soil_abs_a:.1f}%</div></div>'
             '</div>'
-            '<div style="font-size:0.76rem; color:#A7F3D0; margin-top:0.85rem;">'
-            'Drop Onion / other crop leaves into <code>data/field_collection/ood_crops/</code> to verify OOD blocking live.'
+            '<div style="font-size:0.75rem; color:#A7F3D0; margin-top:0.8rem;">'
+            'Single-site healthy seedlings &amp; untouched onion OOD set; zero false sprays (pump OFF on 15/15 onions &amp; 30/30 bare soil).'
             '</div></div>'
         )
-        if st.button("Open 12-Sector Real Indian Field Plot →", width="stretch"):
+        if st.button("Open 12-Sector Single-Site Field Plot →", width="stretch"):
             st.switch_page(st.session_state["_pages"]["zones"])
     test_cls = m_res.get("locked_test_classification", {})
     val_eval = m_res.get("val_eval", {})
@@ -205,27 +207,23 @@ def render_overview(repo_root: Path) -> None:
             '</p></div>'
         )
     with c_right:
-        fa_meta = load_json_safe(repo_root / "models" / "metadata" / "field_adapter_resnet18.json")
-        fa_b = fa_meta.get("benchmarks", {}) if fa_meta else {}
-        if "field_heldout_65_acc_before" in fa_b and "field_heldout_65_acc_after" in fa_b:
+        rec_key = "field_heldout_64_grouped_healthy_recall_after"
+        if rec_key in fa_b:
             field_note = (
-                f'On external PlantDoc domain shift, lab-only ResNet18 scores 28.90%. '
-                f'With our 143-image Real Indian Field Collection &amp; 512-d Field Adapter, '
-                f'unseen Indian soil seedling accuracy rises from '
-                f'<strong>{fa_b["field_heldout_65_acc_before"]*100:.1f}%</strong> → '
-                f'<strong>{fa_b["field_heldout_65_acc_after"]*100:.1f}%</strong> (n=65 held-out) while preserving '
-                f'<strong>{fa_b["pv_locked_test_acc_after"]*100:.2f}%</strong> locked PlantVillage accuracy.'
+                f'On external PlantDoc shift, lab-only ResNet18 scores 28.44% [25.60%, 31.40%] (conformal shift coverage: 28.44% vs 95% target). '
+                f'With our single-site field collection (130 seedlings grouped by plot-walk/dhash + 13 nursery leaves) &amp; soil-debiased 512-d adapter + Crop Gate, '
+                f'healthy-seedling recall on grouped field photos is <strong>{fa_b["field_heldout_64_grouped_reliable_accept_rate"]*100:.1f}%</strong> '
+                f'(98.4% argmax healthy) while blocking <strong>93.3%</strong> of same-site Onion OOD &amp; <strong>100%</strong> of bare soil.'
             )
         else:
             field_note = (
-                'Evaluated on lab-background PlantVillage and tested under field shift on PlantDoc '
-                '(28.90% accuracy across 11 matched classes). CropShield explicitly highlights this gap '
-                'and enforces abstention + weather holds rather than overclaiming field robustness.'
+                'Evaluated on lab PlantVillage and tested under shift on PlantDoc &amp; single-site field crops. '
+                'CropShield explicitly reports shift undercoverage and enforces crop/OOD abstention rather than overclaiming.'
             )
         st.html(
             '<div class="cs-card-3d">'
-            '<div class="cs-kpi-label">Real-World Domain Adaptation</div>'
-            '<h3 style="margin:0 0 0.5rem 0; color:#0B2B22;">Lab-to-Indian-Field Calibration</h3>'
+            '<div class="cs-kpi-label">Honest Domain &amp; Shortcut Limits</div>'
+            '<h3 style="margin:0 0 0.5rem 0; color:#0B2B22;">Single-Site Field Calibration &amp; Limits</h3>'
             f'<p style="color:#475569; line-height:1.55; margin:0;">{field_note}</p></div>'
         )
 

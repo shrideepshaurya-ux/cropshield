@@ -15,6 +15,7 @@ from PIL import Image
 
 from src.advisory.lookup import lookup_advisory
 from src.calibration.conformal import load_conformal_metadata, predict_conformal_set
+from src.crop_gate.identify import CropGateClassifier, CropResult
 from src.data.audit import resolve_repo_root
 from src.data.quality import QualityResult, check_image_bytes
 from src.decision.policy import (
@@ -62,6 +63,8 @@ class ModelPredictor:
         self._cam_enabled: bool = False
         self._field_adapter_coef: np.ndarray | None = None
         self._field_adapter_intercept: np.ndarray | None = None
+        self._field_adapter_coef_ood: np.ndarray | None = None
+        self._field_adapter_intercept_ood: float | None = None
         self._field_adapter_thresholds: dict[str, float] | None = None
 
         self._load_metadata()
@@ -86,12 +89,17 @@ class ModelPredictor:
                 meta = json.loads(adapter_json.read_text(encoding="utf-8"))
                 self._field_adapter_coef = np.asarray(npz["coef"], dtype=np.float64)
                 self._field_adapter_intercept = np.asarray(npz["intercept"], dtype=np.float64)
+                if "coef_ood_sink" in npz and "intercept_ood_sink" in npz:
+                    self._field_adapter_coef_ood = np.asarray(npz["coef_ood_sink"], dtype=np.float64)
+                    self._field_adapter_intercept_ood = float(np.asarray(npz["intercept_ood_sink"]).ravel()[0])
                 self._field_adapter_thresholds = {
                     k: float(v) for k, v in meta.get("thresholds", {}).items()
                 }
             except Exception:
                 self._field_adapter_coef = None
                 self._field_adapter_intercept = None
+                self._field_adapter_coef_ood = None
+                self._field_adapter_intercept_ood = None
                 self._field_adapter_thresholds = None
 
     def _load_weights(self) -> None:
@@ -201,6 +209,20 @@ class ModelPredictor:
         emb = emb / max(float(np.linalg.norm(emb)), 1e-12)
         return emb @ self._field_adapter_coef.T + self._field_adapter_intercept
 
+    def adapt_ood_sink_logit(self, feat_map: np.ndarray) -> float | None:
+        """Compute optional 15th OOD/soil-sink logit from pre-GAP feature map."""
+        if self._field_adapter_coef_ood is None or self._field_adapter_intercept_ood is None:
+            return None
+        fmap = np.asarray(feat_map, dtype=np.float64)
+        if fmap.ndim == 4:
+            emb = fmap.mean(axis=(2, 3))[0]
+        elif fmap.ndim == 3:
+            emb = fmap.mean(axis=(1, 2))
+        else:
+            return None
+        emb = emb / max(float(np.linalg.norm(emb)), 1e-12)
+        return float(emb @ self._field_adapter_coef_ood + self._field_adapter_intercept_ood)
+
 
 @dataclass
 class PipelineOutput:
@@ -208,6 +230,7 @@ class PipelineOutput:
 
     model_ready: bool
     quality: QualityResult
+    crop_result: CropResult | None = None
     reliability: dict[str, Any] = field(default_factory=dict)
     top_predictions: list[dict[str, Any]] = field(default_factory=list)
     severity: AffectedAreaResult | None = None
@@ -246,6 +269,10 @@ class SprayerPipeline:
 
         chosen_backbone = backbone_name or self._auto_select_backbone()
         self.predictor = predictor if predictor is not None else ModelPredictor(self.repo_root, chosen_backbone)
+        self.crop_gate = CropGateClassifier(
+            self.repo_root / "models" / "metadata",
+            getattr(self.predictor, "backbone_name", chosen_backbone),
+        )
         self.relay_controller = WaterRelayController(serial_port=serial_port, dry_run=dry_run)
         self.conformal_meta = load_conformal_metadata(
             self.repo_root / "models" / "metadata",
@@ -269,6 +296,7 @@ class SprayerPipeline:
         longitude: float | None = None,
         field_mode: bool = False,
         use_field_adapter: bool = True,
+        use_crop_gate: bool = True,
         relay_serial_port: str | None = None,
         relay_dry_run: bool = True,
     ) -> PipelineOutput:
@@ -361,11 +389,12 @@ class SprayerPipeline:
                 field_preprocess_info=field_info,
             )
 
-        # Stages 3, 4, 5: Predict logits (+ optional 4-crop TTA in field mode, pre-GAP CAM, & 512-d field adapter)
+        # Stages 3, 4, 5: Predict logits (+ pre-GAP Crop Gate, 4-crop TTA, & 512-d debiased field adapter)
         feat_map: np.ndarray | None = None
         adapter_available = bool(getattr(self.predictor, "has_field_adapter", False))
         adapter_applied = False
         adapted_view_logits: list[np.ndarray] = []
+        adapted_sink_logits: list[float] = []
 
         if hasattr(self.predictor, "predict_logits_with_cam"):
             if field_mode:
@@ -380,14 +409,84 @@ class SprayerPipeline:
                         feat_map = fmap_v
                     if use_field_adapter and adapter_available and fmap_v is not None:
                         adapted_view_logits.append(self.predictor.adapt_logits_from_feat_map(fmap_v))
+                        s_log = self.predictor.adapt_ood_sink_logit(fmap_v)
+                        if s_log is not None:
+                            adapted_sink_logits.append(s_log)
                 raw_logits = np.mean(np.stack(view_logits, axis=0), axis=0)
                 latency_ms = total_ms
             else:
                 raw_logits, latency_ms, feat_map = self.predictor.predict_logits_with_cam(model_rgb)
                 if use_field_adapter and adapter_available and feat_map is not None:
                     adapted_view_logits.append(self.predictor.adapt_logits_from_feat_map(feat_map))
+                    s_log = self.predictor.adapt_ood_sink_logit(feat_map)
+                    if s_log is not None:
+                        adapted_sink_logits.append(s_log)
         else:
             raw_logits, latency_ms = self.predictor.predict_logits(model_rgb)
+
+        # Stage 2.5 Gate: Pre-classifier Crop-Identification & Bare-Soil Gate (always runs on unmasked photo!)
+        crop_result: CropResult | None = None
+        if use_crop_gate:
+            crop_feat_map = feat_map
+            if field_mode and hasattr(self.predictor, "predict_logits_with_cam"):
+                _, _, crop_feat_map = self.predictor.predict_logits_with_cam(quality.rgb_array)
+            crop_result = self.crop_gate.identify(
+                quality.rgb_array,
+                feat_map=crop_feat_map,
+                fallback_crop_hint="tomato" if crop_feat_map is None else None,
+            )
+            if not crop_result.supported:
+                decision = DecisionResult(
+                    action=ACTION_EXPERT,
+                    reasons=[crop_result.message],
+                    pump_allowed=False,
+                    abstained=True,
+                )
+                advisory = lookup_advisory(None, abstained=True, csv_path=self.advisory_csv_path)
+                relay = active_relay.evaluate_and_actuate(
+                    action=decision.action, quality_passed=True, abstained=True
+                )
+                gate_cfg = self.cal_cfg["reliability_gate"]
+                base_rel_blk = check_reliability_gate(
+                    logits_1d=raw_logits,
+                    temperature=self.predictor.temperature,
+                    max_normalized_entropy=float(gate_cfg.get("max_normalized_entropy", 0.45)),
+                    min_confidence=float(gate_cfg.get("min_confidence", 0.55)),
+                    max_ood_energy=float(gate_cfg.get("max_ood_energy", -3.0)),
+                )
+                base_probs_blk = base_rel_blk["probs"]
+                base_idx_blk = int(np.argmax(base_probs_blk))
+                return PipelineOutput(
+                    model_ready=True,
+                    quality=quality,
+                    crop_result=crop_result,
+                    reliability={
+                        "reliable": False,
+                        "abstain": True,
+                        "normalized_entropy": float(base_rel_blk["normalized_entropy"]),
+                        "max_confidence": float(crop_result.confidence),
+                        "ood_energy": float(base_rel_blk["ood_energy"]),
+                        "message": crop_result.message,
+                    },
+                    top_predictions=[],
+                    severity=severity,
+                    weather=weather_ctx,
+                    decision=decision,
+                    advisory=advisory,
+                    relay=relay,
+                    latency_ms=round(latency_ms, 2),
+                    backend=self.predictor.backend,
+                    field_preprocess_info=field_info,
+                    field_adapter_info={
+                        "requested": bool(use_field_adapter),
+                        "available": adapter_available,
+                        "applied": False,
+                        "blocked_by_crop_gate": True,
+                        "baseline_class": self.predictor.classes[base_idx_blk],
+                        "baseline_confidence": float(base_probs_blk[base_idx_blk]),
+                        "baseline_reliable": bool(base_rel_blk["reliable"]),
+                    },
+                )
 
         gate_cfg = self.cal_cfg["reliability_gate"]
         base_rel = check_reliability_gate(
@@ -411,6 +510,20 @@ class SprayerPipeline:
                 min_confidence=float(a_thr.get("min_confidence", 0.80)),
                 max_ood_energy=float(a_thr.get("max_ood_energy", -4.8)),
             )
+            if adapted_sink_logits:
+                mean_sink = float(np.mean(adapted_sink_logits))
+                l15 = np.append(logits, mean_sink)
+                l15_shift = l15 - np.max(l15)
+                p15 = np.exp(l15_shift) / np.sum(np.exp(l15_shift))
+                sink_prob = float(p15[-1])
+                max_sink_p = float(a_thr.get("max_ood_sink_prob", 0.20))
+                if sink_prob > max_sink_p or int(np.argmax(p15)) == len(l15) - 1:
+                    reliability["reliable"] = False
+                    reliability["abstain"] = True
+                    reliability["message"] = (
+                        f"Debiased adapter OOD/non-target sink triggered ({sink_prob:.2f} > {max_sink_p:.2f}); "
+                        "withholding disease label and pump actuation."
+                    )
         else:
             logits = raw_logits
             reliability = base_rel
@@ -488,6 +601,7 @@ class SprayerPipeline:
         return PipelineOutput(
             model_ready=True,
             quality=quality,
+            crop_result=crop_result,
             reliability=reliability,
             top_predictions=top_preds,
             severity=severity,

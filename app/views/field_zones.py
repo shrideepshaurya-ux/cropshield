@@ -47,14 +47,14 @@ def render_field_zones(repo_root: Path) -> None:
             scan_mode = st.radio(
                 "Plot Input Mode",
                 [
-                    "Real Indian Field Nursery Plot (12 Unseen Soil Seedlings)",
+                    "Single-Site Field Nursery Plot (12 Plot-Grouped Unseen Seedlings)",
                     "Simulated 12-Sector Plot (Lab + Mixed Presets)",
                     "Upload Multi-Leaf Batch (up to 12 photos)",
                 ],
                 horizontal=False,
             )
             field_mode = st.checkbox("Enable Wild-Field Leaf Isolation + TTA", value=False, key="zone_field_mode")
-            field_adapter = st.checkbox("Use Indian Field-Adapted Head", value=True, key="zone_field_adapter")
+            field_adapter = st.checkbox("Use Single-Site Field-Adapted Head", value=True, key="zone_field_adapter")
         with c_wx1:
             temp_c = st.slider("Plot Temp (°C)", 5.0, 42.0, 24.0, 0.5, key="z_temp")
         with c_wx2:
@@ -73,7 +73,7 @@ def render_field_zones(repo_root: Path) -> None:
     }
 
     sector_inputs: list[tuple[str, bytes, str]] = []
-    if scan_mode.startswith("Real Indian"):
+    if scan_mode.startswith("Single-Site"):
         plot_dir = repo_root / "app" / "assets" / "real_field_plot"
         split_file = repo_root / "data" / "field_collection" / "field_split.json"
         raw_dir = repo_root / "data" / "field_collection" / "raw" / "dataset"
@@ -136,13 +136,19 @@ def render_field_zones(repo_root: Path) -> None:
         if fa_info.get("available") and (
             not fa_info.get("baseline_reliable")
             or (
-                scan_mode.startswith("Real Indian")
+                scan_mode.startswith("Single-Site")
                 and fa_info.get("baseline_class") != "Tomato___healthy"
             )
         ):
             baseline_false_alarms += 1
+        crop_res = getattr(res, "crop_result", None)
+        crop_str = (
+            f"{crop_res.name} ({crop_res.confidence*100:.0f}%)"
+            if crop_res is not None
+            else "Bypassed"
+        )
         action = res.decision.action if res.decision else "Expert verification"
-        top_cls = res.top_predictions[0]["class_name"] if res.top_predictions else "Rejected / None"
+        top_cls = res.top_predictions[0]["class_name"] if res.top_predictions else (f"Blocked ({crop_res.name})" if crop_res else "Rejected / None")
         top_conf = res.top_predictions[0]["probability"] * 100.0 if res.top_predictions else 0.0
         area_pct = res.severity.affected_area_pct if res.severity else 0.0
         sector_thumbs.append((sec, b_data, top_cls.replace("___", " — "), action, area_pct))
@@ -151,6 +157,7 @@ def render_field_zones(repo_root: Path) -> None:
             "Row": sec[0],
             "Col": int(sec[1:]),
             "Sample": fname,
+            "Crop Gate": crop_str,
             "Action": action,
             "Relay": "WATER PULSE ON" if (res.relay and res.relay.pump_on) else "SAFE OFF",
             "Predicted Class": top_cls.replace("___", " — "),
@@ -175,17 +182,17 @@ def render_field_zones(repo_root: Path) -> None:
         review_cnt = int(df["Action"].isin(["Expert verification", "Delay and reassess"]).sum())
         render_kpi_card("Abstained / Held Zones", str(review_cnt), "Safety-gated by OOD / Quality / Weather")
 
-    if scan_mode.startswith("Real Indian") and baseline_false_alarms > 0:
+    if scan_mode.startswith("Single-Site") and baseline_false_alarms > 0:
         if field_adapter:
             st.success(
-                f"Real-Field Adaptation Impact: Unadapted PlantVillage baseline false-alarmed on "
-                f"{baseline_false_alarms} / {total_zones} cracked-soil zones. With your 143-image Field Adapter ON, "
-                f"unnecessary spray triggers dropped to {intervene_count} / {total_zones} and abstained false alarms dropped to {review_cnt}."
+                f"Single-Site Adaptation Impact: Unadapted PlantVillage baseline false-alarmed on "
+                f"{baseline_false_alarms} / {total_zones} cracked-soil zones. With the Soil-Debiased Adapter + Crop Gate ON, "
+                f"unnecessary spray triggers dropped to {intervene_count} / {total_zones} and abstained false alarms to {review_cnt}."
             )
         else:
             st.warning(
-                f"Lab-Only Baseline Active: {review_cnt} / {total_zones} real cracked-soil seedling zones failed/abstained "
-                f"due to soil domain shift. Check 'Use Indian Field-Adapted Head' above to apply field adaptation."
+                f"Lab-Only Baseline Active: {review_cnt} / {total_zones} cracked-soil seedling zones failed/abstained "
+                f"due to soil domain shift. Check 'Use Single-Site Field-Adapted Head' above to enable field adaptation."
             )
 
     st.markdown("<div style='height:0.6rem;'></div>", unsafe_allow_html=True)
@@ -208,7 +215,7 @@ def render_field_zones(repo_root: Path) -> None:
                         scale=color_scale,
                         legend=alt.Legend(orient="bottom", columns=2, labelLimit=260),
                     ),
-                    tooltip=["Sector", "Action", "Predicted Class", "Confidence (%)", "Rough HSV Area (%)", "Relay"],
+                    tooltip=["Sector", "Crop Gate", "Action", "Predicted Class", "Confidence (%)", "Rough HSV Area (%)", "Relay"],
                 )
                 .properties(height=320)
             )

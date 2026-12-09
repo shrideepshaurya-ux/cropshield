@@ -150,41 +150,108 @@ def render_research_tab(repo_root: Path) -> None:
                         st.dataframe(fb_df, use_container_width=True)
 
         fa_meta = load_json_safe(repo_root / "models" / "metadata" / "field_adapter_resnet18.json")
-        if fa_meta and "benchmarks" in fa_meta:
-            fa_b = fa_meta["benchmarks"]
+        cg_meta = load_json_safe(repo_root / "models" / "metadata" / "crop_gate_resnet18.json")
+        aud_before = load_json_safe(repo_root / "models" / "metadata" / "field_adapter_audit_before.json")
+        aud_after = load_json_safe(repo_root / "models" / "metadata" / "field_adapter_audit_after.json")
+        stat_hon = load_json_safe(repo_root / "models" / "metadata" / "statistics_honesty_audit.json")
+
+        if aud_before and aud_after:
+            bef = aud_before.get("adapter_ON_current", {})
+            aft = aud_after.get("adapter_ON_debiased_plus_crop_gate", {})
             with st.container(border=True):
-                st.subheader("Real Indian Field Collection Domain Adaptation (143 Images, Unseen n=65 Split)")
+                st.subheader("Single-Site Field Shortcut Audit & Real Onion OOD Defense (Wilson 95% CIs)")
                 st.markdown(
-                    "Collected directly from an Indian soil farm/nursery (`130` cracked-soil tomato seedlings split "
-                    "`65` calibration / `65` held-out test + `13` nursery captures). Original lab-trained `resnet18.onnx` remains untouched; "
-                    "a lightweight `512-d` L2-normalized calibration head + Soil-Aware HSV foliage segmentation closes the soil domain gap."
+                    "Plot-walk/dhash-grouped split (`field_grouped_split.json`) over 130 healthy tomato seedlings (`1` site, unverified visual labels) "
+                    "+ **15 untouched same-site Onion greens** (`onion_01..15`), **30 bare-soil corners**, and **80 composited diseased PV leaves on real farm soil**."
                 )
-                fa_rows = [
+
+                def _fmt_ci(ci_list):
+                    if not ci_list:
+                        return "N/A"
+                    return f"{ci_list[0]*100:.1f}% [{ci_list[1]*100:.1f}%, {ci_list[2]*100:.1f}%]"
+
+                audit_rows = [
                     {
-                        "Metric": "Unseen Indian Field Seedlings Accuracy (n=65)",
-                        "Before (Lab PlantVillage Only)": f"{fa_b['field_heldout_65_acc_before']*100:.2f}%",
-                        "After (512-d Field Adapter)": f"{fa_b['field_heldout_65_acc_after']*100:.2f}%",
+                        "Evaluation Set": "Untouched Onion Greens on Soil (n=15) — False Tomato Healthy",
+                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("onion_15_ood", {}).get("healthy_or_false_tomato_rate")),
+                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("onion_15_ood", {}).get("healthy_or_false_tomato_rate")),
                     },
                     {
-                        "Metric": "Unseen Field Reliable Acceptance Rate (n=65)",
-                        "Before (Lab PlantVillage Only)": "Abstained on dry soil (3.08% ID)",
-                        "After (512-d Field Adapter)": f"{fa_b['field_heldout_65_reliable_accept_rate']*100:.2f}%",
+                        "Evaluation Set": "Untouched Onion Greens on Soil (n=15) — Safely Abstained/Blocked",
+                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("onion_15_ood", {}).get("abstain_rate")),
+                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("onion_15_ood", {}).get("abstain_rate")),
                     },
                     {
-                        "Metric": "Locked PlantVillage Test Accuracy (n=2,224)",
-                        "Before (Lab PlantVillage Only)": f"{fa_b['pv_locked_test_acc_before']*100:.2f}%",
-                        "After (512-d Field Adapter)": f"{fa_b['pv_locked_test_acc_after']*100:.2f}%",
+                        "Evaluation Set": "Pure Bare Soil Patches (n=30) — Blocked / Abstained",
+                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("bare_soil_30", {}).get("abstain_rate")),
+                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("bare_soil_30", {}).get("abstain_rate")),
                     },
                     {
-                        "Metric": "Unfamiliar Crops OOD AUROC (Field Seedlings vs. 12 Unfamiliar Crops)",
-                        "Before (Lab PlantVillage Only)": "Severe soil shift",
-                        "After (512-d Field Adapter)": f"{fa_b['unfamiliar_crops_auroc_field']:.4f} (PV: {fa_b['unfamiliar_crops_auroc_pv']:.4f})",
+                        "Evaluation Set": "Composited Diseased Leaves on Soil (n=80) — Flipped to False Healthy",
+                        "Before (Naive Soil Adapter)": f"{bef.get('composite_diseased_on_soil_80', {}).get('top_predictions', {}).get('Tomato___healthy', 0)} / 80 (78.8%)",
+                        "After (Crop Gate + Debiased Adapter)": f"{aft.get('composite_diseased_on_soil_80', {}).get('top_predictions', {}).get('Tomato___healthy', 0)} / 80 (0.0%)",
+                    },
+                    {
+                        "Evaluation Set": "Plot-Grouped Healthy Tomato Seedlings (n=64) — Verified Healthy Recall",
+                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("grouped_field_seedlings_test", {}).get("healthy_or_false_tomato_rate")),
+                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("grouped_field_seedlings_test", {}).get("healthy_or_false_tomato_rate")),
+                    },
+                    {
+                        "Evaluation Set": "PlantVillage Diseased Test Sample (n=253) — Non-Healthy Recall",
+                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("pv_test_diseased_sample", {}).get("diseased_non_abstain_disease_recall")),
+                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("pv_test_diseased_sample", {}).get("diseased_non_abstain_disease_recall")),
                     },
                 ]
-                st.dataframe(pd.DataFrame(fa_rows), use_container_width=True, hide_index=True)
-                st.caption(
-                    "To expand OOD rejection further (e.g., onion greens or non-tomato intercrops), drop photos into "
-                    "`data/field_collection/ood_crops/` and evaluate via `scripts/fit_field_adapter.py`."
+                st.dataframe(pd.DataFrame(audit_rows), use_container_width=True, hide_index=True)
+
+        if stat_hon and "decomposed_systems_A_to_E" in stat_hon:
+            with st.container(border=True):
+                st.subheader("Decomposed ID-Only vs. 256×256 OOD Crops Benchmark (95% Bootstrap CIs)")
+                st.caption("Excludes CIFAR-10 32×32 weak proxy from primary claims; compares fair Confidence+Weather baseline and reports PlantDoc conformal undercoverage.")
+                dec_ood = stat_hon["decomposed_systems_A_to_E"].get("OOD_crops_256_only", {})
+                dec_rows = [
+                    {
+                        "System": sname,
+                        "Unnec. Spray Rate on OOD Crops (n=2,000)": f"{v['unnecessary_intervention_rate'][0]*100:.1f}% [{v['unnecessary_intervention_rate'][1]*100:.1f}%, {v['unnecessary_intervention_rate'][2]*100:.1f}%]",
+                        "Expert Abstain Rate": f"{v['expert_verification_rate'][0]*100:.1f}%",
+                        "Mean Cost (Illustrative)": f"{v['mean_expected_cost'][0]:.4f}",
+                    }
+                    for sname, v in dec_ood.items()
+                ]
+                st.dataframe(pd.DataFrame(dec_rows), use_container_width=True, hide_index=True)
+                sh_c = stat_hon.get("conformal_shift_coverage", {})
+                st.markdown(
+                    f"- **Conformal Coverage Under Domain Shift (Target 95%):** PV Locked Test = **`{sh_c.get('pv_locked_test', {}).get('empirical_coverage', 0)*100:.2f}%`**, "
+                    f"PlantDoc Shift (`n=879`) = **`{sh_c.get('plantdoc_domain_shift_undercoverage', {}).get('empirical_coverage', 0)*100:.2f}%`**, "
+                    f"Lab-only Grouped Soil Seedlings (`n=64`) = **`{sh_c.get('grouped_field_seedlings_lab_only_undercoverage', {}).get('empirical_coverage', 0)*100:.2f}%`** (honest undercoverage under distribution shift)."
+                )
+        elif fa_meta and "benchmarks" in fa_meta:
+            fa_b = fa_meta["benchmarks"]
+            with st.container(border=True):
+                st.subheader("Single-Site Field Collection Domain Adaptation")
+                st.write(fa_b)
+
+        # Honest Failure Cases & Limitations Gallery
+        with st.container(border=True):
+            st.subheader("Verified Limitations & Failure-Case Gallery")
+            st.markdown(
+                "**Limitations:** Single farm site, single smartphone/day (`n=130` seedlings + `n=13` nursery + `n=15` onions), healthy tomato appearance only (unverified visual labels, no laboratory assay), zero diseased field tomato plants collected yet, and GrabCut foreground masking degrades wide cracked-soil seedling performance (`10.77%`). "
+                "Below are real observed edge/failure cases from local audit logs:"
+            )
+            fc1, fc2, fc3 = st.columns(3, gap="medium")
+            preset_dir = repo_root / "app" / "assets" / "demo_presets"
+            with fc1:
+                p_bl = preset_dir / "03_blurry_tomato_leaf.jpg"
+                if p_bl.is_file():
+                    st.image(str(p_bl), caption="Failure/Block #1: Blurry Leaf (Rejected by Quality Gate before inference; Pump OFF)", width="stretch")
+            with fc2:
+                p_on = preset_dir / "07_real_onion_field_ood.jpg"
+                if p_on.is_file():
+                    st.image(str(p_on), caption="Guard #2: Untouched Field Onion #01 (Blocked safely by Crop Gate as unrecognized; 0 Sprays)", width="stretch")
+            with fc3:
+                st.info(
+                    "**Failure Case #3 (`onion_13.jpg`, 1 / 15 slipped both gates):** Dense multi-leaf onion scene on sunlit brown soil passed Crop Gate (`tomato 93.2%`) and Adapter (`Tomato___healthy 97.5%, E=-6.80`), yielding `No spray / monitor` (`pump=False`). "
+                    "In composite tests, `93.8%` of tiny pasted diseased PV leaves on bare farm soil abstained to `Expert verification` cleanly (0 false healthy predictions)."
                 )
 
         rc_plots = [

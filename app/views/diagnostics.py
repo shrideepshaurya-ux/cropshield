@@ -63,18 +63,23 @@ def render_diagnostics(repo_root: Path) -> None:
                             if "05_real_indian_field_seedling.jpg" in available
                             else available[0]
                         )
-                    q1, q2, q3 = st.columns(3, gap="small")
+                    q1, q2, q3, q4 = st.columns(4, gap="small")
                     with q1:
-                        if st.button("NEW: Indian Field #1", width="stretch"):
+                        if st.button("Field Tomato #1", width="stretch"):
                             if "05_real_indian_field_seedling.jpg" in available:
                                 st.session_state["_target_preset"] = "05_real_indian_field_seedling.jpg"
                                 st.rerun()
                     with q2:
-                        if st.button("Diseased Tomato (Lab)", width="stretch"):
+                        if st.button("Diseased Tomato", width="stretch"):
                             st.session_state["_target_preset"] = "01_clear_diseased_tomato_early_blight.jpg"
                             st.rerun()
                     with q3:
-                        if st.button("Unfamiliar Crop (OOD)", width="stretch"):
+                        if st.button("Real Onion (OOD)", width="stretch"):
+                            if "07_real_onion_field_ood.jpg" in available:
+                                st.session_state["_target_preset"] = "07_real_onion_field_ood.jpg"
+                                st.rerun()
+                    with q4:
+                        if st.button("Apple Crop (OOD)", width="stretch"):
                             st.session_state["_target_preset"] = "04_unfamiliar_crop_apple_scab.jpg"
                             st.rerun()
                     choice = st.selectbox(
@@ -105,9 +110,14 @@ def render_diagnostics(repo_root: Path) -> None:
                 help="Removes outdoor cluttered backgrounds (soil/sky/hands) and averages 4 leaf views on CPU.",
             )
             field_adapter_on = st.checkbox(
-                "Indian Field-Adapted Head (Real Cracked-Soil Seedlings)",
+                "Single-Site Field-Adapted Head (Soil-Debiased 512-d)",
                 value=True,
-                help="Toggles the 512-d L2-normalized domain adapter calibrated on PlantVillage + real Indian field seedlings. Uncheck to compare against lab-only PlantVillage baseline.",
+                help="Toggles the 15-class soil-debiased domain adapter calibrated on PlantVillage + soil composites + single-site seedlings + PV OOD crops.",
+            )
+            crop_gate_on = st.checkbox(
+                "Pre-Classifier Crop Gate (Tomato / Grape Only)",
+                value=True,
+                help="Detects bare soil or non-target crops before disease classification and stops spray advice cleanly.",
             )
 
         with ctrl_right:
@@ -186,6 +196,7 @@ def render_diagnostics(repo_root: Path) -> None:
         longitude=lon,
         field_mode=field_mode,
         use_field_adapter=field_adapter_on,
+        use_crop_gate=crop_gate_on,
         relay_serial_port=serial_port,
         relay_dry_run=dry_run_flag,
     )
@@ -204,7 +215,20 @@ def render_diagnostics(repo_root: Path) -> None:
             prefix=tr("banner_prefix", lang),
         )
 
-    # Visual Side-by-Side Before vs. After Field Calibration Strip (whenever adapter ran)
+    # Crop Gate Banner + Side-by-Side Before vs. After Field Calibration Strip
+    crop_res_top = getattr(result, "crop_result", None)
+    if result.quality.passed and result.model_ready and crop_res_top is not None:
+        c_bg = "#ECFDF5" if crop_res_top.supported else "#FEF2F2"
+        c_bd = "#6EE7B7" if crop_res_top.supported else "#FCA5A5"
+        c_tx = "#065F46" if crop_res_top.supported else "#991B1B"
+        st.html(
+            f'<div style="border-radius:12px; padding:0.55rem 0.9rem; margin-bottom:0.55rem; '
+            f'background:{c_bg}; border:1px solid {c_bd}; color:{c_tx}; font-size:0.86rem;">'
+            f'<strong>Crop-Identification Gate:</strong> {html.escape(crop_res_top.message)} '
+            f'<span style="opacity:0.85;">(Detected: <code>{html.escape(crop_res_top.name)}</code> | '
+            f'Confidence: {crop_res_top.confidence*100:.1f}% | Green foliage: {crop_res_top.foliar_green_pct:.1f}%)</span></div>'
+        )
+
     fa_top = getattr(result, "field_adapter_info", {}) or {}
     if result.quality.passed and result.model_ready and fa_top.get("available"):
         b_cls_top = html.escape(
@@ -212,13 +236,18 @@ def render_diagnostics(repo_root: Path) -> None:
         )
         b_conf_top = float(fa_top.get("baseline_confidence", 0.0)) * 100.0
         b_rel_badge = "RELIABLE ID" if fa_top.get("baseline_reliable") else "ABSTAINED / SOIL SHIFT"
-        now_cls_top = (
-            html.escape(result.top_predictions[0]["class_name"].replace("___", " — ").replace("_", " "))
-            if result.top_predictions
-            else "N/A"
-        )
-        now_conf_top = float(result.top_predictions[0]["probability"]) * 100.0 if result.top_predictions else 0.0
-        now_rel_badge = "RELIABLE ID" if result.reliability.get("reliable") else "ABSTAINED / OOD"
+        if fa_top.get("blocked_by_crop_gate") and crop_res_top is not None:
+            now_cls_top = f"Blocked ({crop_res_top.name})"
+            now_conf_top = crop_res_top.confidence * 100.0
+            now_rel_badge = "CROP GATE STOP"
+        else:
+            now_cls_top = (
+                html.escape(result.top_predictions[0]["class_name"].replace("___", " — ").replace("_", " "))
+                if result.top_predictions
+                else "Withheld / None"
+            )
+            now_conf_top = float(result.top_predictions[0]["probability"]) * 100.0 if result.top_predictions else 0.0
+            now_rel_badge = "RELIABLE ID" if result.reliability.get("reliable") else "ABSTAINED / OOD"
         now_action_top = html.escape(result.decision.action if result.decision else "N/A")
         hsv_pct_top = result.severity.affected_area_pct if result.severity else 0.0
         cmp_l, cmp_r = st.columns(2, gap="medium")
@@ -232,14 +261,15 @@ def render_diagnostics(repo_root: Path) -> None:
                 '</div>'
             )
         with cmp_r:
-            after_title = (
-                "After 143-Image Indian Field Adapter + Soil-Aware HSV (Active)"
-                if fa_top.get("applied")
-                else "Indian Field Adapter Currently Toggled OFF (Showing Lab Baseline Above)"
-            )
-            bg_col = "#ECFDF5" if fa_top.get("applied") else "#F1F5F9"
-            bd_col = "#6EE7B7" if fa_top.get("applied") else "#CBD5E1"
-            tx_col = "#065F46" if fa_top.get("applied") else "#334155"
+            if fa_top.get("blocked_by_crop_gate"):
+                after_title = "Crop Gate Stopped Before Disease Classification (Relay SAFE OFF)"
+                bg_col, bd_col, tx_col = "#FEF2F2", "#FCA5A5", "#991B1B"
+            elif fa_top.get("applied"):
+                after_title = "After Single-Site Debiased Adapter + Soil-Aware HSV (Active)"
+                bg_col, bd_col, tx_col = "#ECFDF5", "#6EE7B7", "#065F46"
+            else:
+                after_title = "Single-Site Field Adapter Currently Toggled OFF (Lab Baseline Active)"
+                bg_col, bd_col, tx_col = "#F1F5F9", "#CBD5E1", "#334155"
             st.html(
                 f'<div style="border-radius:14px; padding:0.75rem 1rem; background:{bg_col}; border:1px solid {bd_col};">'
                 f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:{tx_col};">{after_title}</div>'
@@ -352,13 +382,13 @@ def render_diagnostics(repo_root: Path) -> None:
                 adapter_note_html = (
                     '<div style="margin-top:0.5rem; padding:0.45rem 0.6rem; border-radius:10px; '
                     'background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; font-size:0.78rem;">'
-                    f'<strong>Indian Field Adapter ON:</strong> {changed_txt}</div>'
+                    f'<strong>Single-Site Field Adapter ON:</strong> {changed_txt}</div>'
                 )
             elif fa_info.get("available"):
                 adapter_note_html = (
                     '<div style="margin-top:0.5rem; padding:0.45rem 0.6rem; border-radius:10px; '
                     'background:#FEF3C7; border:1px solid #FDE68A; color:#92400E; font-size:0.78rem;">'
-                    '<strong>Lab-Only Baseline Active:</strong> Toggle "Indian Field-Adapted Head" ON to apply real-soil adaptation.</div>'
+                    '<strong>Lab-Only Baseline Active:</strong> Toggle "Single-Site Field-Adapted Head" ON cleanly to enable field calibration.</div>'
                 )
             bars_html = ""
             for p in result.top_predictions:

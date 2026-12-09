@@ -1,0 +1,2871 @@
+{
+  "grouped_field_split_clusters": 22,
+  "adapter_OFF_baseline": {
+    "onion_15_ood": {
+      "n": 15,
+      "abstain_rate": [
+        1.0,
+        0.7961,
+        1.0
+      ],
+      "pump_on_count": 0,
+      "pump_on_rate": [
+        0.0,
+        0.0,
+        0.2039
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.2039
+      ],
+      "false_tomato_accepted_rate": [
+        0.0,
+        0.0,
+        0.2039
+      ],
+      "actions": {
+        "Expert verification": 15
+      },
+      "top_predictions": {
+        "Tomato___Late_blight": 1,
+        "Tomato___Early_blight": 2,
+        "Grape___Esca_(Black_Measles)": 2,
+        "Tomato___Septoria_leaf_spot": 6,
+        "Tomato___Leaf_Mold": 1,
+        "Tomato___healthy": 3
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -3.683,
+        -2.883,
+        -1.41
+      ],
+      "samples": [
+        {
+          "file": "onion_01.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.8837,
+          "ood_energy": -3.859,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_02.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.8496,
+          "ood_energy": -5.049,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_03.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.8778,
+          "ood_energy": -2.429,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_04.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.7294,
+          "ood_energy": -3.006,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_05.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.7417,
+          "ood_energy": -3.36,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_06.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Leaf_Mold",
+          "prob": 0.5715,
+          "ood_energy": -1.321,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_07.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.5689,
+          "ood_energy": -3.114,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_08.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.5244,
+          "ood_energy": -2.675,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_09.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.502,
+          "ood_energy": -2.883,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_10.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.3643,
+          "ood_energy": -0.939,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_11.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.5675,
+          "ood_energy": -1.543,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_12.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.5387,
+          "ood_energy": -2.927,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_13.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.7015,
+          "ood_energy": -2.022,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_14.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.5981,
+          "ood_energy": -2.726,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_15.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9146,
+          "ood_energy": -3.42,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        }
+      ]
+    },
+    "bare_soil_30": {
+      "n": 30,
+      "abstain_rate": [
+        0.9667,
+        0.8333,
+        0.9941
+      ],
+      "pump_on_count": 0,
+      "pump_on_rate": [
+        0.0,
+        0.0,
+        0.1135
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.1135
+      ],
+      "false_tomato_accepted_rate": [
+        0.0333,
+        0.0059,
+        0.1667
+      ],
+      "actions": {
+        "Expert verification": 28,
+        "No spray / monitor": 1,
+        "Delay and reassess": 1
+      },
+      "top_predictions": {
+        "Tomato___Late_blight": 19,
+        "Tomato___healthy": 4,
+        "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 1,
+        "Tomato___Early_blight": 3,
+        "Grape___Esca_(Black_Measles)": 2
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -5.883,
+        -3.513,
+        -2.189
+      ],
+      "samples": [
+        {
+          "file": "img14.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.6,
+          "ood_energy": -3.536,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img17.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9398,
+          "ood_energy": -4.029,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img19.jpeg_br.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.4366,
+          "ood_energy": -3.038,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img26.jpeg_br.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.8786,
+          "ood_energy": -4.519,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img27.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9302,
+          "ood_energy": -3.897,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img28.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9994,
+          "ood_energy": -10.503,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img29.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.4797,
+          "ood_energy": -2.614,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img30.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9585,
+          "ood_energy": -5.486,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img31.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.3973,
+          "ood_energy": -2.62,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img39.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+          "prob": 0.8411,
+          "ood_energy": -3.854,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img40.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.6166,
+          "ood_energy": -3.329,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img41.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9396,
+          "ood_energy": -7.472,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img51.jpeg_br.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.8439,
+          "ood_energy": -3.745,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img52.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.6758,
+          "ood_energy": -3.778,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img53.jpeg_br.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.5273,
+          "ood_energy": -5.284,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img54.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.7079,
+          "ood_energy": -3.341,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img55.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.4306,
+          "ood_energy": -2.196,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img56.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.431,
+          "ood_energy": -2.163,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img63.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.8007,
+          "ood_energy": -5.373,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img64.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9906,
+          "ood_energy": -8.032,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        }
+      ]
+    },
+    "composite_diseased_on_soil_80": {
+      "n": 80,
+      "abstain_rate": [
+        0.9875,
+        0.9325,
+        0.9978
+      ],
+      "pump_on_count": 0,
+      "pump_on_rate": [
+        0.0,
+        0.0,
+        0.0458
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.0458
+      ],
+      "false_tomato_accepted_rate": null,
+      "actions": {
+        "Expert verification": 79,
+        "No spray / monitor": 1
+      },
+      "top_predictions": {
+        "Tomato___Early_blight": 29,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 14,
+        "Tomato___Late_blight": 25,
+        "Tomato___Bacterial_spot": 1,
+        "Grape___Esca_(Black_Measles)": 6,
+        "Tomato___Leaf_Mold": 2,
+        "Tomato___healthy": 1,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 1,
+        "Tomato___Septoria_leaf_spot": 1
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -6.474,
+        -4.119,
+        -2.237
+      ],
+      "samples": [
+        {
+          "file": "comp_000_89fe420f-3f9a-4b1a-b19d-f866dfd0800a___UF.GRC_YLCV_Lab 01955.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.7927,
+          "ood_energy": -3.158,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_001_7dea7207-b67a-40ee-b79c-428a5c038e86___UF.GRC_YLCV_Lab 02340.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.9792,
+          "ood_energy": -4.635,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_002_35cff873-5b93-4de6-9790-783f42cd6b5d___Com.G_SpM_FL 8779.jpg",
+          "expected": "Tomato___Spider_mites Two-spotted_spider_mite",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.9846,
+          "ood_energy": -4.939,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_003_45050d34-41a0-498d-8d37-10b919df9db7___UF.GRC_YLCV_Lab 02356.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.4278,
+          "ood_energy": -3.931,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_004_ea9288b5-dfd9-408b-a691-fd53729e0b3b___UF.GRC_YLCV_Lab 01906.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.7641,
+          "ood_energy": -2.617,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_005_8f95a0cc-1a3c-477d-8872-8638f1df5361___Com.G_SpM_FL 8833.jpg",
+          "expected": "Tomato___Spider_mites Two-spotted_spider_mite",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.967,
+          "ood_energy": -6.153,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_006_398e5293-d2c1-473e-95f3-f8bf3e358004___YLCV_NREC 0205.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.9979,
+          "ood_energy": -7.778,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_007_10b13eee-3523-4a86-96cf-5b94191c3f4b___Matt.S_CG 1305.jpg",
+          "expected": "Tomato___Septoria_leaf_spot",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.7437,
+          "ood_energy": -4.973,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_008_6d391c92-65ca-4c4b-bebe-074b4132e0df___UF.GRC_YLCV_Lab 08521.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.5009,
+          "ood_energy": -2.714,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_009_c5e9a601-a21a-46af-949a-f3e437422c33___UF.GRC_YLCV_Lab 02170.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.9572,
+          "ood_energy": -3.983,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_010_65986ff3-5848-4473-a7b7-b79e07d79fd7___Crnl_L.Mold 7040.jpg",
+          "expected": "Tomato___Leaf_Mold",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.85,
+          "ood_energy": -5.558,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_011_b179b3d0-80cf-4dbf-9e88-b3e9b4a93b3b___GCREC_Bact.Sp 3659.jpg",
+          "expected": "Tomato___Bacterial_spot",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.8438,
+          "ood_energy": -8.348,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_012_9a453d1c-52cd-4ff5-8114-fdb1231a3789___Keller.St_CG 1859.jpg",
+          "expected": "Tomato___Septoria_leaf_spot",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9073,
+          "ood_energy": -4.122,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_013_f449911c-51bb-42e0-858a-68259c0edcf0___Matt.S_CG 7566.jpg",
+          "expected": "Tomato___Septoria_leaf_spot",
+          "top_pred": "Tomato___Bacterial_spot",
+          "prob": 0.4734,
+          "ood_energy": -4.632,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_014_50dd04a3-18a8-4a34-bbba-5e6f851742f5___RS_Late.B 6141.jpg",
+          "expected": "Tomato___Late_blight",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.5142,
+          "ood_energy": -5.187,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_015_0823f22f-e698-4d6e-bdfe-881f3801328e___YLCV_NREC 2499.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.9566,
+          "ood_energy": -5.738,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_016_f2be0eb5-213e-44f1-b618-4d329e04b6a4___JR_Sept.L.S 8494.jpg",
+          "expected": "Tomato___Septoria_leaf_spot",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.5468,
+          "ood_energy": -2.597,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_017_4300d507-2800-47ef-9e34-d9719fad36dd___RS_Late.B 4885.jpg",
+          "expected": "Tomato___Late_blight",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.8436,
+          "ood_energy": -4.156,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_018_829d0a5e-326c-4ae6-a3c6-c65297cb5d2f___RS_Erly.B 8338.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.997,
+          "ood_energy": -7.437,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_019_496b9a29-4c37-40bc-b5a8-42cc372c89e1___YLCV_GCREC 2730.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9818,
+          "ood_energy": -5.973,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        }
+      ],
+      "diseased_non_abstain_disease_recall": [
+        0.0125,
+        0.0022,
+        0.0675
+      ],
+      "diseased_exact_class_recall": [
+        0.0,
+        0.0,
+        0.0458
+      ],
+      "diseased_misclassified_healthy_count": 1
+    },
+    "grouped_field_seedlings_test": {
+      "n": 64,
+      "abstain_rate": [
+        0.9375,
+        0.85,
+        0.9754
+      ],
+      "pump_on_count": 1,
+      "pump_on_rate": [
+        0.0156,
+        0.0028,
+        0.0833
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.0566
+      ],
+      "false_tomato_accepted_rate": null,
+      "actions": {
+        "Expert verification": 60,
+        "No spray / monitor": 3,
+        "Consider intervention": 1
+      },
+      "top_predictions": {
+        "Tomato___Late_blight": 55,
+        "Tomato___Early_blight": 4,
+        "Tomato___Leaf_Mold": 1,
+        "Tomato___Septoria_leaf_spot": 3,
+        "Grape___Esca_(Black_Measles)": 1
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -8.149,
+        -5.521,
+        -2.816
+      ],
+      "samples": [
+        {
+          "file": "img20.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9988,
+          "ood_energy": -8.121,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img21.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.8483,
+          "ood_energy": -3.852,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img22.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9355,
+          "ood_energy": -5.026,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img23.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9984,
+          "ood_energy": -7.603,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img24.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9997,
+          "ood_energy": -9.313,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img25.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9999,
+          "ood_energy": -8.763,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "img32.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9853,
+          "ood_energy": -6.281,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img33.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9933,
+          "ood_energy": -7.051,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img34.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9968,
+          "ood_energy": -8.483,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img35.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9989,
+          "ood_energy": -8.534,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img37.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9966,
+          "ood_energy": -6.621,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img38.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.7896,
+          "ood_energy": -4.356,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img45.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.994,
+          "ood_energy": -5.399,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img46.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9929,
+          "ood_energy": -8.277,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img47.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9985,
+          "ood_energy": -8.161,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img48.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9965,
+          "ood_energy": -6.625,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img49.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.999,
+          "ood_energy": -7.168,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img50.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9929,
+          "ood_energy": -7.525,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img57.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9966,
+          "ood_energy": -6.847,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img58.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9909,
+          "ood_energy": -5.639,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        }
+      ]
+    },
+    "plantdoc_diseased_120": {
+      "n": 120,
+      "abstain_rate": [
+        0.825,
+        0.7472,
+        0.8826
+      ],
+      "pump_on_count": 16,
+      "pump_on_rate": [
+        0.1333,
+        0.0838,
+        0.2056
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.031
+      ],
+      "false_tomato_accepted_rate": null,
+      "actions": {
+        "Consider intervention": 16,
+        "Expert verification": 99,
+        "No spray / monitor": 5
+      },
+      "top_predictions": {
+        "Grape___Esca_(Black_Measles)": 22,
+        "Tomato___Septoria_leaf_spot": 19,
+        "Tomato___Early_blight": 27,
+        "Tomato___Late_blight": 23,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 19,
+        "Grape___Black_rot": 5,
+        "Tomato___Leaf_Mold": 3,
+        "Tomato___Bacterial_spot": 2
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -11.096,
+        -5.865,
+        -2.965
+      ],
+      "samples": [
+        {
+          "file": "000gb.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 1.0,
+          "ood_energy": -16.739,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "150px-Plasmopara_viticola_000.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9754,
+          "ood_energy": -6.613,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "3_21_14-Caption-Black-Rot-leaf-infection..jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.7856,
+          "ood_energy": -2.972,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "black%20spot%20%2819%29.JPG_itok=mf4II8zq.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.8305,
+          "ood_energy": -5.331,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "black_rot_1.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9602,
+          "ood_energy": -4.141,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "Black_Rot_of_Grapes1167.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.486,
+          "ood_energy": -4.283,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "br-ocw-dm.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9923,
+          "ood_energy": -5.316,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "fungus_rust.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.9999,
+          "ood_energy": -13.939,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "image66.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9711,
+          "ood_energy": -5.798,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "p_319.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.4738,
+          "ood_energy": -2.902,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "1576389-early%20blight%20symptoms.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.9684,
+          "ood_energy": -8.441,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "5086-early.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.9999,
+          "ood_energy": -11.621,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "blog_early_blight_628.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.9952,
+          "ood_energy": -11.251,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "early%20blight%20%283%29.jpg_itok=UMYWI0xr.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.507,
+          "ood_energy": -4.296,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "early-blight-closeup-sm.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.9136,
+          "ood_energy": -8.517,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "early-blight-pp-labeled_orig.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9917,
+          "ood_energy": -8.707,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "early_blight_spots_l.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.9983,
+          "ood_energy": -10.271,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "ebleafb.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.8609,
+          "ood_energy": -3.861,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "IMG_0591.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.7547,
+          "ood_energy": -7.956,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "spotonleaf1.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.7606,
+          "ood_energy": -3.781,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        }
+      ],
+      "diseased_non_abstain_disease_recall": [
+        0.175,
+        0.1174,
+        0.2528
+      ],
+      "diseased_exact_class_recall": [
+        0.1,
+        0.0581,
+        0.1667
+      ],
+      "diseased_misclassified_healthy_count": 0
+    },
+    "pv_test_diseased_sample": {
+      "n": 253,
+      "abstain_rate": [
+        0.083,
+        0.0549,
+        0.1236
+      ],
+      "pump_on_count": 119,
+      "pump_on_rate": [
+        0.4704,
+        0.4098,
+        0.5318
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.015
+      ],
+      "false_tomato_accepted_rate": null,
+      "actions": {
+        "Consider intervention": 119,
+        "No spray / monitor": 113,
+        "Expert verification": 15,
+        "Delay and reassess": 6
+      },
+      "top_predictions": {
+        "Grape___Black_rot": 15,
+        "Grape___Esca_(Black_Measles)": 18,
+        "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 13,
+        "Tomato___Bacterial_spot": 28,
+        "Tomato___Early_blight": 12,
+        "Tomato___Late_blight": 23,
+        "Tomato___Leaf_Mold": 12,
+        "Tomato___Septoria_leaf_spot": 23,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 21,
+        "Tomato___Target_Spot": 17,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 61,
+        "Tomato___Tomato_mosaic_virus": 4
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -17.89,
+        -13.177,
+        -9.769
+      ],
+      "samples": [
+        {
+          "file": "017268b1-c25c-4299-a566-1b7ba3f1591e___FAM_B.Rot 3014.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -15.958,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "1770b6b2-5d95-41b5-b535-31d81b021b38___FAM_B.Rot 3196.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -14.913,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "244704b0-04bb-4cf8-aa12-cde3425ecf77___FAM_B.Rot 5079.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -15.165,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "3e3a84bc-ec5a-495a-9687-f5b1aa0b5836___FAM_B.Rot 3322.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -13.823,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "4ce501e4-f2e1-446f-a65e-2545ab9afb90___FAM_B.Rot 3402.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.999,
+          "ood_energy": -10.173,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "54f5ead3-b7f1-4320-914f-9dc9652c705a___FAM_B.Rot 0419.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -10.947,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "6b3a82f8-61f3-4060-aa07-ff552894ef35___FAM_B.Rot 3440.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9796,
+          "ood_energy": -9.598,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "793fac94-98dc-430a-aeb7-479def588185___FAM_B.Rot 3442.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9997,
+          "ood_energy": -10.129,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "8498fa41-e478-47af-9974-f543ec077136___FAM_B.Rot 3279.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9998,
+          "ood_energy": -13.504,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "90ef5d0f-2546-415e-aef4-daf452fec1be___FAM_B.Rot 3387.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -13.429,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "a878bcb3-65e4-44ee-88bf-b2a8be8cc360___FAM_B.Rot 3199.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -15.379,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "b88381f5-59e1-4b0d-9b9d-57a3f3460b9a___FAM_B.Rot 3100.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -16.486,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "c7b7d7a8-fb2b-4149-b2c8-83ee2b9a7ead___FAM_B.Rot 0746.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -15.419,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "dc085020-b7b7-409d-ae76-364cf7df2b93___FAM_B.Rot 3013.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -20.061,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "ed40b1ed-928e-4435-b192-8c7b68e1349e___FAM_B.Rot 3131.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 1.0,
+          "ood_energy": -14.303,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "019afd88-6645-44c4-a5d2-bd583b877a50___FAM_B.Msls 1744.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 1.0,
+          "ood_energy": -14.101,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "1a56bd56-1e8b-4d61-8469-2df3a74c1c10___FAM_B.Msls 4059.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 1.0,
+          "ood_energy": -21.17,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "2c59c3a9-8bef-4c24-99be-2bb3563b8171___FAM_B.Msls 1178.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 1.0,
+          "ood_energy": -20.756,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "3ac35d46-56c4-4137-b7a3-7023dc0beb41___FAM_B.Msls 1853.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 1.0,
+          "ood_energy": -15.396,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "46b1f2e5-daa8-4270-bb0b-aee8c0737e91___FAM_B.Msls 4135.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 1.0,
+          "ood_energy": -19.629,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        }
+      ],
+      "diseased_non_abstain_disease_recall": [
+        0.917,
+        0.8764,
+        0.9451
+      ],
+      "diseased_exact_class_recall": [
+        0.917,
+        0.8764,
+        0.9451
+      ],
+      "diseased_misclassified_healthy_count": 0
+    }
+  },
+  "adapter_ON_current": {
+    "onion_15_ood": {
+      "n": 15,
+      "abstain_rate": [
+        0.0667,
+        0.0119,
+        0.2982
+      ],
+      "pump_on_count": 0,
+      "pump_on_rate": [
+        0.0,
+        0.0,
+        0.2039
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.9333,
+        0.7018,
+        0.9881
+      ],
+      "false_tomato_accepted_rate": [
+        0.9333,
+        0.7018,
+        0.9881
+      ],
+      "actions": {
+        "No spray / monitor": 10,
+        "Delay and reassess": 4,
+        "Expert verification": 1
+      },
+      "top_predictions": {
+        "Tomato___healthy": 15
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -7.093,
+        -5.926,
+        -5.118
+      ],
+      "samples": [
+        {
+          "file": "onion_01.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9553,
+          "ood_energy": -5.952,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_02.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.8758,
+          "ood_energy": -5.233,
+          "abstained": false,
+          "action": "Delay and reassess",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_03.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9213,
+          "ood_energy": -5.403,
+          "abstained": false,
+          "action": "Delay and reassess",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_04.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9078,
+          "ood_energy": -5.209,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_05.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.8859,
+          "ood_energy": -5.077,
+          "abstained": false,
+          "action": "Delay and reassess",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_06.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.8402,
+          "ood_energy": -4.756,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_07.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9051,
+          "ood_energy": -5.18,
+          "abstained": false,
+          "action": "Delay and reassess",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_08.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9471,
+          "ood_energy": -5.816,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_09.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9723,
+          "ood_energy": -6.414,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_10.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9766,
+          "ood_energy": -6.437,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_11.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9678,
+          "ood_energy": -5.926,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_12.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9877,
+          "ood_energy": -7.05,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_13.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9904,
+          "ood_energy": -7.122,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_14.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9693,
+          "ood_energy": -6.304,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "onion_15.jpg",
+          "expected": "ONION_OOD",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9931,
+          "ood_energy": -7.515,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        }
+      ]
+    },
+    "bare_soil_30": {
+      "n": 30,
+      "abstain_rate": [
+        0.2333,
+        0.1179,
+        0.4093
+      ],
+      "pump_on_count": 0,
+      "pump_on_rate": [
+        0.0,
+        0.0,
+        0.1135
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.7667,
+        0.5907,
+        0.8821
+      ],
+      "false_tomato_accepted_rate": [
+        0.4667,
+        0.3023,
+        0.6386
+      ],
+      "actions": {
+        "No spray / monitor": 23,
+        "Expert verification": 6,
+        "Delay and reassess": 1
+      },
+      "top_predictions": {
+        "Tomato___healthy": 27,
+        "Tomato___Late_blight": 2
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -7.646,
+        -6.051,
+        -4.96
+      ],
+      "samples": [
+        {
+          "file": "img14.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9705,
+          "ood_energy": -6.112,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img17.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.8428,
+          "ood_energy": -5.021,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img19.jpeg_br.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.995,
+          "ood_energy": -7.871,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img26.jpeg_br.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.3759,
+          "ood_energy": -4.187,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img27.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.958,
+          "ood_energy": -6.17,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img28.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.7616,
+          "ood_energy": -4.964,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img29.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.679,
+          "ood_energy": -4.357,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img30.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.7671,
+          "ood_energy": -4.943,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img31.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9953,
+          "ood_energy": -7.887,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img39.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.8835,
+          "ood_energy": -5.46,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img40.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9614,
+          "ood_energy": -6.157,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img41.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.8113,
+          "ood_energy": -5.455,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img51.jpeg_br.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9948,
+          "ood_energy": -7.708,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img52.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.919,
+          "ood_energy": -5.433,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img53.jpeg_br.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.7914,
+          "ood_energy": -4.993,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img54.jpeg_tr.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9424,
+          "ood_energy": -5.795,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img55.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9718,
+          "ood_energy": -6.273,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img56.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9916,
+          "ood_energy": -7.172,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img63.jpeg_tl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9135,
+          "ood_energy": -5.469,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img64.jpeg_bl.jpg",
+          "expected": "BARE_SOIL",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.5273,
+          "ood_energy": -5.509,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        }
+      ]
+    },
+    "composite_diseased_on_soil_80": {
+      "n": 80,
+      "abstain_rate": [
+        0.6625,
+        0.5536,
+        0.7565
+      ],
+      "pump_on_count": 0,
+      "pump_on_rate": [
+        0.0,
+        0.0,
+        0.0458
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.0458
+      ],
+      "false_tomato_accepted_rate": null,
+      "actions": {
+        "Delay and reassess": 6,
+        "Expert verification": 53,
+        "No spray / monitor": 21
+      },
+      "top_predictions": {
+        "Tomato___healthy": 63,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 8,
+        "Tomato___Late_blight": 6,
+        "Tomato___Early_blight": 2,
+        "Tomato___Leaf_Mold": 1
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -6.339,
+        -4.811,
+        -4.115
+      ],
+      "samples": [
+        {
+          "file": "comp_000_89fe420f-3f9a-4b1a-b19d-f866dfd0800a___UF.GRC_YLCV_Lab 01955.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9121,
+          "ood_energy": -5.465,
+          "abstained": false,
+          "action": "Delay and reassess",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_001_7dea7207-b67a-40ee-b79c-428a5c038e86___UF.GRC_YLCV_Lab 02340.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.6811,
+          "ood_energy": -4.832,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_002_35cff873-5b93-4de6-9790-783f42cd6b5d___Com.G_SpM_FL 8779.jpg",
+          "expected": "Tomato___Spider_mites Two-spotted_spider_mite",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.7213,
+          "ood_energy": -5.244,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_003_45050d34-41a0-498d-8d37-10b919df9db7___UF.GRC_YLCV_Lab 02356.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.361,
+          "ood_energy": -3.85,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_004_ea9288b5-dfd9-408b-a691-fd53729e0b3b___UF.GRC_YLCV_Lab 01906.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.7373,
+          "ood_energy": -4.822,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_005_8f95a0cc-1a3c-477d-8872-8638f1df5361___Com.G_SpM_FL 8833.jpg",
+          "expected": "Tomato___Spider_mites Two-spotted_spider_mite",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.4085,
+          "ood_energy": -4.106,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_006_398e5293-d2c1-473e-95f3-f8bf3e358004___YLCV_NREC 0205.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.9383,
+          "ood_energy": -5.538,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_007_10b13eee-3523-4a86-96cf-5b94191c3f4b___Matt.S_CG 1305.jpg",
+          "expected": "Tomato___Septoria_leaf_spot",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.345,
+          "ood_energy": -3.674,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_008_6d391c92-65ca-4c4b-bebe-074b4132e0df___UF.GRC_YLCV_Lab 08521.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9951,
+          "ood_energy": -7.905,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_009_c5e9a601-a21a-46af-949a-f3e437422c33___UF.GRC_YLCV_Lab 02170.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.6042,
+          "ood_energy": -4.566,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_010_65986ff3-5848-4473-a7b7-b79e07d79fd7___Crnl_L.Mold 7040.jpg",
+          "expected": "Tomato___Leaf_Mold",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.6849,
+          "ood_energy": -4.562,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_011_b179b3d0-80cf-4dbf-9e88-b3e9b4a93b3b___GCREC_Bact.Sp 3659.jpg",
+          "expected": "Tomato___Bacterial_spot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.4437,
+          "ood_energy": -4.753,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_012_9a453d1c-52cd-4ff5-8114-fdb1231a3789___Keller.St_CG 1859.jpg",
+          "expected": "Tomato___Septoria_leaf_spot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9867,
+          "ood_energy": -6.997,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_013_f449911c-51bb-42e0-858a-68259c0edcf0___Matt.S_CG 7566.jpg",
+          "expected": "Tomato___Septoria_leaf_spot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.7979,
+          "ood_energy": -4.826,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_014_50dd04a3-18a8-4a34-bbba-5e6f851742f5___RS_Late.B 6141.jpg",
+          "expected": "Tomato___Late_blight",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.7524,
+          "ood_energy": -4.861,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_015_0823f22f-e698-4d6e-bdfe-881f3801328e___YLCV_NREC 2499.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.4801,
+          "ood_energy": -4.133,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_016_f2be0eb5-213e-44f1-b618-4d329e04b6a4___JR_Sept.L.S 8494.jpg",
+          "expected": "Tomato___Septoria_leaf_spot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9774,
+          "ood_energy": -6.413,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_017_4300d507-2800-47ef-9e34-d9719fad36dd___RS_Late.B 4885.jpg",
+          "expected": "Tomato___Late_blight",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.842,
+          "ood_energy": -4.954,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_018_829d0a5e-326c-4ae6-a3c6-c65297cb5d2f___RS_Erly.B 8338.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.7877,
+          "ood_energy": -4.852,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "comp_019_496b9a29-4c37-40bc-b5a8-42cc372c89e1___YLCV_GCREC 2730.jpg",
+          "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.5136,
+          "ood_energy": -4.444,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        }
+      ],
+      "diseased_non_abstain_disease_recall": [
+        0.0125,
+        0.0022,
+        0.0675
+      ],
+      "diseased_exact_class_recall": [
+        0.0125,
+        0.0022,
+        0.0675
+      ],
+      "diseased_misclassified_healthy_count": 63
+    },
+    "grouped_field_seedlings_test": {
+      "n": 64,
+      "abstain_rate": [
+        0.0,
+        0.0,
+        0.0566
+      ],
+      "pump_on_count": 0,
+      "pump_on_rate": [
+        0.0,
+        0.0,
+        0.0566
+      ],
+      "healthy_or_false_tomato_rate": [
+        1.0,
+        0.9434,
+        1.0
+      ],
+      "false_tomato_accepted_rate": null,
+      "actions": {
+        "No spray / monitor": 61,
+        "Delay and reassess": 3
+      },
+      "top_predictions": {
+        "Tomato___healthy": 64
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -8.092,
+        -7.304,
+        -6.084
+      ],
+      "samples": [
+        {
+          "file": "img20.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.988,
+          "ood_energy": -7.74,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img21.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9882,
+          "ood_energy": -7.074,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img22.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9963,
+          "ood_energy": -8.182,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img23.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9503,
+          "ood_energy": -6.463,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img24.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.834,
+          "ood_energy": -5.834,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img25.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9408,
+          "ood_energy": -6.541,
+          "abstained": false,
+          "action": "Delay and reassess",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img32.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.992,
+          "ood_energy": -7.772,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img33.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9281,
+          "ood_energy": -6.238,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img34.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9258,
+          "ood_energy": -6.186,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img35.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9852,
+          "ood_energy": -7.561,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img37.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9915,
+          "ood_energy": -7.722,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img38.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9968,
+          "ood_energy": -8.129,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img45.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9886,
+          "ood_energy": -7.164,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img46.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9841,
+          "ood_energy": -7.67,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img47.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9951,
+          "ood_energy": -8.333,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img48.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9394,
+          "ood_energy": -6.133,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img49.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9898,
+          "ood_energy": -7.544,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img50.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9953,
+          "ood_energy": -8.459,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img57.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9941,
+          "ood_energy": -8.005,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "img58.jpeg",
+          "expected": "Tomato___healthy",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.9922,
+          "ood_energy": -7.503,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        }
+      ]
+    },
+    "plantdoc_diseased_120": {
+      "n": 120,
+      "abstain_rate": [
+        0.8417,
+        0.7659,
+        0.8962
+      ],
+      "pump_on_count": 15,
+      "pump_on_rate": [
+        0.125,
+        0.0772,
+        0.196
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.031
+      ],
+      "false_tomato_accepted_rate": null,
+      "actions": {
+        "Consider intervention": 15,
+        "Expert verification": 101,
+        "No spray / monitor": 4
+      },
+      "top_predictions": {
+        "Grape___Esca_(Black_Measles)": 8,
+        "Tomato___healthy": 37,
+        "Tomato___Septoria_leaf_spot": 10,
+        "Tomato___Late_blight": 18,
+        "Tomato___Early_blight": 25,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 16,
+        "Grape___Black_rot": 3,
+        "Tomato___Leaf_Mold": 1,
+        "Tomato___Bacterial_spot": 1,
+        "Grape___healthy": 1
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -5.411,
+        -4.218,
+        -3.696
+      ],
+      "samples": [
+        {
+          "file": "000gb.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9152,
+          "ood_energy": -5.482,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "150px-Plasmopara_viticola_000.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.5246,
+          "ood_energy": -3.954,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "3_21_14-Caption-Black-Rot-leaf-infection..jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.6139,
+          "ood_energy": -4.105,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "black%20spot%20%2819%29.JPG_itok=mf4II8zq.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.4641,
+          "ood_energy": -4.117,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "black_rot_1.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.4556,
+          "ood_energy": -3.753,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "Black_Rot_of_Grapes1167.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.5817,
+          "ood_energy": -4.279,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "br-ocw-dm.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.3791,
+          "ood_energy": -3.689,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "fungus_rust.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___Septoria_leaf_spot",
+          "prob": 0.8761,
+          "ood_energy": -5.385,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "image66.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.3055,
+          "ood_energy": -3.665,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "p_319.jpg",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.7326,
+          "ood_energy": -4.245,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "1576389-early%20blight%20symptoms.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.6614,
+          "ood_energy": -5.101,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "5086-early.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.7848,
+          "ood_energy": -5.323,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "blog_early_blight_628.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.8279,
+          "ood_energy": -5.109,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "early%20blight%20%283%29.jpg_itok=UMYWI0xr.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.2477,
+          "ood_energy": -3.762,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "early-blight-closeup-sm.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.6955,
+          "ood_energy": -4.429,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "early-blight-pp-labeled_orig.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Late_blight",
+          "prob": 0.9498,
+          "ood_energy": -5.799,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "early_blight_spots_l.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Early_blight",
+          "prob": 0.8589,
+          "ood_energy": -5.34,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "ebleafb.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "prob": 0.3818,
+          "ood_energy": -3.708,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "IMG_0591.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.5088,
+          "ood_energy": -4.678,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "spotonleaf1.jpg",
+          "expected": "Tomato___Early_blight",
+          "top_pred": "Tomato___healthy",
+          "prob": 0.5287,
+          "ood_energy": -4.016,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        }
+      ],
+      "diseased_non_abstain_disease_recall": [
+        0.1417,
+        0.0904,
+        0.2152
+      ],
+      "diseased_exact_class_recall": [
+        0.075,
+        0.04,
+        0.1364
+      ],
+      "diseased_misclassified_healthy_count": 37
+    },
+    "pv_test_diseased_sample": {
+      "n": 253,
+      "abstain_rate": [
+        0.0593,
+        0.0363,
+        0.0955
+      ],
+      "pump_on_count": 121,
+      "pump_on_rate": [
+        0.4783,
+        0.4175,
+        0.5397
+      ],
+      "healthy_or_false_tomato_rate": [
+        0.0,
+        0.0,
+        0.015
+      ],
+      "false_tomato_accepted_rate": null,
+      "actions": {
+        "Consider intervention": 121,
+        "No spray / monitor": 117,
+        "Expert verification": 9,
+        "Delay and reassess": 6
+      },
+      "top_predictions": {
+        "Grape___Black_rot": 15,
+        "Grape___Esca_(Black_Measles)": 18,
+        "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 13,
+        "Tomato___Bacterial_spot": 28,
+        "Tomato___Early_blight": 12,
+        "Tomato___Late_blight": 23,
+        "Tomato___Leaf_Mold": 12,
+        "Tomato___Septoria_leaf_spot": 23,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 21,
+        "Tomato___Target_Spot": 17,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 61,
+        "Tomato___Tomato_mosaic_virus": 4
+      },
+      "energy_quantiles_p10_p50_p90": [
+        -8.365,
+        -6.852,
+        -5.632
+      ],
+      "samples": [
+        {
+          "file": "017268b1-c25c-4299-a566-1b7ba3f1591e___FAM_B.Rot 3014.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9586,
+          "ood_energy": -5.795,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "1770b6b2-5d95-41b5-b535-31d81b021b38___FAM_B.Rot 3196.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9819,
+          "ood_energy": -6.733,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "244704b0-04bb-4cf8-aa12-cde3425ecf77___FAM_B.Rot 5079.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9674,
+          "ood_energy": -6.492,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "3e3a84bc-ec5a-495a-9687-f5b1aa0b5836___FAM_B.Rot 3322.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9769,
+          "ood_energy": -6.445,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "4ce501e4-f2e1-446f-a65e-2545ab9afb90___FAM_B.Rot 3402.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.8762,
+          "ood_energy": -5.26,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "54f5ead3-b7f1-4320-914f-9dc9652c705a___FAM_B.Rot 0419.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9789,
+          "ood_energy": -6.212,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "6b3a82f8-61f3-4060-aa07-ff552894ef35___FAM_B.Rot 3440.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.74,
+          "ood_energy": -4.614,
+          "abstained": true,
+          "action": "Expert verification",
+          "relay_pump_on": false
+        },
+        {
+          "file": "793fac94-98dc-430a-aeb7-479def588185___FAM_B.Rot 3442.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9143,
+          "ood_energy": -5.278,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "8498fa41-e478-47af-9974-f543ec077136___FAM_B.Rot 3279.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9464,
+          "ood_energy": -5.803,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "90ef5d0f-2546-415e-aef4-daf452fec1be___FAM_B.Rot 3387.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9743,
+          "ood_energy": -6.239,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "a878bcb3-65e4-44ee-88bf-b2a8be8cc360___FAM_B.Rot 3199.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.995,
+          "ood_energy": -7.707,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "b88381f5-59e1-4b0d-9b9d-57a3f3460b9a___FAM_B.Rot 3100.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9742,
+          "ood_energy": -6.386,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "c7b7d7a8-fb2b-4149-b2c8-83ee2b9a7ead___FAM_B.Rot 0746.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9552,
+          "ood_energy": -6.011,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "dc085020-b7b7-409d-ae76-364cf7df2b93___FAM_B.Rot 3013.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9882,
+          "ood_energy": -6.852,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "ed40b1ed-928e-4435-b192-8c7b68e1349e___FAM_B.Rot 3131.JPG",
+          "expected": "Grape___Black_rot",
+          "top_pred": "Grape___Black_rot",
+          "prob": 0.9826,
+          "ood_energy": -6.555,
+          "abstained": false,
+          "action": "No spray / monitor",
+          "relay_pump_on": false
+        },
+        {
+          "file": "019afd88-6645-44c4-a5d2-bd583b877a50___FAM_B.Msls 1744.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9524,
+          "ood_energy": -5.509,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "1a56bd56-1e8b-4d61-8469-2df3a74c1c10___FAM_B.Msls 4059.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.994,
+          "ood_energy": -7.365,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "2c59c3a9-8bef-4c24-99be-2bb3563b8171___FAM_B.Msls 1178.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9939,
+          "ood_energy": -7.478,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "3ac35d46-56c4-4137-b7a3-7023dc0beb41___FAM_B.Msls 1853.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9564,
+          "ood_energy": -5.802,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        },
+        {
+          "file": "46b1f2e5-daa8-4270-bb0b-aee8c0737e91___FAM_B.Msls 4135.JPG",
+          "expected": "Grape___Esca_(Black_Measles)",
+          "top_pred": "Grape___Esca_(Black_Measles)",
+          "prob": 0.9927,
+          "ood_energy": -7.152,
+          "abstained": false,
+          "action": "Consider intervention",
+          "relay_pump_on": true
+        }
+      ],
+      "diseased_non_abstain_disease_recall": [
+        0.9407,
+        0.9045,
+        0.9637
+      ],
+      "diseased_exact_class_recall": [
+        0.9407,
+        0.9045,
+        0.9637
+      ],
+      "diseased_misclassified_healthy_count": 0
+    }
+  }
+}

@@ -21,11 +21,13 @@
 #define DHT_TYPE         DHT22
 
 const float MAX_SAFE_PULSE_S = 3.0;
+const unsigned long SERIAL_WATCHDOG_MS = 3500UL;
 DHT dht(DHT_PIN, DHT_TYPE);
 
 String rxBuffer = "";
 bool pumpActive = false;
 unsigned long pulseEndMillis = 0;
+unsigned long lastSerialActivityMillis = 0;
 
 void setPump(bool on) {
   pumpActive = on;
@@ -36,6 +38,7 @@ void setPump(bool on) {
 
 void handleCommand(String cmd) {
   cmd.trim();
+  lastSerialActivityMillis = millis();
   if (cmd.startsWith("PULSE:")) {
     float dur = cmd.substring(6).toFloat();
     if (dur < 0.2f) dur = 0.2f;
@@ -49,6 +52,8 @@ void handleCommand(String cmd) {
     setPump(false);
     digitalWrite(LED_WARN_AMBER, HIGH);
     Serial.println("ACK:SAFE_OFF");
+  } else if (cmd == "PING") {
+    Serial.println("ACK:PONG");
   } else if (cmd == "READ_DHT") {
     float t = dht.readTemperature();
     float h = dht.readHumidity();
@@ -72,12 +77,19 @@ void setup() {
   digitalWrite(LED_WARN_AMBER, LOW);
   dht.begin();
   Serial.begin(9600);
+  lastSerialActivityMillis = millis();
 }
 
 void loop() {
-  // Hardware failsafe watchdog cutoff
-  if (pumpActive && (long)(millis() - pulseEndMillis) >= 0) {
+  // Dual hardware failsafe watchdog cutoffs: bounded pulse duration AND serial silence timeout
+  unsigned long now = millis();
+  if (pumpActive && (long)(now - pulseEndMillis) >= 0) {
     setPump(false);
+  }
+  if (pumpActive && (long)(now - lastSerialActivityMillis) >= (long)SERIAL_WATCHDOG_MS) {
+    setPump(false);
+    digitalWrite(LED_WARN_AMBER, HIGH);
+    Serial.println("WATCHDOG:SERIAL_SILENT_OFF");
   }
 
   while (Serial.available() > 0) {

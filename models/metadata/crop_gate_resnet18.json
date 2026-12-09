@@ -1,0 +1,49 @@
+{
+  "backbone": "resnet18",
+  "method": "Zero-PyTorch 512-d L2 logistic crop gate calibrated on PlantVillage cal + soil composites + single-site field_adapt + bare soil + PV OOD crops (0 onion training images)",
+  "classes": [
+    "tomato",
+    "grape",
+    "bare_soil",
+    "non_target_crop"
+  ],
+  "min_conf": 0.7825,
+  "min_foliar_green_pct": 1.6,
+  "eval_no_onion_leakage": {
+    "crop_classes_labels": [
+      "tomato",
+      "grape",
+      "bare_soil",
+      "non_target_crop"
+    ],
+    "confusion_matrix_pvtest_fieldtest_pvoood": [
+      [
+        1856,
+        1,
+        0,
+        21
+      ],
+      [
+        1,
+        407,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        46,
+        1,
+        0,
+        433
+      ]
+    ],
+    "pv_tomato_grape_wrongly_rejected_rate": 0.0409,
+    "field_tomato_wrongly_rejected_rate": 0.0312,
+    "unfamiliar_pv_ood_crop_accepted_rate": 0.0229
+  }
+}

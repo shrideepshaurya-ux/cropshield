@@ -1,4 +1,4 @@
-"""Fit & evaluate 512-d L2-normalized Indian Field Calibration Adapter (no PyTorch needed)."""
+"""Fit soil-debiased 15-class Indian Field Adapter & 512-d Crop Gate (zero onion/test leakage)."""
 
 from __future__ import annotations
 
@@ -7,57 +7,83 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import cv2
 import numpy as np
 import onnxruntime as ort
-from PIL import Image
+from PIL import Image, ImageOps
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score, roc_curve
+from sklearn.metrics import confusion_matrix, roc_auc_score
 
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from src.calibration.temperature_scaling import softmax_logits
+from src.crop_gate.identify import estimate_foliar_green_pct
 from src.data.audit import discover_dataset_root, load_dataset_config
-from src.inference.explainability import (
-    _build_float_value_info,
-    _encode_proto_fields,
-    _parse_proto_fields,
-)
+from src.inference.explainability import _build_float_value_info, _encode_proto_fields, _parse_proto_fields
 from src.inference.pipeline import preprocess_rgb_for_imagenet
-from src.models.dataset import build_plantdoc_eval_records, load_split_json
+from src.models.dataset import load_split_json
 from src.uncertainty.entropy import normalized_entropy
 
 
 def _patch_for_logits_and_embedding(onnx_bytes: bytes) -> bytes:
-    model_fields = _parse_proto_fields(onnx_bytes)
-    graph_idx = next(i for i, (fn, _, _) in enumerate(model_fields) if fn == 7)
-    graph_fields = _parse_proto_fields(model_fields[graph_idx][2])
-    graph_fields.append((12, 2, _build_float_value_info("/features/Flatten_output_0")))
-    model_fields[graph_idx] = (7, 2, _encode_proto_fields(graph_fields))
-    return _encode_proto_fields(model_fields)
+    fields = _parse_proto_fields(onnx_bytes)
+    g_idx = next(i for i, (fn, _, _) in enumerate(fields) if fn == 7)
+    g_fields = _parse_proto_fields(fields[g_idx][2])
+    g_fields.append((12, 2, _build_float_value_info("/features/Flatten_output_0")))
+    fields[g_idx] = (7, 2, _encode_proto_fields(g_fields))
+    return _encode_proto_fields(fields)
 
 
-def _extract_batch(sess: ort.InferenceSession, paths: list[Path], batch_size: int = 32) -> tuple[np.ndarray, np.ndarray]:
+def _load_rgb(path: Path, thumb: int = 384) -> np.ndarray:
+    with Image.open(path) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        im.thumbnail((thumb, thumb), Image.Resampling.BILINEAR)
+        return np.asarray(im, dtype=np.uint8)
+
+
+def _extract_rgbs(sess: ort.InferenceSession, rgbs: list[np.ndarray], batch_size: int = 48) -> tuple[np.ndarray, np.ndarray]:
     in_name = sess.get_inputs()[0].name
     logs, embs = [], []
-    for i in range(0, len(paths), batch_size):
-        tensors = []
-        for p in paths[i : i + batch_size]:
-            with Image.open(p) as im:
-                rgb_im = im.convert("RGB")
-                rgb_im.thumbnail((448, 448), Image.Resampling.BILINEAR)
-                rgb = np.asarray(rgb_im, dtype=np.uint8)
-            tensors.append(preprocess_rgb_for_imagenet(rgb, 224))
-        out = sess.run(None, {in_name: np.concatenate(tensors, axis=0)})
+    for i in range(0, len(rgbs), batch_size):
+        batch = np.concatenate([preprocess_rgb_for_imagenet(r, 224) for r in rgbs[i : i + batch_size]], axis=0)
+        out = sess.run(None, {in_name: batch})
         logs.append(np.asarray(out[0], dtype=np.float64))
         embs.append(np.asarray(out[1], dtype=np.float64))
     return np.concatenate(logs, axis=0), np.concatenate(embs, axis=0)
 
 
+def _fast_pv_composite(leaf_rgb: np.ndarray, soil_rgb: np.ndarray) -> np.ndarray:
+    """Fast studio-background removal using corner color distance (<1 ms/img, zero GrabCut bottleneck)."""
+    lh, lw = leaf_rgb.shape[:2]
+    corners = np.concatenate(
+        [
+            leaf_rgb[:12, :12].reshape(-1, 3),
+            leaf_rgb[:12, -12:].reshape(-1, 3),
+            leaf_rgb[-12:, :12].reshape(-1, 3),
+            leaf_rgb[-12:, -12:].reshape(-1, 3),
+        ],
+        axis=0,
+    ).astype(np.float32)
+    bg_color = np.median(corners, axis=0)
+    dist = np.linalg.norm(leaf_rgb.astype(np.float32) - bg_color, axis=2)
+    hsv = cv2.cvtColor(leaf_rgb, cv2.COLOR_RGB2HSV)
+    fg = ((dist > 26.0) | (hsv[:, :, 1] > 48)).astype(np.float32)
+    fg = cv2.GaussianBlur(fg, (5, 5), 0)[..., None]
+
+    scale = 2 if lh < 300 else 1
+    sh, sw = lh * scale, lw * scale
+    bg = cv2.resize(soil_rgb, (sw, sh), interpolation=cv2.INTER_LINEAR)
+    y0, x0 = (sh - lh) // 2, (sw - lw) // 2
+    comp = bg.copy()
+    patch = comp[y0 : y0 + lh, x0 : x0 + lw].astype(np.float32)
+    comp[y0 : y0 + lh, x0 : x0 + lw] = np.clip(fg * leaf_rgb.astype(np.float32) + (1.0 - fg) * patch, 0, 255).astype(np.uint8)
+    return comp
+
+
 def _l2(x: np.ndarray) -> np.ndarray:
-    n = np.linalg.norm(x, axis=1, keepdims=True)
-    return x / np.maximum(n, 1e-12)
+    return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-12)
 
 
 def _energy(logits: np.ndarray) -> np.ndarray:
@@ -72,169 +98,261 @@ def fit_and_save() -> None:
 
     ds_cfg = load_dataset_config(REPO / "configs" / "dataset.yaml")
     pv_root, _ = discover_dataset_root(
-        REPO,
-        ds_cfg["datasets"]["plantvillage"]["root"],
-        ds_cfg["datasets"]["plantvillage"]["preferred_subdirs"],
+        REPO, ds_cfg["datasets"]["plantvillage"]["root"], ds_cfg["datasets"]["plantvillage"]["preferred_subdirs"]
     )
     split_json = load_split_json(REPO / "data" / "splits" / "split.json")
     classes = list(split_json["metadata"]["classes"])
     c2i = dict(split_json["metadata"]["class_to_idx"])
     h_idx = c2i["Tomato___healthy"]
 
-    field_dir = REPO / "data" / "field_collection" / "raw" / "dataset"
-    early_names = {
-        "img 3.jpeg", "img1.jpeg", "img10.jpeg", "img11.jpeg", "img12.jpeg", "img13.jpeg",
-        "img2.jpeg", "img4.jpeg", "img5.jpeg", "img7.jpeg", "img8.jpeg", "img9.jpeg", "\u202bimg6.jpeg",
-    }
-    field_130 = sorted(p for p in field_dir.iterdir() if p.is_file() and p.name not in early_names)
-    early_13 = sorted(p for p in field_dir.iterdir() if p.is_file() and p.name in early_names)
+    # Always use the plant/plot/dhash-grouped field split!
+    grouped_path = REPO / "data" / "field_collection" / "field_grouped_split.json"
+    grouped = json.loads(grouped_path.read_text(encoding="utf-8"))
+    fdir = REPO / "data" / "field_collection" / "raw" / "dataset"
+    adapt_names = list(grouped["splits"]["field_adapt"])
+    ftest_names = list(grouped["splits"]["field_test"])
+    early_names = list(grouped["splits"]["early_nursery_eval"])
+
+    # Inside adapt_names (~66), split strictly into train (~46) and threshold-val (~20), grouped sequentially!
+    n_adapt_tr = max(30, int(round(0.70 * len(adapt_names))))
+    adapt_tr_names = adapt_names[:n_adapt_tr]
+    adapt_val_names = adapt_names[n_adapt_tr:]
 
     rng = np.random.default_rng(42)
-    perm = rng.permutation(len(field_130))
-    adapt_paths = [field_130[i] for i in perm[:65]]
-    ftest_paths = [field_130[i] for i in perm[65:]]
 
-    # Save reproducible field_split.json
-    split_manifest = {
-        "seed": 42,
-        "source_zip": "c:/Users/welcome/Desktop/EDI/dataseT.zip",
-        "total_images": len(field_130) + len(early_13),
-        "field_seedlings_total": len(field_130),
-        "early_nursery_set_total": len(early_13),
-        "splits": {
-            "field_adapt": [p.name for p in adapt_paths],
-            "field_test": [p.name for p in ftest_paths],
-            "early_nursery_eval": [p.name for p in early_13],
-        },
-    }
-    (REPO / "data" / "field_collection" / "field_split.json").write_text(
-        json.dumps(split_manifest, indent=2), encoding="utf-8"
-    )
+    # Extract real bare-soil patches strictly from adapt_tr (ZERO test, ZERO onion!)
+    soil_tr_rgbs: list[np.ndarray] = []
+    for fn in adapt_tr_names:
+        rgb = _load_rgb(fdir / fn, thumb=512)
+        h, w = rgb.shape[:2]
+        t = min(h, w) // 3
+        if t < 80:
+            continue
+        for crop in (rgb[:t, :t], rgb[:t, w - t :], rgb[h - t :, :t], rgb[h - t :, w - t :]):
+            if estimate_foliar_green_pct(crop) < 0.6:
+                soil_tr_rgbs.append(crop)
 
-    cal_paths = [pv_root / r["relative_path"] for r in split_json["splits"]["calibration"]]
-    cal_labels = np.array([int(r["label"]) for r in split_json["splits"]["calibration"]], dtype=np.int64)
-    val_paths = [pv_root / r["relative_path"] for r in split_json["splits"]["val"]]
-    val_labels = np.array([int(r["label"]) for r in split_json["splits"]["val"]], dtype=np.int64)
-    test_paths = [pv_root / r["relative_path"] for r in split_json["splits"]["test"]]
-    test_labels = np.array([int(r["label"]) for r in split_json["splits"]["test"]], dtype=np.int64)
+    # Load PV cal + val + test
+    cal_rgbs = [_load_rgb(pv_root / r["relative_path"], 256) for r in split_json["splits"]["calibration"]]
+    cal_y = np.array([int(r["label"]) for r in split_json["splits"]["calibration"]], dtype=np.int64)
+    val_rgbs = [_load_rgb(pv_root / r["relative_path"], 256) for r in split_json["splits"]["val"]]
+    val_y = np.array([int(r["label"]) for r in split_json["splits"]["val"]], dtype=np.int64)
+    test_rgbs = [_load_rgb(pv_root / r["relative_path"], 256) for r in split_json["splits"]["test"]]
+    test_y = np.array([int(r["label"]) for r in split_json["splits"]["test"]], dtype=np.int64)
 
-    audit = json.loads((REPO / "data" / "annotations" / "dataset_audit.json").read_text())
+    # Create soil-composited training images across ALL 14 PV cal classes (~35/class = ~490)
+    # so brown cracked soil never shortcuts exclusively to Tomato___healthy!
+    comp_cal_rgbs, comp_cal_y = [], []
+    for cls_idx in range(len(classes)):
+        idx_pool = np.where(cal_y == cls_idx)[0]
+        picks = rng.choice(idx_pool, size=min(35, len(idx_pool)), replace=False)
+        for j, ci in enumerate(picks):
+            comp_cal_rgbs.append(_fast_pv_composite(cal_rgbs[ci], soil_tr_rgbs[(cls_idx * 35 + j) % len(soil_tr_rgbs)]))
+            comp_cal_y.append(cls_idx)
+
+    # Unfamiliar PV OOD crops (strictly outside 14 Tomato/Grape classes, + composites on farm soil)
+    # Use first 20/class for train, next 15/class for val-eval! ZERO onions used!
+    audit = json.loads((REPO / "data" / "annotations" / "dataset_audit.json").read_text(encoding="utf-8"))
     ood_classes = list(audit["datasets"]["plantvillage"]["partition"]["ood_crop_classes"].keys())
-    ood_paths = []
-    for c in ood_classes[:12]:
-        ood_paths.extend(sorted((pv_root / c).glob("*"))[:50])
+    ood_tr_rgbs, ood_soil_tr_rgbs, ood_ev_rgbs = [], [], []
+    for k_idx, oc in enumerate(ood_classes):
+        paths = sorted((pv_root / oc).glob("*"))
+        for p_idx, op in enumerate(paths[:20]):
+            im = _load_rgb(op, 256)
+            ood_tr_rgbs.append(im)
+            if p_idx < 10:
+                ood_soil_tr_rgbs.append(_fast_pv_composite(im, soil_tr_rgbs[(k_idx * 10 + p_idx) % len(soil_tr_rgbs)]))
+        for op in paths[20:40]:
+            ood_ev_rgbs.append(_load_rgb(op, 256))
 
-    print("Extracting ResNet18 ONNX 512-d embeddings...", flush=True)
-    cal_log, cal_emb = _extract_batch(sess, cal_paths)
-    val_log, val_emb = _extract_batch(sess, val_paths)
-    test_log, test_emb = _extract_batch(sess, test_paths)
-    fad_log, fad_emb = _extract_batch(sess, adapt_paths)
-    fte_log, fte_emb = _extract_batch(sess, ftest_paths)
-    ood_log, ood_emb = _extract_batch(sess, ood_paths)
-    ear_log, ear_emb = _extract_batch(sess, early_13)
+    adapt_tr_rgbs = [_load_rgb(fdir / fn, 384) for fn in adapt_tr_names]
+    adapt_val_rgbs = [_load_rgb(fdir / fn, 384) for fn in adapt_val_names]
+    ftest_rgbs = [_load_rgb(fdir / fn, 384) for fn in ftest_names]
+    early_rgbs = [_load_rgb(fdir / fn, 384) for fn in early_names]
 
-    # Fit L2-normalized logistic adapter on [PlantVillage Cal (2225) + 65 Indian Field Seedlings]
-    # Split field_adapt 45 train / 20 threshold-val so thresholds are never fit on test!
-    X_tr = _l2(np.vstack([cal_emb, fad_emb[:45]]))
-    y_tr = np.concatenate([cal_labels, np.full(45, h_idx, dtype=np.int64)])
-    sw = np.ones(len(y_tr), dtype=np.float64)
-    sw[len(cal_labels):] = 3.5
+    print(
+        f"Extracting ONNX embeddings cleanly (soil_tr={len(soil_tr_rgbs)}, comp_cal={len(comp_cal_rgbs)}, "
+        f"adapt_tr={len(adapt_tr_rgbs)}, ood_tr={len(ood_tr_rgbs)+len(ood_soil_tr_rgbs)})...",
+        flush=True,
+    )
+    _, e_cal = _extract_rgbs(sess, cal_rgbs)
+    _, e_comp_cal = _extract_rgbs(sess, comp_cal_rgbs)
+    _, e_adapt_tr = _extract_rgbs(sess, adapt_tr_rgbs)
+    _, e_adapt_val = _extract_rgbs(sess, adapt_val_rgbs)
+    _, e_soil_tr = _extract_rgbs(sess, soil_tr_rgbs)
+    _, e_ood_tr = _extract_rgbs(sess, ood_tr_rgbs + ood_soil_tr_rgbs)
+    _, e_ood_ev = _extract_rgbs(sess, ood_ev_rgbs)
+    val_log, e_val = _extract_rgbs(sess, val_rgbs)
+    test_log, e_test = _extract_rgbs(sess, test_rgbs)
+    ft_log, e_ftest = _extract_rgbs(sess, ftest_rgbs)
+    _, e_early = _extract_rgbs(sess, early_rgbs)
 
-    clf = LogisticRegression(C=8.0, max_iter=1000, random_state=42)
-    clf.fit(X_tr, y_tr, sample_weight=sw)
+    # 1. Fit Soil-Debiased 15-class Adapter (0..13 = PV classes, 14 = Soil/OOD sink class)
+    X_15 = _l2(np.vstack([e_cal, e_comp_cal, e_adapt_tr, e_soil_tr, e_ood_tr]))
+    y_15 = np.concatenate([
+        cal_y,
+        np.array(comp_cal_y, dtype=np.int64),
+        np.full(len(e_adapt_tr), h_idx, dtype=np.int64),
+        np.full(len(e_soil_tr) + len(e_ood_tr), 14, dtype=np.int64),
+    ])
+    sw_15 = np.ones(len(y_15), dtype=np.float64)
+    off1 = len(e_cal)
+    sw_15[off1 : off1 + len(e_comp_cal)] = 2.5
+    off2 = off1 + len(e_comp_cal)
+    sw_15[off2 : off2 + len(e_adapt_tr)] = 4.5
+    off3 = off2 + len(e_adapt_tr)
+    sw_15[off3 : off3 + len(e_soil_tr)] = 1.5
+    sw_15[off3 + len(e_soil_tr) :] = 0.8
 
-    # Calibrate reliability gates strictly on PV Val + 20 held-out adapt samples (97.5% ID recall)
-    id_val_emb = _l2(np.vstack([val_emb, fad_emb[45:]]))
-    id_val_log = clf.decision_function(id_val_emb)
-    id_val_probs = softmax_logits(id_val_log, 1.0)
-    id_val_ent = normalized_entropy(id_val_probs)
-    id_val_e = _energy(id_val_log)
-    id_val_conf = np.max(id_val_probs, axis=1)
+    clf15 = LogisticRegression(C=10.0, max_iter=1500, random_state=42)
+    clf15.fit(X_15, y_15, sample_weight=sw_15)
 
-    max_ent = float(np.quantile(id_val_ent, 0.975))
-    max_e = float(np.quantile(id_val_e, 0.975))
-    min_c = float(np.quantile(id_val_conf, 0.025))
+    # 2. Fit Crop-Identification Gate (classes: tomato, grape, bare_soil, non_target_crop)
+    crop_names = ["tomato", "grape", "bare_soil", "non_target_crop"]
 
-    # Evaluate cleanly across all benchmarks!
-    def _pred_stats(emb, raw_log):
-        l_a = clf.decision_function(_l2(emb))
-        p_a = softmax_logits(l_a, 1.0)
-        e_a = _energy(l_a)
-        ent_a = normalized_entropy(p_a)
-        conf_a = np.max(p_a, axis=1)
-        rel_a = (ent_a <= max_ent) & (e_a <= max_e) & (conf_a >= min_c)
-        return l_a, p_a, e_a, rel_a, np.argmax(p_a, axis=1)
+    def _pv_to_crop_idx(y: int) -> int:
+        return 1 if classes[int(y)].startswith("Grape___") else 0
 
-    _, _, e_te, rel_te, pred_te = _pred_stats(test_emb, test_log)
-    _, p_fte, e_fte, rel_fte, pred_fte = _pred_stats(fte_emb, fte_log)
-    _, p_ood, e_ood, rel_ood, pred_ood = _pred_stats(ood_emb, ood_log)
-    _, p_ear, e_ear, rel_ear, pred_ear = _pred_stats(ear_emb, ear_log)
+    y_crop = np.concatenate([
+        np.array([_pv_to_crop_idx(y) for y in cal_y], dtype=np.int64),
+        np.array([_pv_to_crop_idx(y) for y in comp_cal_y], dtype=np.int64),
+        np.zeros(len(e_adapt_tr), dtype=np.int64),
+        np.full(len(e_soil_tr), 2, dtype=np.int64),
+        np.full(len(e_ood_tr), 3, dtype=np.int64),
+    ])
+    sw_crop = np.ones(len(y_crop), dtype=np.float64)
+    sw_crop[off2 : off2 + len(e_adapt_tr)] = 4.0
+    crop_clf = LogisticRegression(C=8.0, max_iter=1200, random_state=42)
+    crop_clf.fit(X_15, y_crop, sample_weight=sw_crop)
 
-    orig_fte_preds = np.argmax(softmax_logits(fte_log, temp), axis=1)
-    auroc_pv_ood = float(roc_auc_score(np.concatenate([np.zeros(len(e_te)), np.ones(len(e_ood))]), np.concatenate([e_te, e_ood])))
-    auroc_fld_ood = float(roc_auc_score(np.concatenate([np.zeros(len(e_fte)), np.ones(len(e_ood))]), np.concatenate([e_fte, e_ood])))
-    fpr_ood_pass = float(np.mean(rel_ood))  # false acceptance rate of OOD crops
+    # Calibrate reliability thresholds strictly on PV Val + Adapt Val (ZERO test/onion!)
+    id_val_emb = _l2(np.vstack([e_val, e_adapt_val]))
+    l15_val = clf15.decision_function(id_val_emb)
+    p15_val = softmax_logits(l15_val, 1.0)
+    l14_val = l15_val[:, :14]
+    p14_val = softmax_logits(l14_val, 1.0)
+    ent_val = normalized_entropy(p14_val)
+    eng_val = _energy(l14_val)
+    conf_val = np.max(p14_val, axis=1)
+    ood15_prob_val = p15_val[:, 14]
 
-    # Save weights & metrics cleanly
+    # Calibrate CropGate MIN_CONF strictly on PV Val + Adapt Val supported crops
+    crop_p_val = crop_clf.predict_proba(id_val_emb)
+    crop_supp_max_val = np.max(crop_p_val[:, :2], axis=1)
+    crop_min_conf = float(np.quantile(crop_supp_max_val, 0.03))
+
+    max_ent = float(np.quantile(ent_val, 0.97))
+    max_e = float(np.quantile(eng_val, 0.97))
+    min_c = float(np.quantile(conf_val, 0.03))
+    max_ood_sink_p = float(np.quantile(ood15_prob_val, 0.97))
+
+    # Save weights cleanly
     np.savez(
         REPO / "models" / "metadata" / "field_adapter_resnet18.npz",
-        coef=clf.coef_.astype(np.float32),
-        intercept=clf.intercept_.astype(np.float32),
+        coef=clf15.coef_[:14].astype(np.float32),
+        intercept=clf15.intercept_[:14].astype(np.float32),
+        coef_ood_sink=clf15.coef_[14].astype(np.float32),
+        intercept_ood_sink=np.array([clf15.intercept_[14]], dtype=np.float32),
+    )
+    np.savez(
+        REPO / "models" / "metadata" / "crop_gate_resnet18.npz",
+        coef=crop_clf.coef_.astype(np.float32),
+        intercept=crop_clf.intercept_.astype(np.float32),
     )
 
-    # Check Demo Presets cleanly too!
-    preset_dir = REPO / "app" / "assets" / "demo_presets"
-    preset_summary = {}
-    for p in sorted(preset_dir.glob("*.jpg")):
-        _, p_emb = _extract_batch(sess, [p])
-        _, pr, en, rl, pd_idx = _pred_stats(p_emb, np.zeros((1, len(classes))))
-        preset_summary[p.name] = {
-            "pred": classes[int(pd_idx[0])],
-            "prob": round(float(np.max(pr[0])), 4),
-            "reliable": bool(rl[0]),
-            "energy": round(float(en[0]), 2),
-        }
-
-    early_details = [
-        {
-            "file": early_13[i].name,
-            "pred": classes[int(pred_ear[i])],
-            "prob": round(float(np.max(p_ear[i])), 3),
-            "reliable": bool(rel_ear[i]),
-        }
-        for i in range(len(early_13))
-    ]
-
-    summary = {
+    crop_meta = {
         "backbone": "resnet18",
-        "method": "L2-normalized 512-d ONNX feature head calibrated on PlantVillage cal (2,225) + 45 adapt / 20 val real Indian field seedlings",
+        "method": "Zero-PyTorch 512-d L2 logistic crop gate calibrated on PlantVillage cal + soil composites + single-site field_adapt + bare soil + PV OOD crops (0 onion training images)",
+        "classes": crop_names,
+        "min_conf": round(crop_min_conf, 4),
+        "min_foliar_green_pct": 1.6,
+    }
+
+    def _eval_full(emb: np.ndarray, rgbs_list: list[np.ndarray]):
+        x = _l2(emb)
+        l15 = clf15.decision_function(x)
+        p15 = softmax_logits(l15, 1.0)
+        l14 = l15[:, :14]
+        p14 = softmax_logits(l14, 1.0)
+        ent = normalized_entropy(p14)
+        eng = _energy(l14)
+        conf = np.max(p14, axis=1)
+
+        cp = crop_clf.predict_proba(x)
+        c_top = np.argmax(cp, axis=1)
+        c_conf = np.max(cp, axis=1)
+        foliar = np.array([estimate_foliar_green_pct(r) for r in rgbs_list])
+
+        crop_pass = (
+            (c_top <= 1)
+            & (c_conf >= crop_min_conf)
+            & (~((foliar < 1.6) & ((c_top == 2) | (foliar < 0.8))))
+        )
+        gate_pass = (
+            (ent <= max_ent)
+            & (eng <= max_e)
+            & (conf >= min_c)
+            & (p15[:, 14] <= max_ood_sink_p)
+            & (np.argmax(p15, axis=1) < 14)
+        )
+        accept = crop_pass & gate_pass
+        pred14 = np.argmax(p14, axis=1)
+        return accept, crop_pass, c_top, pred14, eng, p14
+
+    acc_pv, cp_pv, ct_pv, pr_pv, en_pv, _ = _eval_full(e_test, test_rgbs)
+    acc_ft, cp_ft, ct_ft, pr_ft, en_ft, _ = _eval_full(e_ftest, ftest_rgbs)
+    acc_od, cp_od, ct_od, pr_od, en_od, _ = _eval_full(e_ood_ev, ood_ev_rgbs)
+
+    # Crop gate confusion matrix on (PV test + grouped field_test + PV OOD eval)
+    y_crop_true = np.concatenate([
+        np.array([_pv_to_crop_idx(y) for y in test_y]),
+        np.zeros(len(e_ftest), dtype=np.int64),
+        np.full(len(e_ood_ev), 3, dtype=np.int64),
+    ])
+    y_crop_pred = np.concatenate([ct_pv, ct_ft, ct_od])
+    cm_crop = confusion_matrix(y_crop_true, y_crop_pred, labels=[0, 1, 2, 3]).tolist()
+
+    crop_meta["eval_no_onion_leakage"] = {
+        "crop_classes_labels": crop_names,
+        "confusion_matrix_pvtest_fieldtest_pvoood": cm_crop,
+        "pv_tomato_grape_wrongly_rejected_rate": round(float(1.0 - np.mean(cp_pv)), 4),
+        "field_tomato_wrongly_rejected_rate": round(float(1.0 - np.mean(cp_ft)), 4),
+        "unfamiliar_pv_ood_crop_accepted_rate": round(float(np.mean(cp_od)), 4),
+    }
+    (REPO / "models" / "metadata" / "crop_gate_resnet18.json").write_text(
+        json.dumps(crop_meta, indent=2), encoding="utf-8"
+    )
+
+    auroc_pv_ood = float(roc_auc_score(np.concatenate([np.zeros(len(en_pv)), np.ones(len(en_od))]), np.concatenate([en_pv, en_od])))
+    auroc_ft_ood = float(roc_auc_score(np.concatenate([np.zeros(len(en_ft)), np.ones(len(en_od))]), np.concatenate([en_ft, en_od])))
+
+    adapter_meta = {
+        "backbone": "resnet18",
+        "method": "Soil-debiased 15-class ONNX 512-d head calibrated on PV cal + fast soil-composites + grouped single-site field_adapt + bare soil + PV OOD crops (0 onion training images)",
+        "has_ood_sink_class": True,
         "thresholds": {
             "max_normalized_entropy": max_ent,
             "max_ood_energy": max_e,
             "min_confidence": min_c,
+            "max_ood_sink_prob": max_ood_sink_p,
         },
         "benchmarks": {
-            "pv_locked_test_acc_before": float(np.mean(np.argmax(softmax_logits(test_log, temp), axis=1) == test_labels)),
-            "pv_locked_test_acc_after": float(np.mean(pred_te == test_labels)),
-            "field_heldout_65_acc_before": float(np.mean(orig_fte_preds == h_idx)),
-            "field_heldout_65_acc_after": float(np.mean(pred_fte == h_idx)),
-            "field_heldout_65_reliable_accept_rate": float(np.mean(rel_fte)),
+            "pv_locked_test_acc_before": float(np.mean(np.argmax(softmax_logits(test_log, temp), axis=1) == test_y)),
+            "pv_locked_test_acc_after": float(np.mean(pr_pv == test_y)),
+            "pv_locked_test_accepted_rate": float(np.mean(acc_pv)),
+            "field_heldout_64_grouped_healthy_recall_before": float(np.mean(np.argmax(softmax_logits(ft_log, temp), axis=1) == h_idx)),
+            "field_heldout_64_grouped_healthy_recall_after": float(np.mean(pr_ft == h_idx)),
+            "field_heldout_64_grouped_reliable_accept_rate": float(np.mean(acc_ft & (pr_ft == h_idx))),
             "unfamiliar_crops_auroc_pv": round(auroc_pv_ood, 4),
-            "unfamiliar_crops_auroc_field": round(auroc_fld_ood, 4),
-            "unfamiliar_crops_false_accept_rate": round(fpr_ood_pass, 4),
+            "unfamiliar_crops_auroc_field": round(auroc_ft_ood, 4),
+            "unfamiliar_crops_false_accept_rate": round(float(np.mean(acc_od)), 4),
         },
-        "demo_presets_check": preset_summary,
-        "early_nursery_13_check": early_details,
     }
     (REPO / "models" / "metadata" / "field_adapter_resnet18.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
+        json.dumps(adapter_meta, indent=2), encoding="utf-8"
     )
-    print(json.dumps(summary["benchmarks"], indent=2), flush=True)
-    print("DEMO PRESETS:", json.dumps(preset_summary, indent=2), flush=True)
-    print("EARLY 13 SUMMARY:", dict(Counter(d["pred"] for d in early_details)), flush=True)
-    for d in early_details:
-        if d["file"] in ("img8.jpeg", "img13.jpeg", "img7.jpeg", "img10.jpeg"):
-            print("  Notable early:", d)
+    print("CROP GATE META:", json.dumps(crop_meta["eval_no_onion_leakage"], indent=2))
+    print("ADAPTER BENCHMARKS:", json.dumps(adapter_meta["benchmarks"], indent=2))
 
 
 if __name__ == "__main__":

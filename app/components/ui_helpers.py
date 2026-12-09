@@ -23,8 +23,9 @@ PRESET_LABELS = {
     "02_healthy_grape.jpg": "Healthy Foliage — Grape (val)",
     "03_blurry_tomato_leaf.jpg": "Blurry Upload — Quality Gate Test",
     "04_unfamiliar_crop_apple_scab.jpg": "Unfamiliar Crop — Apple Scab (OOD)",
-    "05_real_indian_field_seedling.jpg": "Real Indian Field — Tomato Seedling #1 (Unseen Soil)",
-    "06_real_indian_field_seedling_2.jpg": "Real Indian Field — Tomato Seedling #2 (Unseen Soil)",
+    "05_real_indian_field_seedling.jpg": "Single-Site Field Tomato #1 (Unseen Soil)",
+    "06_real_indian_field_seedling_2.jpg": "Single-Site Field Tomato #2 (Unseen Soil)",
+    "07_real_onion_field_ood.jpg": "Real Onion Crop on Soil — Out-of-Distribution (OOD)",
 }
 
 

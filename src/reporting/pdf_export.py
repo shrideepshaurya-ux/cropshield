@@ -168,16 +168,23 @@ def generate_diagnostic_pdf_bytes(
         if (wx and wx.temperature_c is not None)
         else (wx.status.upper() if wx else "UNKNOWN")
     )
+    crop_res = getattr(result, "crop_result", None)
+    crop_str = (
+        f"{crop_res.name} ({crop_res.confidence*100:.1f}%, {'Supported' if crop_res.supported else 'Blocked — Not Tomato/Grape'})"
+        if crop_res is not None
+        else "Not Run / Bypassed"
+    )
     top_pred_str = (
         f"{result.top_predictions[0]['class_name']} ({result.top_predictions[0]['probability']*100:.1f}%)"
         if result.top_predictions
-        else "Withheld / Quality Failed"
+        else "Withheld / Blocked at Pre-Gate"
     )
     summary_rows = [
         ["Parameter", "Measured Output"],
         ["Quality Gate", f"{'PASSED' if result.quality.passed else 'FAILED'} (Sharpness: {result.quality.metrics.get('laplacian_var', 'N/A')})"],
+        ["Crop-Identification Gate", crop_str],
         ["Top Calibrated Class", top_pred_str],
-        ["OOD & Entropy Gate", f"{'RELIABLE ID' if rel.get('reliable') else 'ABSTAINED'} (Entropy: {rel.get('normalized_entropy', 0.0):.3f}, Energy: {rel.get('ood_energy', 0.0):.2f})" if rel else "Skipped"],
+        ["OOD & Entropy Gate", f"{'RELIABLE ID' if rel.get('reliable') else 'ABSTAINED'} (Entropy: {rel.get('normalized_entropy', 0.0):.3f}, Energy: {rel.get('ood_energy', 0.0):.2f})" if rel else "Skipped / Blocked by Crop Gate"],
         ["95% Conformal Prediction Set", f"{conf_classes} (|C(x)| = {conf_info.get('set_size', 0)})" if conf_info else "Withheld / Not Active"],
         ["Rough HSV Lesion Area", f"{result.severity.affected_area_pct:.2f}% (unvalidated visual aid only)" if result.severity else "Skipped"],
         ["Meteorological Check", wx_str],

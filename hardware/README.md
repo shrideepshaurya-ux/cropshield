@@ -23,4 +23,9 @@
 3. Fill reservoir tank strictly with **clean water only**.
 4. In CropShield **Advisory & Safety** -> Hardware Relay section, enter the COM port and disable dry-run mode (or test Weather -> Serial DHT22 sensor mode).
 5. Hold a clear diseased Tomato Early Blight photo -> relay clicks `ON` and sprays clean water mist for `1.5s`.
-6. Hold a blurry hand or unfamiliar Apple leaf -> OOD/Quality gate stops actuation cleanly and keeps the relay physically `OFF`.
+6. Hold a blurry hand or unfamiliar Apple/Onion leaf -> OOD/Crop/Quality gate stops actuation cleanly and keeps the relay physically `OFF`.
+
+## Hardware Watchdog & Failsafe Guarantees
+- **Bounded Pulse Cutoff (`MAX_SAFE_PULSE_S = 3.0`):** Firmware clamps every `PULSE:<sec>` command to `[0.2, 3.0]` seconds and shuts `RELAY_PIN` `LOW` in `loop()` regardless of host state.
+- **Serial Silence Watchdog (`SERIAL_WATCHDOG_MS = 3500`):** If serial communication goes silent for more than `3.5s` (e.g., USB cable unplugged or host crash mid-pulse), firmware automatically switches `setPump(false)` and lights the amber warning LED (`WATCHDOG:SERIAL_SILENT_OFF`). Also supports `PING` -> `ACK:PONG` keepalive checks.
+- **Software Test:** Verified with mocked serial HIL tests in `tests/test_hardware_hil.py`.
