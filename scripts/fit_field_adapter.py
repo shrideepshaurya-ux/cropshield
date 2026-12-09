@@ -1,4 +1,4 @@
-"""Fit soil-debiased 15-class Indian Field Adapter & 512-d Crop Gate (zero onion/test leakage)."""
+"""Fit soil-debiased 15-class Single-Site Field Adapter & 512-d Crop Gate (zero onion/test leakage)."""
 
 from __future__ import annotations
 

@@ -41,7 +41,7 @@ void handleCommand(String cmd) {
   lastSerialActivityMillis = millis();
   if (cmd.startsWith("PULSE:")) {
     float dur = cmd.substring(6).toFloat();
-    if (dur < 0.2f) dur = 0.2f;
+    if (isnan(dur) || dur < 0.2f) dur = 0.2f;
     if (dur > MAX_SAFE_PULSE_S) dur = MAX_SAFE_PULSE_S;
     digitalWrite(LED_WARN_AMBER, LOW);
     setPump(true);

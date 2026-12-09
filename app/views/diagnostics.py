@@ -255,7 +255,7 @@ def render_diagnostics(repo_root: Path) -> None:
             st.html(
                 '<div style="border-radius:14px; padding:0.75rem 1rem; background:#FFFBEB; border:1px solid #FCD34D;">'
                 '<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#92400E;">'
-                'Before Adaptation (Original Lab PlantVillage Model Only)</div>'
+                'Before Adaptation (Config A: Base ONNX Lab Model, Adapter OFF)</div>'
                 f'<div style="font-size:1.0rem; font-weight:700; color:#78350F; margin-top:0.2rem;">'
                 f'{b_cls_top} <span style="font-weight:500;">({b_conf_top:.1f}% • {b_rel_badge})</span></div>'
                 '</div>'
@@ -265,7 +265,7 @@ def render_diagnostics(repo_root: Path) -> None:
                 after_title = "Crop Gate Stopped Before Disease Classification (Relay SAFE OFF)"
                 bg_col, bd_col, tx_col = "#FEF2F2", "#FCA5A5", "#991B1B"
             elif fa_top.get("applied"):
-                after_title = "After Single-Site Debiased Adapter + Soil-Aware HSV (Active)"
+                after_title = "After Single-Site Debiased Adapter + Soil-Aware HSV (Config C/D Active)"
                 bg_col, bd_col, tx_col = "#ECFDF5", "#6EE7B7", "#065F46"
             else:
                 after_title = "Single-Site Field Adapter Currently Toggled OFF (Lab Baseline Active)"

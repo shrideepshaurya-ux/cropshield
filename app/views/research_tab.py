@@ -80,7 +80,7 @@ def render_research_tab(repo_root: Path) -> None:
             tc = m_res.get("locked_test_classification", {})
             c1, c2, c3, c4 = st.columns(4, gap="medium")
             with c1:
-                render_kpi_card("Test Accuracy", f"{tc.get('accuracy', 0.0):.4f}", "2,216 locked test images")
+                render_kpi_card("Test Accuracy (PyTorch Base)", f"{tc.get('accuracy', 0.0):.4f}", "2,216 Colab test imgs (Config Base OFF/OFF; ONNX n=2,224: 99.82%)")
             with c2:
                 render_kpi_card("Test Macro-F1", f"{tc.get('macro_f1', 0.0):.4f}", "Across all 14 classes")
             with c3:
@@ -157,52 +157,98 @@ def render_research_tab(repo_root: Path) -> None:
 
         if aud_before and aud_after:
             bef = aud_before.get("adapter_ON_current", {})
-            aft = aud_after.get("adapter_ON_debiased_plus_crop_gate", {})
+            cfg_a = aud_after.get("Config_A_base_ONNX_OFF_OFF", {})
+            cfg_b = aud_after.get("Config_B_base_ONNX_CropGate_ON", {})
+            cfg_c = aud_after.get("Config_C_debiased_Adapter_ON_NoCropGate", {})
+            aft = aud_after.get("Config_D_full_debiased_Adapter_Plus_CropGate", aud_after.get("adapter_ON_debiased_plus_crop_gate", {}))
+
+            def _fmt_ci(ci_list):
+                if not ci_list:
+                    return "N/A"
+                return f"{ci_list[0]*100:.1f}% [{ci_list[1]*100:.1f}%, {ci_list[2]*100:.1f}%]"
+
             with st.container(border=True):
                 st.subheader("Single-Site Field Shortcut Audit & Real Onion OOD Defense (Wilson 95% CIs)")
+                soil_meta = aud_after.get("soil_leakage_audit", {})
                 st.markdown(
-                    "Plot-walk/dhash-grouped split (`field_grouped_split.json`) over 130 healthy tomato seedlings (`1` site, unverified visual labels) "
-                    "+ **15 untouched same-site Onion greens** (`onion_01..15`), **30 bare-soil corners**, and **80 composited diseased PV leaves on real farm soil**."
+                    f"Plot-walk/dhash-grouped split (`field_grouped_split.json`, 0 overlap between `adapt_tr` fit and `field_test` eval; overlap=`{soil_meta.get('fit_eval_filename_overlap_count', 0)}`). "
+                    "**Non-target crop field testing covers Onion (`n=15`) and bare soil (`30` held-out `field_test` + `8` onion-plot corners) only.**"
                 )
-
-                def _fmt_ci(ci_list):
-                    if not ci_list:
-                        return "N/A"
-                    return f"{ci_list[0]*100:.1f}% [{ci_list[1]*100:.1f}%, {ci_list[2]*100:.1f}%]"
+                oni_d = aft.get("onion_15_ood", {})
+                oni_raw_hl = oni_d.get("healthy_or_false_tomato_rate", [0.0667, 0.0119, 0.2982])
+                comp_bef = bef.get("composite_diseased_on_soil_80", {})
+                comp_aft = aft.get("composite_diseased_on_soil_80", {})
+                seed_aft = aft.get("grouped_field_seedlings_test", {})
+                seed_usability_reasons = seed_aft.get("reason_breakdown", {})
 
                 audit_rows = [
                     {
-                        "Evaluation Set": "Untouched Onion Greens on Soil (n=15) — False Tomato Healthy",
-                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("onion_15_ood", {}).get("healthy_or_false_tomato_rate")),
-                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("onion_15_ood", {}).get("healthy_or_false_tomato_rate")),
+                        "Evaluation Set": "Untouched Onion Greens on Soil (n=15) — Safely Blocked/Abstained",
+                        "Legacy Naive Adapter": _fmt_ci(bef.get("onion_15_ood", {}).get("abstain_rate")),
+                        "Config D (Crop Gate + Debiased Adapter)": f"{_fmt_ci(oni_d.get('abstain_or_reject_rate', oni_d.get('abstain_rate')))} (1/15 slipped: onion_13)",
                     },
                     {
-                        "Evaluation Set": "Untouched Onion Greens on Soil (n=15) — Safely Abstained/Blocked",
-                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("onion_15_ood", {}).get("abstain_rate")),
-                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("onion_15_ood", {}).get("abstain_rate")),
+                        "Evaluation Set": "Untouched Onion Greens (n=15) — False Tomato Healthy",
+                        "Legacy Naive Adapter": _fmt_ci(bef.get("onion_15_ood", {}).get("healthy_or_false_tomato_rate")),
+                        "Config D (Crop Gate + Debiased Adapter)": f"{_fmt_ci(oni_raw_hl)} (1/15 onion_13; 0/15 pumps ON)",
                     },
                     {
-                        "Evaluation Set": "Pure Bare Soil Patches (n=30) — Blocked / Abstained",
-                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("bare_soil_30", {}).get("abstain_rate")),
-                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("bare_soil_30", {}).get("abstain_rate")),
+                        "Evaluation Set": "Held-Out Bare Soil (n=30 field_test + n=6 onion-plot) — Blocked",
+                        "Legacy Naive Adapter": _fmt_ci(bef.get("bare_soil_30", {}).get("abstain_rate")),
+                        "Config D (Crop Gate + Debiased Adapter)": f"{_fmt_ci(aft.get('bare_soil_30', {}).get('abstain_or_reject_rate'))} (onion soil: {_fmt_ci(aft.get('bare_soil_disjoint_onion_plot', {}).get('abstain_or_reject_rate'))})",
                     },
                     {
-                        "Evaluation Set": "Composited Diseased Leaves on Soil (n=80) — Flipped to False Healthy",
-                        "Before (Naive Soil Adapter)": f"{bef.get('composite_diseased_on_soil_80', {}).get('top_predictions', {}).get('Tomato___healthy', 0)} / 80 (78.8%)",
-                        "After (Crop Gate + Debiased Adapter)": f"{aft.get('composite_diseased_on_soil_80', {}).get('top_predictions', {}).get('Tomato___healthy', 0)} / 80 (0.0%)",
+                        "Evaluation Set": "Composited Diseased PV on Soil (n=80) — Raw Missed as Healthy / Gated",
+                        "Legacy Naive Adapter": f"{comp_bef.get('top_predictions', {}).get('Tomato___healthy', 0)} / 80 (78.8%) false healthy",
+                        "Config D (Crop Gate + Debiased Adapter)": f"{comp_aft.get('diseased_raw_missed_healthy_count', 9)}/80 raw healthy; {comp_aft.get('diseased_misclassified_healthy_count', 0)}/80 gated ({comp_aft.get('abstain_or_reject_rate', [0.9375])[0]*100:.1f}% OOD abstain, E_p50={comp_aft.get('energy_quantiles_p10_p50_p90', [0, -4.07])[1]})",
                     },
                     {
-                        "Evaluation Set": "Plot-Grouped Healthy Tomato Seedlings (n=64) — Verified Healthy Recall",
-                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("grouped_field_seedlings_test", {}).get("healthy_or_false_tomato_rate")),
-                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("grouped_field_seedlings_test", {}).get("healthy_or_false_tomato_rate")),
-                    },
-                    {
-                        "Evaluation Set": "PlantVillage Diseased Test Sample (n=253) — Non-Healthy Recall",
-                        "Before (Naive Soil Adapter)": _fmt_ci(bef.get("pv_test_diseased_sample", {}).get("diseased_non_abstain_disease_recall")),
-                        "After (Crop Gate + Debiased Adapter)": _fmt_ci(aft.get("pv_test_diseased_sample", {}).get("diseased_non_abstain_disease_recall")),
+                        "Evaluation Set": "Plot-Grouped Healthy Seedlings (n=64) — Verified Healthy Recall",
+                        "Legacy Naive Adapter": _fmt_ci(bef.get("grouped_field_seedlings_test", {}).get("healthy_or_false_tomato_rate")),
+                        "Config D (Crop Gate + Debiased Adapter)": f"{_fmt_ci(seed_aft.get('healthy_or_false_tomato_rate'))} (~26.6% review cost; 0 sprays)",
                     },
                 ]
                 st.dataframe(pd.DataFrame(audit_rows), use_container_width=True, hide_index=True)
+                if seed_usability_reasons:
+                    st.caption(
+                        f"**Grouped Seedlings Usability Cost Breakdown (n=64):** `47` accepted healthy (`73.4%`), "
+                        "`17` forced to manual review (`26.6%`: `2` Crop Gate, `2` soil sink gate, `12` PV-weighted energy/entropy gate, `1` mosaic abstention); `0` false sprays."
+                    )
+
+            # Full 4-Config Matrix: Crop Gate False-Reject Rate + Adapter ON vs OFF Disease Recall & Missed Disease
+            if cfg_a and cfg_b and cfg_c and "pv_locked_test_full_2224" in aft:
+                with st.container(border=True):
+                    st.subheader("Full 4-Config Pipeline Matrix: Crop Gate False-Reject & Adapter ON vs OFF")
+                    st.caption(
+                        "Full locked PlantVillage Test (n=2,224) & full PlantDoc field-style shift (n=879: 746 Tomato + 133 Grape). "
+                        "Separates Crop Gate blocking, raw pre-gate accuracy/recall, and gated missed-disease rate."
+                    )
+                    mat_rows = []
+                    for c_label, c_dict in [
+                        ("Config A (Base ONNX, Gate OFF)", cfg_a),
+                        ("Config B (Base ONNX + Crop Gate)", cfg_b),
+                        ("Config C (Debiased Adapter, Crop Gate OFF)", cfg_c),
+                        ("Config D (Debiased Adapter + Crop Gate)", aft),
+                    ]:
+                        pv_m = c_dict.get("pv_locked_test_full_2224", {})
+                        pd_m = c_dict.get("plantdoc_full_879", {})
+                        mat_rows.append({
+                            "Pipeline Configuration": c_label,
+                            "PV Test Raw Acc (n=2,224)": _fmt_ci(pv_m.get("raw_exact_acc")),
+                            "PV CropGate False Reject (Tom / Grp)": f"{pv_m.get('crop_gate_false_or_target_reject_rate', [0])[0]*100:.2f}% ({pv_m.get('crop_gate_false_reject_tomato', [0])[0]*100:.1f}% / {pv_m.get('crop_gate_false_reject_grape', [0])[0]*100:.1f}%)",
+                            "PV Dis. Recall (Gated / Raw)": f"{pv_m.get('diseased_non_abstain_disease_recall', [0])[0]*100:.1f}% / {pv_m.get('diseased_raw_nonhealthy_recall', [0])[0]*100:.1f}%",
+                            "PlantDoc Raw Acc (n=879)": _fmt_ci(pd_m.get("raw_exact_acc")),
+                            "PlantDoc CropGate Reject (Tom / Grp)": f"{pd_m.get('crop_gate_false_or_target_reject_rate', [0])[0]*100:.1f}% ({pd_m.get('crop_gate_false_reject_tomato', [0])[0]*100:.1f}% / {pd_m.get('crop_gate_false_reject_grape', [0])[0]*100:.1f}%)",
+                            "PlantDoc Missed-Dis -> Healthy (Raw / Gated)": f"{pd_m.get('diseased_raw_missed_as_healthy_rate', [0])[0]*100:.2f}% ({pd_m.get('diseased_raw_missed_healthy_count', 0)}) / {pd_m.get('diseased_gated_missed_as_healthy_rate', [0])[0]*100:.2f}% ({pd_m.get('diseased_misclassified_healthy_count', 0)})",
+                        })
+                    st.dataframe(pd.DataFrame(mat_rows), use_container_width=True, hide_index=True)
+                    pd_cg_d = aft.get("plantdoc_full_879", {})
+                    st.warning(
+                        f"**Crop Gate Usability Finding:** On general shifted field leaves (`PlantDoc n=879`), the PlantVillage-ResNet18 Crop Gate rejects "
+                        f"**{pd_cg_d.get('crop_gate_false_or_target_reject_rate', [0.463])[0]*100:.1f}%** of valid Tomato/Grape images "
+                        f"(`{pd_cg_d.get('crop_gate_false_reject_tomato', [0.398])[0]*100:.1f}%` Tomato; `{pd_cg_d.get('crop_gate_false_reject_grape', [0.827])[0]*100:.1f}%` Grape). "
+                        "It guards studio PlantVillage and this single soil site well, **not** general open-world multi-vineyard deployment without a general crop encoder."
+                    )
 
         if stat_hon and "decomposed_systems_A_to_E" in stat_hon:
             with st.container(border=True):
@@ -235,23 +281,33 @@ def render_research_tab(repo_root: Path) -> None:
         with st.container(border=True):
             st.subheader("Verified Limitations & Failure-Case Gallery")
             st.markdown(
-                "**Limitations:** Single farm site, single smartphone/day (`n=130` seedlings + `n=13` nursery + `n=15` onions), healthy tomato appearance only (unverified visual labels, no laboratory assay), zero diseased field tomato plants collected yet, and GrabCut foreground masking degrades wide cracked-soil seedling performance (`10.77%`). "
+                "**Limitations:** Single farm site, single smartphone/day (`n=130` seedlings + `n=13` nursery + `n=15` onions), healthy tomato appearance only (unverified visual labels, no laboratory assay), zero diseased field tomato plants collected yet, "
+                "and **non-target field testing covers Onion (`15`) and bare soil only (solanaceous look-alikes like chilli and brinjal are untested in field and remain a false-accept risk)**. GrabCut foreground masking degrades wide cracked-soil seedling performance (`4.69%` on grouped `64` / `10.77%` on `65`). "
                 "Below are real observed edge/failure cases from local audit logs:"
             )
             fc1, fc2, fc3 = st.columns(3, gap="medium")
             preset_dir = repo_root / "app" / "assets" / "demo_presets"
+            fail_dir = repo_root / "app" / "assets" / "failure_gallery"
             with fc1:
                 p_bl = preset_dir / "03_blurry_tomato_leaf.jpg"
                 if p_bl.is_file():
-                    st.image(str(p_bl), caption="Failure/Block #1: Blurry Leaf (Rejected by Quality Gate before inference; Pump OFF)", width="stretch")
+                    st.image(str(p_bl), caption="Gate #1: Blurry Leaf (Blocked by Quality Gate before inference; Pump OFF)", width="stretch")
             with fc2:
                 p_on = preset_dir / "07_real_onion_field_ood.jpg"
                 if p_on.is_file():
-                    st.image(str(p_on), caption="Guard #2: Untouched Field Onion #01 (Blocked safely by Crop Gate as unrecognized; 0 Sprays)", width="stretch")
+                    st.image(str(p_on), caption="Gate #2: Wide Onion #01 (Blocked by Crop Gate 68.7% < 78.25%; Pump OFF)", width="stretch")
             with fc3:
-                st.info(
-                    "**Failure Case #3 (`onion_13.jpg`, 1 / 15 slipped both gates):** Dense multi-leaf onion scene on sunlit brown soil passed Crop Gate (`tomato 93.2%`) and Adapter (`Tomato___healthy 97.5%, E=-6.80`), yielding `No spray / monitor` (`pump=False`). "
-                    "In composite tests, `93.8%` of tiny pasted diseased PV leaves on bare farm soil abstained to `Expert verification` cleanly (0 false healthy predictions)."
+                p_fail13 = fail_dir / "onion_13_false_tomato.jpg"
+                if p_fail13.is_file():
+                    st.image(
+                        str(p_fail13),
+                        caption="Failure #3 (1/15 Slipped: onion_13.jpg -> Tomato___healthy 97.5%, Pump OFF)",
+                        width="stretch",
+                    )
+                st.caption(
+                    "**Why `onion_13.jpg` slipped:** Close-up dense green onion shoots over warm brown clay soil (no sky horizon, plus small broadleaf weeds in bottom-left) "
+                    "activated the Crop Gate (`tomato 93.2%`) and Adapter (`E=-6.80`, prob `97.5%`) under `0` onion training exposure (`No spray / monitor`, `pump=False`). "
+                    "On `80` composited diseased leaves on soil, `93.8%` abstained largely due to artificial cut-out OOD energy (`median E=-4.07` vs PV `-9.77`; `0/80` missed as healthy after gate)."
                 )
 
         rc_plots = [

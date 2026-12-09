@@ -56,7 +56,7 @@ def test_real_onion_ood_preset_rejected_with_no_spray() -> None:
     assert res.advisory["advisory_status"] == "WITHHELD_ABSTAINED"
 
 
-def test_grouped_split_keeps_near_identical_pairs_together() -> None:
+def test_grouped_split_and_ui_assets_keep_zero_fit_overlap() -> None:
     grouped_path = REPO_ROOT / "data" / "field_collection" / "field_grouped_split.json"
     if not grouped_path.is_file():
         return
@@ -67,6 +67,25 @@ def test_grouped_split_keeps_near_identical_pairs_together() -> None:
     # img109 & img110 had near-identical dhash<=12 and must remain together
     if "img109.jpeg" in adapt or "img109.jpeg" in ftest:
         assert ("img109.jpeg" in adapt) == ("img110.jpeg" in adapt)
+    # UI Zone Map assets must strictly come from held-out field_test (never adapt)
+    plot_dir = REPO_ROOT / "app" / "assets" / "real_field_plot"
+    if plot_dir.is_dir():
+        plot_names = {p.name.split("_", 1)[1] for p in plot_dir.glob("*.jpeg") if "_" in p.name}
+        assert len(plot_names) > 0
+        assert len(plot_names & adapt) == 0
+
+
+def test_audit_json_reports_zero_soil_fit_overlap() -> None:
+    audit_path = REPO_ROOT / "models" / "metadata" / "field_adapter_audit_after.json"
+    if audit_path.is_file():
+        aud = json.loads(audit_path.read_text(encoding="utf-8"))
+        soil_meta = aud.get("soil_leakage_audit", {})
+        if soil_meta:
+            assert soil_meta["fit_eval_filename_overlap_count"] == 0
+        # Verify onion_13 failure honesty metadata is captured when onion set ran
+        d_on = aud.get("Config_D_full_debiased_Adapter_Plus_CropGate", {}).get("onion_15_ood", {})
+        if d_on.get("samples"):
+            assert any(s["file"] == "onion_13.jpg" and s["accepted_pred"] == "Tomato___healthy" for s in d_on["samples"])
 
 
 def test_crop_gate_metadata_loaded() -> None:

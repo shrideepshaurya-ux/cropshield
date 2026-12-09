@@ -1,58 +1,57 @@
 {
   "baseline_lab_only": {
-    "n": 65,
-    "healthy_accuracy": 0.0154,
-    "reliable_accept_rate": 0.0615,
-    "false_pump_triggers": 2,
-    "mean_confidence": 0.8622,
-    "mean_hsv_affected_pct": 1.63,
-    "max_hsv_affected_pct": 7.34,
+    "n": 64,
+    "healthy_accuracy": 0.0,
+    "reliable_accept_rate": 0.0625,
+    "false_pump_triggers": 1,
+    "mean_confidence": 0.8639,
+    "mean_hsv_affected_pct": 1.56,
+    "max_hsv_affected_pct": 9.16,
     "actions": {
-      "Expert verification": 61,
-      "Consider intervention": 2,
-      "No spray / monitor": 2
+      "Expert verification": 60,
+      "No spray / monitor": 3,
+      "Consider intervention": 1
     },
     "top_predictions": {
-      "Tomato___Late_blight": 57,
-      "Tomato___Early_blight": 3,
-      "Tomato___healthy": 1,
-      "Tomato___Septoria_leaf_spot": 2,
-      "Grape___Esca_(Black_Measles)": 2
+      "Tomato___Late_blight": 54,
+      "Tomato___Early_blight": 4,
+      "Tomato___Leaf_Mold": 1,
+      "Tomato___Septoria_leaf_spot": 3
     }
   },
   "adapted_standard": {
-    "n": 65,
-    "healthy_accuracy": 1.0,
-    "reliable_accept_rate": 1.0,
+    "n": 64,
+    "healthy_accuracy": 0.9531,
+    "reliable_accept_rate": 0.7344,
     "false_pump_triggers": 0,
-    "mean_confidence": 0.976,
-    "mean_hsv_affected_pct": 1.63,
-    "max_hsv_affected_pct": 7.34,
+    "mean_confidence": 0.9301,
+    "mean_hsv_affected_pct": 1.56,
+    "max_hsv_affected_pct": 9.16,
     "actions": {
-      "No spray / monitor": 61,
-      "Delay and reassess": 4
+      "No spray / monitor": 47,
+      "Expert verification": 17
     },
     "top_predictions": {
-      "Tomato___healthy": 65
+      "Tomato___healthy": 61,
+      "Tomato___Tomato_mosaic_virus": 1
     }
   },
   "adapted_field_mode": {
-    "n": 65,
-    "healthy_accuracy": 0.1077,
-    "reliable_accept_rate": 0.5846,
-    "false_pump_triggers": 11,
-    "mean_confidence": 0.8092,
-    "mean_hsv_affected_pct": 1.57,
-    "max_hsv_affected_pct": 7.32,
+    "n": 64,
+    "healthy_accuracy": 0.0469,
+    "reliable_accept_rate": 0.2344,
+    "false_pump_triggers": 3,
+    "mean_confidence": 0.8299,
+    "mean_hsv_affected_pct": 1.52,
+    "max_hsv_affected_pct": 9.17,
     "actions": {
-      "No spray / monitor": 27,
-      "Expert verification": 27,
-      "Consider intervention": 11
+      "No spray / monitor": 12,
+      "Expert verification": 49,
+      "Consider intervention": 3
     },
     "top_predictions": {
-      "Tomato___Late_blight": 57,
-      "Tomato___healthy": 7,
-      "Tomato___Early_blight": 1
+      "Tomato___Late_blight": 59,
+      "Tomato___healthy": 3
     }
   }
 }

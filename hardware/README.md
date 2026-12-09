@@ -26,6 +26,13 @@
 6. Hold a blurry hand or unfamiliar Apple/Onion leaf -> OOD/Crop/Quality gate stops actuation cleanly and keeps the relay physically `OFF`.
 
 ## Hardware Watchdog & Failsafe Guarantees
-- **Bounded Pulse Cutoff (`MAX_SAFE_PULSE_S = 3.0`):** Firmware clamps every `PULSE:<sec>` command to `[0.2, 3.0]` seconds and shuts `RELAY_PIN` `LOW` in `loop()` regardless of host state.
-- **Serial Silence Watchdog (`SERIAL_WATCHDOG_MS = 3500`):** If serial communication goes silent for more than `3.5s` (e.g., USB cable unplugged or host crash mid-pulse), firmware automatically switches `setPump(false)` and lights the amber warning LED (`WATCHDOG:SERIAL_SILENT_OFF`). Also supports `PING` -> `ACK:PONG` keepalive checks.
-- **Software Test:** Verified with mocked serial HIL tests in `tests/test_hardware_hil.py`.
+- **Bounded Pulse Cutoff (`MAX_SAFE_PULSE_S = 3.0`):** Firmware clamps every `PULSE:<sec>` command (`if (isnan(dur) || dur < 0.2f) dur = 0.2f; if (dur > 3.0f) dur = 3.0f;`) so even if a buggy host sends `PULSE:999.0\n`, `RELAYS` shut `LOW` in `loop()` no later than `3.0s`.
+- **Serial Silence Watchdog (`SERIAL_WATCHDOG_MS = 3500`):** Every valid command updates `lastSerialActivityMillis`. If a streaming host drops offline or USB disconnects mid-cycle for `>= 3.5s`, `loop()` forces `setPump(false)`, lights amber `LED_WARN_AMBER`, and prints `WATCHDOG:SERIAL_SILENT_OFF`. Also supports `PING` -> `ACK:PONG`.
+- **Software Test:** Verified with mocked serial HIL & timer watchdog state-machine tests in [`tests/test_hardware_hil.py`](../tests/test_hardware_hil.py).
+
+## Physical USB Cable-Unplug Bench Test (Run on Hardware Rig)
+> *Note: Software CI has no physical microcontroller attached (`COM ports: []`); run this 30-second bench verification on your physical Arduino/ESP32 rig:*
+1. Power the Arduino/ESP32 via an external 5V regulator/battery bank (so the MCU keeps running `loop()` when USB data is unplugged).
+2. Send `PULSE:99.0\n` over Serial Monitor -> verify `ACK:PULSE:3.00` and confirm `D10` (Red LED) & relay shut `LOW` automatically at **3.0 s**.
+3. Send `PULSE:3.0\n` followed by `PING\n` at `t = 1.5s` (extending activity while repeating `PULSE:3.0\n` or testing extended pump window), then **physically unplug the USB cable**.
+4. Confirm `D7` (Relay `IN`) and `D10` drop `LOW` automatically within **<= 3.0s** (pulse timer) / **<= 3.5s** (serial silence watchdog) and `D8` (Green) or `D9` (Amber) restores safe idle state.

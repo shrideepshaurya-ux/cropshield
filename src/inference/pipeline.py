@@ -189,14 +189,14 @@ class ModelPredictor:
 
     @property
     def has_field_adapter(self) -> bool:
-        """Whether L2-normalized Indian field-adapted classification head weights are loaded."""
+        """Whether L2-normalized single-site field-adapted classification head weights are loaded."""
         return (
             self._field_adapter_coef is not None
             and self._field_adapter_intercept is not None
         )
 
     def adapt_logits_from_feat_map(self, feat_map: np.ndarray) -> np.ndarray:
-        """Compute L2-normalized 512-d Indian field-adapted logits from pre-GAP feature map."""
+        """Compute L2-normalized 512-d single-site field-adapted logits from pre-GAP feature map."""
         if not self.has_field_adapter:
             raise RuntimeError("Field adapter weights are not loaded.")
         fmap = np.asarray(feat_map, dtype=np.float64)

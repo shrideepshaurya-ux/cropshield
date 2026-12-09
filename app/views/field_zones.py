@@ -75,7 +75,7 @@ def render_field_zones(repo_root: Path) -> None:
     sector_inputs: list[tuple[str, bytes, str]] = []
     if scan_mode.startswith("Single-Site"):
         plot_dir = repo_root / "app" / "assets" / "real_field_plot"
-        split_file = repo_root / "data" / "field_collection" / "field_split.json"
+        split_file = repo_root / "data" / "field_collection" / "field_grouped_split.json"
         raw_dir = repo_root / "data" / "field_collection" / "raw" / "dataset"
         loaded_from_plot = False
         if plot_dir.is_dir():

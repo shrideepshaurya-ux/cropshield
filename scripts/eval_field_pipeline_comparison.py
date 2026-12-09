@@ -1,4 +1,4 @@
-"""End-to-end SprayerPipeline before-vs-after evaluation across unseen 65 Indian field seedlings."""
+"""End-to-end SprayerPipeline before-vs-after evaluation across unseen grouped field seedlings."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from src.inference.pipeline import SprayerPipeline
 
 
 def main() -> None:
-    split_path = REPO / "data" / "field_collection" / "field_split.json"
+    split_path = REPO / "data" / "field_collection" / "field_grouped_split.json"
     raw_dir = REPO / "data" / "field_collection" / "raw" / "dataset"
     split = json.loads(split_path.read_text(encoding="utf-8"))
     test_names: list[str] = list(split["splits"]["field_test"])
