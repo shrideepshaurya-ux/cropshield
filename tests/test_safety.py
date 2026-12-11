@@ -175,3 +175,13 @@ def test_research_mode_without_crop_check_withholds_advice_and_relay() -> None:
     )
     assert result.relay.pump_on is False
     assert result.advisory["chemical_advice_allowed"] is False
+
+
+def test_classifier_and_crop_gate_disagreement_abstains() -> None:
+    pipe = _pipeline("early_blight")
+    pipe.crop_gate.identify = lambda *args, **kwargs: CropResult("grape", 0.99, True, "Test crop passed.")
+    result = pipe.run_bytes(_diseased_leaf_bytes(), weather_data=_good_weather())
+    assert result.reliability["reason_keys"][0]["key"] == "crop.classifier_disagreement"
+    assert result.decision.action == ACTION_EXPERT
+    assert result.relay.pump_on is False
+    assert result.advisory["chemical_advice_allowed"] is False

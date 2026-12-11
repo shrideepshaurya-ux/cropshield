@@ -50,14 +50,23 @@ def render_research_tab() -> None:
     with tab_ds:
         hl = honesty.get("headline_metrics_95ci", {})
         pv_v, pv_ci = _fmt_ci(hl.get("pv_onnx_test_accuracy"))
-        pd_v, pd_ci = _fmt_ci(hl.get("plantdoc_accuracy"))
+        pd_base = audit_after.get("Config_A_base_ONNX_OFF_OFF", {}).get("plantdoc_full_879", {})
+        pd_full = audit_after.get("Config_D_full_debiased_Adapter_Plus_CropGate", {}).get("plantdoc_full_879", {})
         ood_v, ood_ci = _fmt_ci(hl.get("unfamiliar_crops_256_auroc_energy"))
 
         ds_rows = [
             {col_m: t("res.row_pv_test", lang), col_v: pv_v, col_ci: pv_ci, col_n: t("res.note_r18_base", lang)},
-            {col_m: t("res.row_plantdoc", lang), col_v: pd_v, col_ci: pd_ci, col_n: t("res.note_field_shift", lang)},
             {col_m: t("res.row_ood_auroc", lang), col_v: ood_v, col_ci: ood_ci, col_n: t("res.note_ood", lang)},
         ]
+        for row_key, values, metric, note in (
+            ("res.row_plantdoc_base", pd_base, "raw_exact_acc", "Config A"),
+            ("res.row_plantdoc_adapter", pd_full, "raw_exact_acc", "Config D"),
+            ("res.row_plantdoc_gated", pd_full, "gated_exact_acc", "Config D"),
+            ("res.row_plantdoc_abstained", pd_full, "abstain_or_reject_rate", "Config D"),
+        ):
+            score, interval = _fmt_ci(values.get(metric))
+            ds_rows.append({col_m: t(row_key, lang), col_v: score, col_ci: interval, col_n: note})
+
         st.dataframe(pd.DataFrame(ds_rows), hide_index=True, use_container_width=True)
         if hl.get("cifar10_32x32_note"):
             st.caption(str(hl["cifar10_32x32_note"]))

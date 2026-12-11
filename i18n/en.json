@@ -616,5 +616,10 @@
   "diag.serial_partial_notice": "DHT22 supplies temperature and humidity only. Wind and rain remain unknown.",
   "dec.viral_review": "Suspected viral disease. Seek expert verification before any treatment.",
   "diag.adapter_scope": "Experimental adapter evaluated on healthy tomato seedlings from one site. Enable it for comparison.",
-  "zone.no_samples": "Sample photos are unavailable for this plot."
+  "zone.no_samples": "Sample photos are unavailable for this plot.",
+  "crop.classifier_disagreement": "The crop gate and disease classifier disagree on the crop. Seek verification.",
+  "res.row_plantdoc_base": "PlantDoc base raw accuracy (879 photos)",
+  "res.row_plantdoc_adapter": "PlantDoc adapted raw accuracy (879 photos)",
+  "res.row_plantdoc_gated": "PlantDoc correct exact labels after gates (879 photos)",
+  "res.row_plantdoc_abstained": "PlantDoc abstention or rejection rate (879 photos)"
 }

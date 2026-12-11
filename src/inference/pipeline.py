@@ -592,6 +592,16 @@ class SprayerPipeline:
             for i in order
         ]
 
+        if top_preds and crop_result is not None and crop_result.supported and reliability["reliable"]:
+            diagnosis_crop = top_preds[0]["class_name"].partition("___")[0].lower()
+            if diagnosis_crop != crop_result.name:
+                reliability.update(
+                    reliable=False,
+                    abstain=True,
+                    message="The crop gate and disease classifier disagree on the crop.",
+                    reason_keys=[{"key": "crop.classifier_disagreement", "params": {}}],
+                )
+
         # Build exact Grad-CAM visual overlay for top predicted class when available
         cam_overlay_rgb: np.ndarray | None = None
         cam_meta: dict[str, Any] = {}
