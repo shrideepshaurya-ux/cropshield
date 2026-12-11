@@ -607,5 +607,12 @@
   "voice.card_healthy": "HEALTHY — NO SPRAY",
   "voice.card_delay": "WAIT / DELAY",
   "voice.card_disease": "DISEASE DETECTED",
-  "voice.card_unsure": "UNSURE / NOT SUPPORTED"
+  "voice.card_unsure": "UNSURE / NOT SUPPORTED",
+  "crop.unavailable": "Crop identification is unavailable. Seek expert verification.",
+  "crop.no_foliage": "No foliage detected. Retake a leaf photo.",
+  "qual.fail_pixel_limit": "Resize the photo to at most 16 megapixels and 8,192 pixels per side.",
+  "diag.simulation_notice": "Dashboard relay output is simulated.",
+  "diag.demo_weather_notice": "Preset weather values are for the demo.",
+  "diag.serial_partial_notice": "DHT22 supplies temperature and humidity only. Wind and rain remain unknown.",
+  "dec.viral_review": "Suspected viral disease. Seek expert verification before any treatment."
 }

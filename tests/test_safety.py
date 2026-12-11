@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from src.crop_gate.identify import CropResult
 from src.decision.policy import ACTION_DELAY, ACTION_EXPERT, ACTION_INTERVENE
 from src.inference.pipeline import SprayerPipeline
 
@@ -39,6 +40,13 @@ class _StubPredictor:
         return np.array([0.1, 0.2, 0.0, -0.1]), 1.2
 
 
+def _pipeline(mode: str) -> SprayerPipeline:
+    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor(mode))
+    # Stub upstream crop recognition so these tests exercise the downstream policy.
+    pipe.crop_gate.identify = lambda *args, **kwargs: CropResult("tomato", 0.99, True, "Test crop passed.")
+    return pipe
+
+
 def _good_weather() -> dict:
     return {
         "source": "manual",
@@ -63,7 +71,7 @@ def _diseased_leaf_bytes() -> bytes:
 
 
 def test_1_corrupt_or_oversized_upload_blocked() -> None:
-    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("early_blight"))
+    pipe = _pipeline("early_blight")
     res_corrupt = pipe.run_bytes(b"corrupt-bytes", weather_data=_good_weather())
     assert res_corrupt.quality.passed is False
     assert "Retake the photo" in res_corrupt.quality.user_message
@@ -86,7 +94,7 @@ def test_2_uploaded_image_is_not_stored_on_disk() -> None:
         }
 
     before_files = _non_raw_files()
-    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("early_blight"))
+    pipe = _pipeline("early_blight")
     pipe.run_bytes(_diseased_leaf_bytes(), filename="secret_field_upload_999.png", weather_data=_good_weather())
     after_files = _non_raw_files()
     assert after_files == before_files
@@ -94,7 +102,7 @@ def test_2_uploaded_image_is_not_stored_on_disk() -> None:
 
 
 def test_3_blurry_image_rejected() -> None:
-    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("early_blight"))
+    pipe = _pipeline("early_blight")
     blur_preset = (REPO_ROOT / "app" / "assets" / "demo_presets" / "03_blurry_tomato_leaf.jpg").read_bytes()
     res = pipe.run_bytes(blur_preset, weather_data=_good_weather())
     assert res.quality.passed is False
@@ -103,7 +111,7 @@ def test_3_blurry_image_rejected() -> None:
 
 
 def test_4_unfamiliar_crop_ood_abstains_with_no_advisory() -> None:
-    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("ood_flat"))
+    pipe = _pipeline("ood_flat")
     ood_preset = (REPO_ROOT / "app" / "assets" / "demo_presets" / "04_unfamiliar_crop_apple_scab.jpg").read_bytes()
     res = pipe.run_bytes(ood_preset, weather_data=_good_weather())
     assert res.quality.passed is True
@@ -115,7 +123,7 @@ def test_4_unfamiliar_crop_ood_abstains_with_no_advisory() -> None:
 
 
 def test_5_missing_weather_returns_unknown_and_delays() -> None:
-    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("early_blight"))
+    pipe = _pipeline("early_blight")
     res = pipe.run_bytes(_diseased_leaf_bytes(), weather_data=None)
     assert res.weather.status == "unknown"
     assert res.decision.action == ACTION_DELAY
@@ -123,7 +131,7 @@ def test_5_missing_weather_returns_unknown_and_delays() -> None:
 
 
 def test_6_rain_forecast_soon_delays_intervention() -> None:
-    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("early_blight"))
+    pipe = _pipeline("early_blight")
     rainy = _good_weather()
     rainy["forecast_max_rain_prob_pct"] = 85.0
     rainy["forecast_total_rain_mm"] = 4.2
@@ -134,20 +142,36 @@ def test_6_rain_forecast_soon_delays_intervention() -> None:
 
 
 def test_7_disease_without_advisory_row_returns_consult_agronomist() -> None:
-    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("unverified_disease"))
+    pipe = _pipeline("unverified_disease")
     res = pipe.run_bytes(_diseased_leaf_bytes(), weather_data=_good_weather())
     assert res.advisory["advisory_status"] == "UNVERIFIED_CONSULT_AGRONOMIST"
     assert "Consult an agronomist" in res.advisory["message"]
 
 
 def test_8_pump_on_only_for_consider_intervention() -> None:
-    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("early_blight"))
+    pipe = _pipeline("early_blight")
     res_ok = pipe.run_bytes(_diseased_leaf_bytes(), weather_data=_good_weather())
     assert res_ok.decision.action == ACTION_INTERVENE
     assert res_ok.relay.pump_on is True
 
     # Ensure pump turns OFF whenever abstained or delayed
-    pipe_ood = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("ood_flat"))
+    pipe_ood = _pipeline("ood_flat")
     res_abs = pipe_ood.run_bytes(_diseased_leaf_bytes(), weather_data=_good_weather())
     assert res_abs.decision.abstained is True
     assert res_abs.relay.pump_on is False
+
+def test_missing_crop_features_never_permit_intervention() -> None:
+    pipe = SprayerPipeline(repo_root=REPO_ROOT, predictor=_StubPredictor("early_blight"))
+    result = pipe.run_bytes(_diseased_leaf_bytes(), weather_data=_good_weather())
+    assert result.crop_result is not None and not result.crop_result.supported
+    assert result.decision.action == ACTION_EXPERT
+    assert result.relay.pump_on is False
+    assert result.advisory["chemical_advice_allowed"] is False
+
+
+def test_research_mode_without_crop_check_withholds_advice_and_relay() -> None:
+    result = _pipeline("early_blight").run_bytes(
+        _diseased_leaf_bytes(), weather_data=_good_weather(), use_crop_gate=False
+    )
+    assert result.relay.pump_on is False
+    assert result.advisory["chemical_advice_allowed"] is False

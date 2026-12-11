@@ -317,10 +317,6 @@ class SprayerPipeline:
             min_pixel_std=float(q_cfg.get("min_pixel_std", 8.0)),
         )
 
-        if weather_data is None and latitude is not None and longitude is not None:
-            weather_data = fetch_open_meteo_weather(
-                latitude=latitude, longitude=longitude, config_path=self.weather_cfg_path
-            )
         weather_ctx = evaluate_weather_rules(weather_data, self.weather_cfg_path)
 
         active_relay = (
@@ -459,7 +455,6 @@ class SprayerPipeline:
             crop_result = self.crop_gate.identify(
                 quality.rgb_array,
                 feat_map=crop_feat_map,
-                fallback_crop_hint="tomato" if crop_feat_map is None else None,
             )
             if not crop_result.supported:
                 decision = DecisionResult(
@@ -614,7 +609,7 @@ class SprayerPipeline:
                 cam_overlay_rgb = None
                 cam_meta = {}
 
-        # Compute Split Conformal Prediction Set (guarantee >= 95% empirical coverage)
+        # The calibration target does not guarantee coverage under field shift.
         conformal_info: dict[str, Any] = {}
         if self.conformal_meta and "conformal_fit" in self.conformal_meta:
             c_fit = self.conformal_meta["conformal_fit"]
@@ -627,6 +622,15 @@ class SprayerPipeline:
 
         abstained = bool(reliability["abstain"])
         top_class = top_preds[0]["class_name"] if (not abstained and top_preds) else None
+
+        if (
+            not abstained and crop_result is not None and crop_result.supported
+            and weather_data is None and latitude is not None and longitude is not None
+        ):
+            weather_data = fetch_open_meteo_weather(
+                latitude=latitude, longitude=longitude, config_path=self.weather_cfg_path
+            )
+            weather_ctx = evaluate_weather_rules(weather_data, self.weather_cfg_path)
 
         # Stage 8: Expected-loss decision policy
         decision = decide_action(
@@ -649,7 +653,7 @@ class SprayerPipeline:
             abstained=abstained,
             csv_path=self.advisory_csv_path,
             quality_passed=True,
-            crop_supported=(crop_result.supported if crop_result is not None else True),
+            crop_supported=crop_result is not None and crop_result.supported,
             action=decision.action,
             tank_litres=tank_litres,
             area_value=area_value,
@@ -658,7 +662,9 @@ class SprayerPipeline:
 
         # Stage 10: Hardware relay safety gate
         relay = active_relay.evaluate_and_actuate(
-            action=decision.action, quality_passed=True, abstained=abstained
+            action=decision.action,
+            quality_passed=True,
+            abstained=abstained or crop_result is None or not crop_result.supported,
         )
 
         return PipelineOutput(

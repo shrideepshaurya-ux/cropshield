@@ -8,7 +8,7 @@ from typing import Any
 
 import cv2
 import numpy as np
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 
 @dataclass
@@ -64,11 +64,19 @@ def check_image_bytes(
         )
 
     try:
-        with Image.open(io.BytesIO(image_bytes)) as img:
-            img.load()
-            rgb_pil = img.convert("RGB")
+        with Image.open(io.BytesIO(image_bytes), formats=("JPEG", "PNG", "WEBP")) as img:
+            width, height = img.size
+            if width * height > 16_000_000 or max(width, height) > 8192:
+                return QualityResult(
+                    passed=False,
+                    reasons=["pixel_limit_exceeded"],
+                    reason_keys=[{"key": "qual.fail_pixel_limit", "params": {}}],
+                    user_message="Resize the photo to at most 16 megapixels and 8,192 pixels per side.",
+                    user_message_key="qual.fail_pixel_limit",
+                )
+            rgb_pil = ImageOps.exif_transpose(img).convert("RGB")
             rgb = np.asarray(rgb_pil, dtype=np.uint8)
-    except (UnidentifiedImageError, OSError, ValueError) as exc:
+    except (Image.DecompressionBombError, UnidentifiedImageError, OSError, ValueError) as exc:
         return QualityResult(
             passed=False,
             reasons=["invalid_or_corrupt_image"],

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from math import isfinite
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +44,42 @@ def load_weather_rules(config_path: Path) -> dict[str, Any]:
     return data
 
 
+def _number(value: Any, lower: float, upper: float = float("inf")) -> float | None:
+    if isinstance(value, bool):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if isfinite(number) and lower <= number <= upper else None
+
+
+def _rain_lookahead(current_time: Any, hourly: dict, hours: int) -> tuple[list[float], list[float]]:
+    """Use consecutive future forecast timestamps with valid precipitation readings."""
+    times, probabilities, amounts = (hourly.get(k) for k in ("time", "precipitation_probability", "rain"))
+    if not all(isinstance(series, list) for series in (times, probabilities, amounts)):
+        return [], []
+    if not len(times) == len(probabilities) == len(amounts):
+        return [], []
+    try:
+        now = datetime.fromisoformat(current_time)
+        stamps = [datetime.fromisoformat(stamp) for stamp in times]
+    except (TypeError, ValueError):
+        return [], []
+    by_time = dict(zip(stamps, zip(probabilities, amounts)))
+    if len(stamps) != len(by_time):
+        return [], []
+    first = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
+    slots = hours + int(now != now.replace(minute=0, second=0, microsecond=0))
+    selected = [by_time.get(first + timedelta(hours=i)) for i in range(slots)]
+    if any(pair is None for pair in selected):
+        return [], []
+    parsed = [(_number(prob, 0, 100), _number(rain, 0)) for prob, rain in selected]
+    if any(prob is None or rain is None for prob, rain in parsed):
+        return [], []
+    return [prob for prob, _ in parsed], [rain for _, rain in parsed]
+
+
 def fetch_open_meteo_weather(
     latitude: float,
     longitude: float,
@@ -75,29 +113,26 @@ def fetch_open_meteo_weather(
             "error": f"Open-Meteo request failed: {type(exc).__name__}: {exc}",
         }
 
-    current = payload.get("current", {})
-    hourly = payload.get("hourly", {})
-    probs = hourly.get("precipitation_probability") or []
-    rains = hourly.get("rain") or []
-
-    next_probs = [float(x) for x in probs[:lookahead] if x is not None]
-    next_rains = [float(x) for x in rains[:lookahead] if x is not None]
+    if not isinstance(payload, dict):
+        return {"source": "unknown", "error": "Weather response is incomplete."}
+    current = payload.get("current")
+    hourly = payload.get("hourly")
+    if not isinstance(current, dict) or not isinstance(hourly, dict):
+        return {"source": "unknown", "error": "Weather response is incomplete."}
+    next_probs, next_rains = _rain_lookahead(current.get("time"), hourly, lookahead)
+    complete = len(next_probs) == len(next_rains) and len(next_probs) >= lookahead
 
     return {
         "source": "open-meteo",
         "latitude": float(latitude),
         "longitude": float(longitude),
         "timezone": tz,
-        "temperature_c": float(current["temperature_2m"]) if current.get("temperature_2m") is not None else None,
-        "relative_humidity_pct": (
-            float(current["relative_humidity_2m"])
-            if current.get("relative_humidity_2m") is not None
-            else None
-        ),
-        "wind_speed_kmh": float(current["wind_speed_10m"]) if current.get("wind_speed_10m") is not None else None,
-        "current_rain_mm": float(current["rain"]) if current.get("rain") is not None else None,
-        "forecast_max_rain_prob_pct": max(next_probs) if next_probs else None,
-        "forecast_total_rain_mm": sum(next_rains) if next_rains else None,
+        "temperature_c": _number(current.get("temperature_2m"), -90, 65),
+        "relative_humidity_pct": _number(current.get("relative_humidity_2m"), 0, 100),
+        "wind_speed_kmh": _number(current.get("wind_speed_10m"), 0),
+        "current_rain_mm": _number(current.get("rain"), 0),
+        "forecast_max_rain_prob_pct": max(next_probs) if complete else None,
+        "forecast_total_rain_mm": sum(next_rains) if complete else None,
         "lookahead_hours": lookahead,
         "hourly": hourly if hourly.get("time") else None,
     }
@@ -125,12 +160,12 @@ def evaluate_weather_rules(
             spray_schedule=sched,
         )
 
-    temp = weather_data.get("temperature_c")
-    rh = weather_data.get("relative_humidity_pct")
-    wind = weather_data.get("wind_speed_kmh")
-    cur_rain = weather_data.get("current_rain_mm")
-    fc_prob = weather_data.get("forecast_max_rain_prob_pct")
-    fc_rain = weather_data.get("forecast_total_rain_mm")
+    temp = _number(weather_data.get("temperature_c"), -90, 65)
+    rh = _number(weather_data.get("relative_humidity_pct"), 0, 100)
+    wind = _number(weather_data.get("wind_speed_kmh"), 0)
+    cur_rain = _number(weather_data.get("current_rain_mm"), 0)
+    fc_prob = _number(weather_data.get("forecast_max_rain_prob_pct"), 0, 100)
+    fc_rain = _number(weather_data.get("forecast_total_rain_mm"), 0)
     source = str(weather_data.get("source") or "manual")
     hourly = weather_data.get("hourly")
 
@@ -229,7 +264,7 @@ def evaluate_weather_rules(
             reason_keys.append({"key": "wx.reason_high_rh", "params": {"rh": f"{h:.0f}", "limit": rh_cfg["max_dew_runoff_pct"]}})
             _cite("relative_humidity_pct")
 
-    missing_critical = any(v is None for v in (wind, temp, rh))
+    missing_critical = any(v is None for v in (wind, temp, rh, cur_rain, fc_prob, fc_rain))
     if missing_critical:
         reasons.append("Partial weather data missing ('unknown' field present); confirm conditions on-site.")
         reason_keys.append({"key": "wx.reason_partial_missing", "params": {}})

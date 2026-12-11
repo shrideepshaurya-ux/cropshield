@@ -99,3 +99,24 @@ def test_all_streamlit_views_render_without_exceptions() -> None:
             at = AppTest.from_string(code, default_timeout=45)
             at.run()
             assert len(at.exception) == 0, f"{fn} ({lang}): {[e.value for e in at.exception]}"
+
+def test_diagnostics_controls_clear_the_previous_scan_on_empty_upload() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    path = repr(str(REPO_ROOT))
+    code = "\n".join((
+        "import sys",
+        f"sys.path.insert(0, {path})",
+        "from app.views.diagnostics import render_diagnostics",
+        "render_diagnostics()",
+    ))
+    at = AppTest.from_string(code, default_timeout=45).run()
+    assert not at.exception
+    assert at.session_state["last_result"] is not None
+    at.selectbox(key="diag_preset_select").set_value("03_blurry_tomato_leaf.jpg").run()
+    assert not at.exception
+    assert not at.session_state["last_result"].quality.passed
+    assert not at.session_state["last_result"].relay.pump_on
+    at.radio(key="diag_input_mode_radio").set_value("upload").run()
+    assert not at.exception
+    assert "last_result" not in at.session_state

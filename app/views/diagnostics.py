@@ -78,10 +78,9 @@ def render_diagnostics() -> None:
             t1, t2 = st.columns(2)
             with t1:
                 field_mode = st.checkbox(t("diag.field_mode", lang), value=False, key="diag_field_mode_chk")
-                use_crop_gate = st.checkbox(t("diag.use_crop_gate", lang), value=True, key="diag_crop_gate_chk")
             with t2:
                 use_adapter = st.checkbox(t("diag.use_adapter", lang), value=True, key="diag_adapter_chk")
-                relay_dry = st.checkbox(t("diag.relay_dry_run", lang), value=True, key="diag_relay_dry_chk")
+                st.caption(t("diag.simulation_notice", lang))
 
             location_label = st.text_input(t("diag.location_input", lang), value="", key="diag_location_txt")
 
@@ -91,7 +90,7 @@ def render_diagnostics() -> None:
     weather_data: dict | None = None
     lat_val: float | None = None
     lon_val: float | None = None
-    serial_port: str | None = None
+    demo_weather_default = in_mode == "preset"
 
     with c_right:
         with st.container(border=True):
@@ -102,28 +101,31 @@ def render_diagnostics() -> None:
                 options=wx_opts,
                 format_func=lambda w: t(f"diag.wx_{w}", lang),
                 horizontal=True,
-                key="diag_wx_mode_radio",
+                index=0 if demo_weather_default else 3,
+                key=f"diag_wx_mode_{in_mode}",
             )
 
             if wx_mode == "manual":
+                if demo_weather_default:
+                    st.caption(t("diag.demo_weather_notice", lang))
                 w1, w2, w3 = st.columns(3)
                 with w1:
-                    temp_c = st.number_input(t("diag.temp_c", lang), -5.0, 55.0, 24.0, step=0.5, key="diag_wx_temp")
-                    cur_rain = st.number_input(t("diag.cur_rain", lang), 0.0, 100.0, 0.0, step=0.1, key="diag_wx_rain")
+                    temp_c = st.number_input(t("diag.temp_c", lang), -5.0, 55.0, value=24.0 if demo_weather_default else None, step=0.5, key=f"diag_wx_temp_{in_mode}")
+                    cur_rain = st.number_input(t("diag.cur_rain", lang), 0.0, 100.0, value=0.0 if demo_weather_default else None, step=0.1, key=f"diag_wx_rain_{in_mode}")
                 with w2:
-                    rh_pct = st.number_input(t("diag.rh_pct", lang), 5.0, 100.0, 65.0, step=1.0, key="diag_wx_rh")
-                    fc_prob = st.number_input(t("diag.fc_prob", lang), 0.0, 100.0, 10.0, step=5.0, key="diag_wx_fcprob")
+                    rh_pct = st.number_input(t("diag.rh_pct", lang), 5.0, 100.0, value=65.0 if demo_weather_default else None, step=1.0, key=f"diag_wx_rh_{in_mode}")
+                    fc_prob = st.number_input(t("diag.fc_prob", lang), 0.0, 100.0, value=10.0 if demo_weather_default else None, step=5.0, key=f"diag_wx_fcprob_{in_mode}")
                 with w3:
-                    wind_kmh = st.number_input(t("diag.wind_kmh", lang), 0.0, 60.0, 5.5, step=0.5, key="diag_wx_wind")
-                    fc_rain = st.number_input(t("diag.fc_rain", lang), 0.0, 150.0, 0.0, step=0.5, key="diag_wx_fcrain")
+                    wind_kmh = st.number_input(t("diag.wind_kmh", lang), 0.0, 60.0, value=5.5 if demo_weather_default else None, step=0.5, key=f"diag_wx_wind_{in_mode}")
+                    fc_rain = st.number_input(t("diag.fc_rain", lang), 0.0, 150.0, value=0.0 if demo_weather_default else None, step=0.5, key=f"diag_wx_fcrain_{in_mode}")
                 weather_data = {
                     "source": "manual",
-                    "temperature_c": float(temp_c),
-                    "relative_humidity_pct": float(rh_pct),
-                    "wind_speed_kmh": float(wind_kmh),
-                    "current_rain_mm": float(cur_rain),
-                    "forecast_max_rain_prob_pct": float(fc_prob),
-                    "forecast_total_rain_mm": float(fc_rain),
+                    "temperature_c": temp_c,
+                    "relative_humidity_pct": rh_pct,
+                    "wind_speed_kmh": wind_kmh,
+                    "current_rain_mm": cur_rain,
+                    "forecast_max_rain_prob_pct": fc_prob,
+                    "forecast_total_rain_mm": fc_rain,
                 }
             elif wx_mode == "openmeteo":
                 g1, g2 = st.columns(2)
@@ -132,21 +134,17 @@ def render_diagnostics() -> None:
                 with g2:
                     lon_val = float(st.number_input(t("diag.lon", lang), -180.0, 180.0, 73.8567, format="%.4f", key="diag_wx_lon"))
             elif wx_mode == "serial":
-                serial_port = st.text_input(t("diag.serial_port", lang), value="COM3", key="diag_serial_port_txt")
-                pkt = read_dht22_serial_telemetry(serial_port)
+                serial_port = st.text_input(t("diag.serial_port", lang), value="", key="diag_serial_port_txt").strip()
+                pkt = read_dht22_serial_telemetry(serial_port) if serial_port else {}
+                st.caption(t("diag.serial_partial_notice", lang))
                 if pkt.get("ok"):
                     weather_data = {
                         "source": str(pkt.get("source", "serial_dht22")),
                         "temperature_c": pkt.get("temperature_c"),
                         "relative_humidity_pct": pkt.get("relative_humidity_pct"),
-                        "wind_speed_kmh": 5.0,
-                        "current_rain_mm": 0.0,
-                        "forecast_max_rain_prob_pct": 0.0,
-                        "forecast_total_rain_mm": 0.0,
                     }
-                else:
+                elif serial_port:
                     st.warning(t("diag.dht_fail_banner", lang, err=pkt.get("error", "")))
-                    weather_data = None
             else:
                 weather_data = None
 
@@ -168,6 +166,8 @@ def render_diagnostics() -> None:
                 )
 
     if not image_bytes:
+        for key in ("last_result", "last_filename", "last_location"):
+            st.session_state.pop(key, None)
         st.info(t("diag.upload_prompt", lang))
         render_honest_statement(lang)
         return
@@ -181,9 +181,8 @@ def render_diagnostics() -> None:
             longitude=lon_val,
             field_mode=field_mode,
             use_field_adapter=use_adapter,
-            use_crop_gate=use_crop_gate,
-            relay_serial_port=None if relay_dry else serial_port,
-            relay_dry_run=relay_dry,
+            use_crop_gate=True,
+            relay_dry_run=True,
             tank_litres=tank_litres,
             area_value=area_input if area_input > 0 else None,
             area_unit=area_unit,
@@ -206,7 +205,8 @@ def render_diagnostics() -> None:
         if cr.supported:
             st.success(f"{t('diag.crop_gate_title', lang)}: {t('diag.crop_gate_passed', lang, crop=cr_name, conf=conf_pct)}")
         else:
-            st.error(f"{t('diag.crop_gate_title', lang)}: {t('diag.crop_gate_blocked', lang, crop=cr_name, conf=conf_pct)}")
+            params = {**cr.message_params, "crop": cr_name}
+            st.error(f"{t('diag.crop_gate_title', lang)}: {t(cr.message_key, lang, **params)}")
 
     # Field adapter baseline vs adapted comparison
     fa_info = result.field_adapter_info or {}
@@ -218,7 +218,7 @@ def render_diagnostics() -> None:
             st.info(f"**{t('diag.baseline_pred_label', lang)}:** {base_cls} ({base_conf:.1f}%)")
         with b2:
             if result.crop_result and not result.crop_result.supported:
-                adapted_txt = t("crop.unsupported", lang, crop=localize_crop(result.crop_result.name, lang), conf=f"{result.crop_result.confidence * 100.0:.1f}")
+                adapted_txt = t(result.crop_result.message_key, lang, **result.crop_result.message_params)
             elif result.top_predictions and not result.decision.abstained:
                 top_c = result.top_predictions[0]
                 adapted_txt = f"{localize_class(top_c['class_name'], lang)} ({top_c['probability'] * 100.0:.1f}%)"

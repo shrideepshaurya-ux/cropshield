@@ -15,7 +15,6 @@ from app.components.ui_helpers import (
     render_advisory_section,
     render_honest_statement,
     render_page_header,
-    run_default_demo_if_empty,
 )
 from app.components.voice_panel import render_report_listen_button
 from src.advisory.lookup import (
@@ -31,7 +30,6 @@ from src.reporting.pdf_export import generate_diagnostic_pdf_bytes
 def render_advisory_safety() -> None:
     """Render Official Advisory & Safety view cleanly in selected language."""
     lang = render_page_header("adv_page.header_title", "adv_page.header_sub", key_suffix="advisory")
-    run_default_demo_if_empty()
 
     csv_path = REPO_ROOT / "configs" / "advisory.csv"
     wx_yaml_path = REPO_ROOT / "configs" / "weather_rules.yaml"
@@ -71,7 +69,9 @@ def render_advisory_safety() -> None:
     if view_mode == "live" and last_res is not None:
         with st.container(border=True):
             render_advisory_section(last_res.advisory, lang=lang)
-    else:
+    elif view_mode == "live":
+        st.info(t("diag.upload_prompt", lang))
+    elif table:
         cls_list = list(table.keys())
         chosen_cls = st.selectbox(
             t("adv_page.select_class", lang),
@@ -79,34 +79,12 @@ def render_advisory_safety() -> None:
             format_func=lambda c: localize_class(c, lang),
             key="adv_page_class_select",
         )
-        c_t1, c_t2, c_t3 = st.columns(3)
-        with c_t1:
-            b_tank = float(
-                st.number_input(t("diag.tank_litres", lang), 1.0, 2000.0, 15.0, step=1.0, key="adv_browse_tank_l")
-            )
-        with c_t2:
-            b_area = float(
-                st.number_input(t("diag.area_value", lang), 0.0, 500.0, 1.0, step=0.5, key="adv_browse_area_v")
-            )
-        with c_t3:
-            b_unit = st.selectbox(
-                t("diag.area_unit", lang),
-                options=["acre", "hectare"],
-                format_func=lambda u: t("diag.unit_acre_opt", lang) if u == "acre" else t("diag.unit_ha_opt", lang),
-                key="adv_browse_area_u",
-            )
-        # Note: Browse mode previews static reference table entries (not a live field prescription)
         st.info(t("adv_page.browse_preview_note", lang))
         preview_adv = lookup_advisory(
             chosen_cls,
             abstained=False,
             csv_path=csv_path,
-            quality_passed=True,
-            crop_supported=True,
-            action="Consider intervention",
-            tank_litres=b_tank,
-            area_value=b_area if b_area > 0 else None,
-            area_unit=b_unit,
+            action="No spray / monitor",
         )
         with st.container(border=True):
             render_advisory_section(preview_adv, lang=lang)
@@ -133,7 +111,7 @@ def render_advisory_safety() -> None:
         with st.container(border=True):
             st.subheader(t("adv_page.calc_title", lang))
             st.caption(t("adv_page.calc_note", lang))
-            rate = float(st.number_input(t("adv_page.rate_per_l", lang), 0.1, 200.0, 2.0, step=0.1, key="adv_calc_rate"))
+            rate = st.number_input(t("adv_page.rate_per_l", lang), 0.01, 200.0, value=None, step=0.1, key="adv_calc_rate")
             tank = float(st.number_input(t("adv_page.custom_tank_l", lang), 1.0, 2000.0, 15.0, step=1.0, key="adv_calc_tank"))
             unit_choice = st.selectbox(
                 t("adv_page.calc_title", lang),
@@ -142,20 +120,21 @@ def render_advisory_safety() -> None:
                 key="adv_calc_unit",
                 label_visibility="collapsed",
             )
-            mix = compute_label_dose_mix(
-                label_rate_per_liter=rate,
-                tank_volume_liters=tank,
-                unit_label=t(f"pdf.unit_{unit_choice}", lang),
-            )
-            st.success(
-                t(
-                    "adv_page.calc_tank_result",
-                    lang,
-                    tank=tank,
-                    total=mix["tank_total_product"],
-                    unit=mix["unit_label"],
+            if rate is not None:
+                mix = compute_label_dose_mix(
+                    label_rate_per_liter=rate,
+                    tank_volume_liters=tank,
+                    unit_label=t(f"pdf.unit_{unit_choice}", lang),
                 )
-            )
+                st.success(
+                    t(
+                        "adv_page.calc_tank_result",
+                        lang,
+                        tank=tank,
+                        total=mix["tank_total_product"],
+                        unit=mix["unit_label"],
+                    )
+                )
             st.caption(t("legal.disclaimer", lang))
 
     # ==================================================================
@@ -165,11 +144,6 @@ def render_advisory_safety() -> None:
     with tab_csv:
         csv_rows = []
         for cls_id, row in table.items():
-            dmin, dmax, du = row.get("dose_min_per_litre", ""), row.get("dose_max_per_litre", ""), row.get("dose_unit", "")
-            u_disp = t(f"pdf.unit_{du.lower()}", lang) if du.lower() in ("g", "ml", "l") else du
-            dose_disp = (
-                f"{dmin}-{dmax} {u_disp}" if (dmin and dmax and dmin != dmax) else (f"{dmin} {u_disp}" if dmin else t("common.na", lang))
-            )
             raw_st = str(row.get("status", "UNVERIFIED")).strip()
             mapped_st = "UNVERIFIED_CONSULT_AGRONOMIST" if raw_st == "UNVERIFIED" else raw_st
             st_key = f"adv.status_{mapped_st}"
@@ -184,7 +158,6 @@ def render_advisory_safety() -> None:
                     t("adv_page.csv_type", lang): t(f"adv.type_{row.get('disease_type', 'unknown')}", lang),
                     t("adv_page.csv_ai", lang): row.get("active_ingredient", ""),
                     t("adv_page.csv_group", lang): row.get("frac_irac_group", ""),
-                    t("adv_page.csv_dose", lang): dose_disp,
                     t("adv_page.csv_phi", lang): phi_disp,
                     t("adv_page.csv_status", lang): st_disp,
                 }

@@ -78,10 +78,15 @@ def render_voice_assistant() -> None:
         render_honest_statement(lang)
         return
 
+    if st.session_state.get("voice_recording_language") != lang:
+        for key in ("voice_pending_text", "voice_last_audio_hash", "voice_stt_error_key",
+                    "voice_last_answer_text", "voice_last_answer_speed"):
+            st.session_state.pop(key, None)
+        st.session_state["voice_recording_language"] = lang
     recorded = st.audio_input(t("voice.mic_label", lang), key=f"voice_mic_input_{lang}")
     if recorded is not None:
         raw_bytes = recorded.getvalue()
-        digest = hashlib.sha256(raw_bytes).hexdigest()
+        digest = (lang, hashlib.sha256(raw_bytes).hexdigest())
         if st.session_state.get("voice_last_audio_hash") != digest:
             st.session_state["voice_last_audio_hash"] = digest
             stt_res = transcribe(raw_bytes, lang=lang)

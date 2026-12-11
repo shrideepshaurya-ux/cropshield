@@ -175,6 +175,10 @@ def decide_action(
     top_idx = int(np.argmax(p_arr))
     top_class = class_names[top_idx]
     top_prob = float(p_arr[top_idx])
+    if best_action == ACTION_INTERVENE and "virus" in top_class.casefold():
+        best_action = ACTION_EXPERT
+        reasons.append("Suspected viral disease. Seek expert verification before any treatment.")
+        reason_keys.append({"key": "dec.viral_review", "params": {}})
 
     reasons.append(
         f"Top calibrated class: {top_class} ({top_prob:.1%}); total disease probability={p_disease:.1%}."

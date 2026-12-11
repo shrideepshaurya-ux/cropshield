@@ -177,7 +177,7 @@ def lookup_advisory(
     - quality_passed AND crop_supported AND (not abstained)
     - AND disease_type != 'healthy' AND disease_type != 'viral'
     - AND status == 'VERIFIED_ROW' AND dose exists
-    - AND (action is None or action == 'Consider intervention')
+    - AND action == 'Consider intervention'
     Otherwise returns non-chemical steps and a language-neutral reason key.
     """
     if abstained or not quality_passed or not crop_supported or not predicted_class:
@@ -277,7 +277,7 @@ def lookup_advisory(
         }
 
     # Fungal or mite disease with VERIFIED_ROW
-    action_permits_chem = (action is None) or (action == "Consider intervention")
+    action_permits_chem = action == "Consider intervention"
     qty = calculate_spray_quantity(row, tank_litres=tank_litres, area_value=area_value, area_unit=area_unit)
     chem_allowed = action_permits_chem and bool(qty.get("available"))
 

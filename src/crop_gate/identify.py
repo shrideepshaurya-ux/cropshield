@@ -85,33 +85,22 @@ class CropGateClassifier:
         """Identify crop/subject before disease classification cleanly in RAM."""
         foliar_pct = estimate_foliar_green_pct(rgb)
 
-        # Bare soil / dark dirt check before CNN inference when almost no chlorophyll exists
-        if foliar_pct < self.min_foliar_green_pct and fallback_crop_hint is None:
-            # Allow severe dark necrotic single leaves on uniform studio backgrounds if feature classifier runs
-            # If bare-soil model exists, verify via embedding too; otherwise if zero green at all -> bare_soil
-            if not self.is_ready or feat_map is None:
-                if foliar_pct < 0.8:
-                    return CropResult(
-                        name="bare_soil",
-                        confidence=0.99,
-                        supported=False,
-                        message="Detected bare_soil (99.0%). CropShield supports tomato and grape only. No spray advice.",
-                        message_key="crop.unsupported",
-                        message_params={"crop": "bare_soil", "conf": "99.0"},
-                        probabilities={"bare_soil": 0.99},
-                        foliar_green_pct=round(foliar_pct, 2),
-                    )
-
         if not self.is_ready or feat_map is None:
-            crop_name = fallback_crop_hint or "tomato"
+            if foliar_pct < 0.8:
+                return CropResult(
+                    name="bare_soil",
+                    confidence=0.0,
+                    supported=False,
+                    message="No foliage detected. Retake a leaf photo.",
+                    message_key="crop.no_foliage",
+                    foliar_green_pct=round(foliar_pct, 2),
+                )
             return CropResult(
-                name=crop_name,
-                confidence=1.0,
-                supported=True,
-                message=f"Crop check passed ({crop_name}).",
-                message_key="crop.supported",
-                message_params={"crop": crop_name, "conf": "100.0"},
-                probabilities={crop_name: 1.0},
+                name="unrecognized",
+                confidence=0.0,
+                supported=False,
+                message="Crop identification is unavailable. Seek expert verification.",
+                message_key="crop.unavailable",
                 foliar_green_pct=round(foliar_pct, 2),
             )
 
