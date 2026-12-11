@@ -179,15 +179,8 @@ def main() -> None:
         ("hi", "रुको", "stop"),
         ("hi", "कब छिड़काव करें?", "when_to_spray"),
         ("hi", "क्या यह सुरक्षित है?", "is_it_safe"),
-        ("mr", "निकाल काय आहे?", "what_is_result"),
-        ("mr", "मी काय करू?", "what_should_i_do"),
-        ("mr", "आणखी सांगा", "tell_me_more"),
-        ("mr", "पुन्हा सांगा", "repeat"),
-        ("mr", "हळू बोला", "slower"),
-        ("mr", "थांबा", "stop"),
-        ("mr", "कधी फवारणी करावी?", "when_to_spray"),
-        ("mr", "हे सुरक्षित आहे का?", "is_it_safe"),
     ]
+    stt_prompts = [row for row in stt_prompts if row[0] in SUPPORTED_LANGS]
 
     stt_results: list[dict[str, Any]] = []
     per_lang_wers: dict[str, list[float]] = {l: [] for l in SUPPORTED_LANGS}
@@ -222,7 +215,7 @@ def main() -> None:
     report = {
         "evaluated_at_ist": datetime.now(IST).isoformat(),
         "speaker_disclosure": {
-            "synthetic_tts_voices_evaluated": 3,
+            "synthetic_tts_voices_evaluated": len(SUPPORTED_LANGS),
             "human_microphone_speakers_recorded": 0,
             "farmer_comprehension_test_n": 0,
             "note": "STT WER/intent metrics measured on Piper-synthesized audio (1 voice per language) due to headless sandbox without human speakers; human multi-accent field STT and farmer comprehension testing remain Pending.",

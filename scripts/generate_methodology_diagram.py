@@ -180,7 +180,7 @@ def build_architecture_diagram(out_path: Path = OUT_PATH) -> Path:
         lines=[
             "Foliar green% + L2 ONNX head",
             "Stops bare soil (100%) &",
-            "non-target crops (onions 93.3%)",
+            "non-target crops (onions 80%)",
         ],
     )
     _draw_card(
@@ -430,43 +430,61 @@ def build_architecture_diagram(out_path: Path = OUT_PATH) -> Path:
         body_color="#7F1D1D",
     )
 
-    # Two Read-Only Delivery Cards inside Dashed Boundary (Voice Mode removed; EN / HI only)
+    # Three Read-Only Delivery Cards inside Dashed Boundary (EN / HI only)
     ro_y, ro_h = 0.78, 1.62
     _draw_card(
         ax,
-        8.75,
+        8.60,
         ro_y,
-        3.15,
+        2.16,
         ro_h,
         fill="#FFFFFF",
         edge="#0D9488",
-        title="1-Page A4 PDF (EN / HI)",
+        title="1-Page PDF (EN/HI)",
         lines=[
-            "fpdf2 + uharfbuzz Devanagari shaping",
-            "8 ordered sections, crisp Noto fonts",
-            "Gated doses — zero chemical leaks",
-            "Zero missing glyph boxes",
+            "fpdf2 + uharfbuzz shaping",
+            "8 sections, Noto fonts",
+            "Gated doses only",
+            "Zero missing glyphs",
         ],
-        title_fs=10.2,
-        body_fs=8.4,
+        title_fs=9.4,
+        body_fs=7.6,
     )
     _draw_card(
         ax,
-        12.15,
+        10.97,
         ro_y,
-        3.25,
+        2.16,
         ro_h,
         fill="#FFFFFF",
         edge="#2563EB",
-        title="Ask CropShield Chat (EN / HI)",
+        title="Ask Chat (EN/HI)",
         lines=[
-            "BM25 + INT8 e5-small (49 KB chunks)",
-            "Extractive-first + grounded verifier",
-            "0% dose hallucination + safety guardrails",
-            "Inline in Diagnostics & Advisory pages",
+            "BM25 + INT8 e5-small",
+            "Extractive + verifier",
+            "0% dose hallucination",
+            "Inline Q&A safety rules",
         ],
-        title_fs=10.2,
-        body_fs=8.4,
+        title_fs=9.4,
+        body_fs=7.6,
+    )
+    _draw_card(
+        ax,
+        13.34,
+        ro_y,
+        2.16,
+        ro_h,
+        fill="#FFFFFF",
+        edge="#7C3AED",
+        title="Voice Msg (EN/HI)",
+        lines=[
+            "Piper EN/HI spoken summary",
+            "Whisper mic + confirm",
+            "Large 56px status cards",
+            "Autoplay OFF + script",
+        ],
+        title_fs=9.4,
+        body_fs=7.6,
     )
 
     # Unified Action Decision Bus down from Box 5 (x=14.65 clears Weather box x<=13.67!)
