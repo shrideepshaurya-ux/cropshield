@@ -19,6 +19,7 @@ from app.components.ui_helpers import (
     render_honest_statement,
 )
 from src.hardware.relay_controller import read_dht22_serial_telemetry
+from src.inference.healthy_reference import healthy_reference_match
 from src.reporting.pdf_export import generate_diagnostic_pdf_bytes
 
 
@@ -214,6 +215,49 @@ def render_diagnostics(repo_root: Path) -> None:
             pump_on=(result.relay.pump_on if result.relay else None),
             prefix=tr("banner_prefix", lang),
         )
+
+    if result.quality.passed and result.quality.rgb_array is not None and result.model_ready:
+        reference_text = {
+            "en": (
+                "Compare against healthy tomato references",
+                "Select this only if you know the photographed plant is a tomato.",
+                "This photo resembles the healthy tomato references.",
+                "This photo falls outside the healthy tomato reference range.",
+                "Reference comparison is unavailable for this scan.",
+                "Experimental comparison. Follow the scan decision above.",
+            ),
+            "hi": (
+                "स्वस्थ टमाटर की संदर्भ तस्वीरों से तुलना करें",
+                "यह विकल्प तभी चुनें जब आपको पता हो कि तस्वीर में टमाटर का पौधा है।",
+                "यह तस्वीर स्वस्थ टमाटर की संदर्भ तस्वीरों जैसी है।",
+                "यह तस्वीर स्वस्थ टमाटर की संदर्भ तस्वीरों से मेल नहीं खाती।",
+                "इस स्कैन के लिए संदर्भ तुलना उपलब्ध नहीं है।",
+                "यह प्रयोगात्मक तुलना है। ऊपर दिया गया स्कैन निर्णय देखें।",
+            ),
+            "mr": (
+                "निरोगी टोमॅटोच्या संदर्भ छायाचित्रांशी तुलना करा",
+                "छायाचित्रातील रोप टोमॅटोचे आहे याची खात्री असल्यासच हा पर्याय निवडा.",
+                "हे छायाचित्र निरोगी टोमॅटोच्या संदर्भ छायाचित्रांसारखे आहे.",
+                "हे छायाचित्र निरोगी टोमॅटोच्या संदर्भ छायाचित्रांशी जुळत नाही.",
+                "या स्कॅनसाठी संदर्भ तुलना उपलब्ध नाही.",
+                "ही प्रायोगिक तुलना आहे. वरील स्कॅनचा निर्णय पहा.",
+            ),
+        }
+        label, help_text, matched, unmatched, unavailable, note = reference_text.get(lang, reference_text["en"])
+        if st.checkbox(label, help=help_text, key="diag_compare_healthy_tomato"):
+            match = None
+            crop = result.crop_result
+            if (
+                crop is not None and crop.supported and crop.name.casefold() == "tomato"
+                and pipeline.predictor.backbone_name == "resnet18"
+            ):
+                try:
+                    _, _, feature_map = pipeline.predictor.predict_logits_with_cam(result.quality.rgb_array)
+                    match = healthy_reference_match(repo_root, feature_map)
+                except (RuntimeError, ValueError, OSError):
+                    pass
+            st.info(unavailable if match is None else matched if match else unmatched)
+            st.caption(note)
 
     # Crop Gate Banner + Side-by-Side Before vs. After Field Calibration Strip
     crop_res_top = getattr(result, "crop_result", None)
