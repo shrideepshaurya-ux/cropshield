@@ -120,3 +120,5 @@ def test_diagnostics_controls_clear_the_previous_scan_on_empty_upload() -> None:
     at.radio(key="diag_input_mode_radio").set_value("upload").run()
     assert not at.exception
     assert "last_result" not in at.session_state
+    assert at.checkbox(key="diag_adapter_upload").value is False
+    assert at.radio(key="diag_wx_mode_upload").value == "missing"

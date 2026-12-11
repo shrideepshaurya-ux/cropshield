@@ -109,6 +109,7 @@ def render_field_zones() -> None:
                 field_mode=field_mode,
                 use_field_adapter=use_adapter,
                 use_crop_gate=True,
+                relay_dry_run=True,
             )
             crop_name = localize_crop(res.crop_result.name, lang) if res.crop_result else t("common.unknown", lang)
             if res.top_predictions and not res.decision.abstained:
@@ -118,8 +119,7 @@ def render_field_zones() -> None:
                 is_healthy = top_p["class_name"].lower().endswith("___healthy")
             else:
                 pred_disp = t("adv.retake_or_expert", lang)
-                c_val = res.crop_result.confidence if (res.crop_result and not res.crop_result.supported) else 0.0
-                conf_disp = f"{float(c_val) * 100.0:.1f}%"
+                conf_disp = t("common.na", lang)
                 is_healthy = False
 
             area_str = f"{res.severity.affected_area_pct:.2f}%" if res.severity else t("common.na", lang)
@@ -174,6 +174,10 @@ def render_field_zones() -> None:
             for r in rows
         ]
     )
+
+    if df_display.empty:
+        st.warning(t("zone.no_samples", lang))
+        return
 
     c_tbl, c_ch = st.columns([1.45, 1.0], gap="large")
     with c_tbl:

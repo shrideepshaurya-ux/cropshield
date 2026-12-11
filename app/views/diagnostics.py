@@ -79,7 +79,12 @@ def render_diagnostics() -> None:
             with t1:
                 field_mode = st.checkbox(t("diag.field_mode", lang), value=False, key="diag_field_mode_chk")
             with t2:
-                use_adapter = st.checkbox(t("diag.use_adapter", lang), value=True, key="diag_adapter_chk")
+                use_adapter = st.checkbox(
+                    t("diag.use_adapter", lang),
+                    value=in_mode == "preset",
+                    key=f"diag_adapter_{in_mode}",
+                    help=t("diag.adapter_scope", lang),
+                )
                 st.caption(t("diag.simulation_notice", lang))
 
             location_label = st.text_input(t("diag.location_input", lang), value="", key="diag_location_txt")
@@ -210,16 +215,14 @@ def render_diagnostics() -> None:
 
     # Field adapter baseline vs adapted comparison
     fa_info = result.field_adapter_info or {}
-    if fa_info:
+    if fa_info.get("applied") and not fa_info.get("blocked_by_crop_gate"):
         b1, b2 = st.columns(2)
         with b1:
             base_cls = localize_class(fa_info.get("baseline_class"), lang)
             base_conf = float(fa_info.get("baseline_confidence", 0.0)) * 100.0
             st.info(f"**{t('diag.baseline_pred_label', lang)}:** {base_cls} ({base_conf:.1f}%)")
         with b2:
-            if result.crop_result and not result.crop_result.supported:
-                adapted_txt = t(result.crop_result.message_key, lang, **result.crop_result.message_params)
-            elif result.top_predictions and not result.decision.abstained:
+            if result.top_predictions and not result.decision.abstained:
                 top_c = result.top_predictions[0]
                 adapted_txt = f"{localize_class(top_c['class_name'], lang)} ({top_c['probability'] * 100.0:.1f}%)"
             else:
