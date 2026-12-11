@@ -25,6 +25,65 @@ from src.i18n.catalog import localize_action, localize_class, localize_crop, loc
 from src.reporting.pdf_export import generate_diagnostic_pdf_bytes
 
 
+_MANUAL_WEATHER_FIELDS = (
+    ("temperature_c", "diag.temp_c", -90.0, 65.0, "24"),
+    ("relative_humidity_pct", "diag.rh_pct", 0.0, 100.0, "65"),
+    ("wind_speed_kmh", "diag.wind_kmh", 0.0, float("inf"), "5.5"),
+    ("current_rain_mm", "diag.cur_rain", 0.0, float("inf"), "0"),
+    ("forecast_max_rain_prob_pct", "diag.fc_prob", 0.0, 100.0, "10"),
+    ("forecast_total_rain_mm", "diag.fc_rain", 0.0, float("inf"), "0"),
+)
+
+
+def _manual_weather(lang: str, input_mode: str) -> dict | None:
+    is_preset = input_mode == "preset"
+    saved_key = f"diag_applied_weather_{input_mode}"
+    if saved_key not in st.session_state and is_preset:
+        st.session_state[saved_key] = {
+            "source": "manual",
+            **{key: float(sample) for key, _, _, _, sample in _MANUAL_WEATHER_FIELDS},
+        }
+
+    if is_preset:
+        st.caption(t("diag.demo_weather_notice", lang))
+    st.caption(t("diag.manual_entry_help", lang))
+
+    saved = st.session_state.get(saved_key)
+    with st.form(f"diag_manual_weather_{input_mode}"):
+        columns = st.columns(2)
+        readings = {}
+        for i, (key, label, _, _, _) in enumerate(_MANUAL_WEATHER_FIELDS):
+            with columns[i % len(columns)]:
+                readings[key] = st.text_input(
+                    t(label, lang),
+                    value=str(saved[key]) if saved else "",
+                    key=f"diag_manual_{key}_{input_mode}",
+                ).strip()
+        submitted = st.form_submit_button(t("diag.manual_apply", lang), type="primary")
+
+    if submitted:
+        parsed = {}
+        invalid = []
+        for key, label, low, high, _ in _MANUAL_WEATHER_FIELDS:
+            try:
+                number = float(readings[key].replace(",", "."))
+                if not low <= number <= high or number == float("inf"):
+                    raise ValueError
+                parsed[key] = number
+            except ValueError:
+                invalid.append(t(label, lang))
+        if invalid:
+            st.session_state[saved_key] = None
+            st.warning(t("diag.manual_invalid", lang, fields=", ".join(invalid)))
+            return None
+        saved = {"source": "manual", **parsed}
+        st.session_state[saved_key] = saved
+
+    if saved:
+        st.caption(t("diag.manual_applied", lang))
+    return saved
+
+
 def render_diagnostics() -> None:
     """Render full Diagnostics Lab page cleanly in selected language."""
     lang = render_page_header("diag.header_title", "diag.header_sub", key_suffix="diagnostics")
@@ -111,27 +170,7 @@ def render_diagnostics() -> None:
             )
 
             if wx_mode == "manual":
-                if demo_weather_default:
-                    st.caption(t("diag.demo_weather_notice", lang))
-                w1, w2, w3 = st.columns(3)
-                with w1:
-                    temp_c = st.number_input(t("diag.temp_c", lang), -5.0, 55.0, value=24.0 if demo_weather_default else None, step=0.5, key=f"diag_wx_temp_{in_mode}")
-                    cur_rain = st.number_input(t("diag.cur_rain", lang), 0.0, 100.0, value=0.0 if demo_weather_default else None, step=0.1, key=f"diag_wx_rain_{in_mode}")
-                with w2:
-                    rh_pct = st.number_input(t("diag.rh_pct", lang), 5.0, 100.0, value=65.0 if demo_weather_default else None, step=1.0, key=f"diag_wx_rh_{in_mode}")
-                    fc_prob = st.number_input(t("diag.fc_prob", lang), 0.0, 100.0, value=10.0 if demo_weather_default else None, step=5.0, key=f"diag_wx_fcprob_{in_mode}")
-                with w3:
-                    wind_kmh = st.number_input(t("diag.wind_kmh", lang), 0.0, 60.0, value=5.5 if demo_weather_default else None, step=0.5, key=f"diag_wx_wind_{in_mode}")
-                    fc_rain = st.number_input(t("diag.fc_rain", lang), 0.0, 150.0, value=0.0 if demo_weather_default else None, step=0.5, key=f"diag_wx_fcrain_{in_mode}")
-                weather_data = {
-                    "source": "manual",
-                    "temperature_c": temp_c,
-                    "relative_humidity_pct": rh_pct,
-                    "wind_speed_kmh": wind_kmh,
-                    "current_rain_mm": cur_rain,
-                    "forecast_max_rain_prob_pct": fc_prob,
-                    "forecast_total_rain_mm": fc_rain,
-                }
+                weather_data = _manual_weather(lang, in_mode)
             elif wx_mode == "openmeteo":
                 g1, g2 = st.columns(2)
                 with g1:
@@ -201,6 +240,8 @@ def render_diagnostics() -> None:
     # TOP BANNERS & 1-PAGE PDF EXPORT
     # ==================================================================
     render_action_banner(result, lang=lang)
+    if result.crop_result and result.crop_result.supported and result.decision.abstained:
+        st.info(t("diag.abstain_retake", lang))
     render_large_status_card(result, lang=lang, key_prefix="diag_voice")
 
     if result.crop_result is not None:
@@ -297,7 +338,7 @@ def render_diagnostics() -> None:
                 st.warning(t("diag.no_preds_abstained", lang))
 
             conf_data = result.conformal or {}
-            if conf_data.get("classes"):
+            if conf_data.get("classes") and not result.decision.abstained:
                 c_list = [localize_class(c["class_name"], lang) for c in conf_data["classes"]]
                 st.caption(t("diag.conformal_label", lang, size=len(c_list)))
                 st.write(c_list)

@@ -122,3 +122,42 @@ def test_diagnostics_controls_clear_the_previous_scan_on_empty_upload() -> None:
     assert "last_result" not in at.session_state
     assert at.checkbox(key="diag_adapter_upload").value is False
     assert at.radio(key="diag_wx_mode_upload").value == "missing"
+
+
+def test_manual_weather_form_applies_all_values_and_withholds_invalid_readings() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    path = repr(str(REPO_ROOT))
+    code = "\n".join((
+        "import sys",
+        f"sys.path.insert(0, {path})",
+        "from app.views.diagnostics import render_diagnostics",
+        "render_diagnostics()",
+    ))
+    at = AppTest.from_string(code, default_timeout=45).run()
+    at.radio(key="diag_input_mode_radio").set_value("upload").run()
+    at.radio(key="diag_wx_mode_upload").set_value("manual").run()
+    raw = {
+        "temperature_c": "24.5",
+        "relative_humidity_pct": "65",
+        "wind_speed_kmh": "5,5",
+        "current_rain_mm": "0",
+        "forecast_max_rain_prob_pct": "10",
+        "forecast_total_rain_mm": "0",
+    }
+    for key, value in raw.items():
+        field = at.text_input(key=f"diag_manual_{key}_upload")
+        assert field.value == ""
+        field.set_value(value)
+    submit = "FormSubmitter:diag_manual_weather_upload-Apply weather readings"
+    at.button(key=submit).click().run()
+    assert not at.exception
+    assert at.session_state["diag_applied_weather_upload"] == {
+        "source": "manual",
+        **{key: float(value.replace(",", ".")) for key, value in raw.items()},
+    }
+    at.text_input(key="diag_manual_forecast_max_rain_prob_pct_upload").set_value("101")
+    at.button(key=submit).click().run()
+    assert not at.exception
+    assert at.session_state["diag_applied_weather_upload"] is None
+    assert any("Weather remains unknown" in notice.value for notice in at.warning)

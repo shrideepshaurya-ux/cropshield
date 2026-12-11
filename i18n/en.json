@@ -621,5 +621,10 @@
   "res.row_plantdoc_base": "PlantDoc base raw accuracy (879 photos)",
   "res.row_plantdoc_adapter": "PlantDoc adapted raw accuracy (879 photos)",
   "res.row_plantdoc_gated": "PlantDoc correct exact labels after gates (879 photos)",
-  "res.row_plantdoc_abstained": "PlantDoc abstention or rejection rate (879 photos)"
+  "res.row_plantdoc_abstained": "PlantDoc abstention or rejection rate (879 photos)",
+  "diag.manual_entry_help": "Type all six values, then select Apply weather readings. Enter 0 for rain only if your observation or forecast reports zero.",
+  "diag.manual_apply": "Apply weather readings",
+  "diag.manual_invalid": "Weather remains unknown. Enter a valid value for: {fields}.",
+  "diag.manual_applied": "Manual readings applied. Weather affects the intervention window.",
+  "diag.abstain_retake": "The photo passed the crop check, but the model is unsure about the diagnosis. Changing weather cannot confirm the leaf. Retake in diffuse daylight, tap to focus, and frame the whole leaf against a plain matte background."
 }
