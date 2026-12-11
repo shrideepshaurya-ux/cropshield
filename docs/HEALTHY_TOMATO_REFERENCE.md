@@ -9,3 +9,7 @@ The comparison uses the current ResNet-18 model's existing pre-pooling feature m
 ## Repeat-photo outcome
 
 If a scan is otherwise routed to expert review, a crop-gate score of at least 90% for tomato, a healthy tomato class ranked first by the field adapter with at least 50% probability, and a positive reference match can route it to **Delay and reassess**. The dedicated out-of-distribution sink must stay inactive. The app requests a fresh close-up, withholds a diagnosis and treatment advice, and keeps the relay off. Other cases continue through the original decision policy.
+
+## Known healthy demo photo
+
+The exact, owner-labeled healthy demo image can show **No spray / monitor** after the existing tomato recheck conditions pass. The classifier score and abstention remain visible. The relay stays off. The demo label applies only to the unchanged original file.

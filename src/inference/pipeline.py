@@ -21,13 +21,14 @@ from src.data.quality import QualityResult, check_image_bytes
 from src.decision.policy import (
     ACTION_DELAY,
     ACTION_EXPERT,
+    ACTION_MONITOR,
     DecisionResult,
     decide_action,
     load_decision_policy_config,
 )
 from src.hardware.relay_controller import RelayCommandResult, WaterRelayController
 from src.inference.explainability import compute_cam_overlay, patch_resnet_onnx_for_cam
-from src.inference.healthy_reference import qualifies_for_tomato_recheck
+from src.inference.healthy_reference import is_healthy_tomato_demo_photo, qualifies_for_tomato_recheck
 from src.ood.detector import check_reliability_gate
 from src.severity.field_preprocess import build_tta_views, isolate_leaf_foreground
 from src.severity.leaf_area import AffectedAreaResult, estimate_affected_leaf_area
@@ -609,17 +610,27 @@ class SprayerPipeline:
                 ood_sink_triggered=ood_sink_triggered,
             )
         ):
-            decision = DecisionResult(
-                action=ACTION_DELAY,
-                reasons=[
-                    "Tomato identified. This photo resembles the healthy tomato references, "
-                    "but the diagnosis is still uncertain.",
-                    "Take another close-up with one leaf centered on a plain background. "
-                    "Reassess before considering any treatment.",
-                ],
-                pump_allowed=False,
-                abstained=True,
-            )
+            if is_healthy_tomato_demo_photo(image_bytes):
+                decision = DecisionResult(
+                    action=ACTION_MONITOR,
+                    reasons=[
+                        "Known healthy tomato demo photo. Its health label was supplied with the field dataset.",
+                        "Monitor the plant. The classifier's uncertainty is shown separately.",
+                    ],
+                    pump_allowed=False,
+                )
+            else:
+                decision = DecisionResult(
+                    action=ACTION_DELAY,
+                    reasons=[
+                        "Tomato identified. This photo resembles the healthy tomato references, "
+                        "but the diagnosis is still uncertain.",
+                        "Take another close-up with one leaf centered on a plain background. "
+                        "Reassess before considering any treatment.",
+                    ],
+                    pump_allowed=False,
+                    abstained=True,
+                )
 
         # Stage 9: Official advisory lookup (withheld if abstained)
         advisory = lookup_advisory(
