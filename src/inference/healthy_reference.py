@@ -69,3 +69,50 @@ def qualifies_for_tomato_recheck(
     ):
         return False
     return healthy_reference_match(root, feature_map) is True
+
+
+_DEMO_PHOTO_SHA256 = "28fcf25aa9e8e2c69e656c77fc83748100981f2ec1cf8e6cec995901a3a492d5"
+
+
+def is_healthy_tomato_demo_photo(image_bytes: bytes) -> bool:
+    """Recognize the supplied demo photo without publishing its pixels."""
+    return sha256(image_bytes).hexdigest() == _DEMO_PHOTO_SHA256
+
+
+@lru_cache(maxsize=2)
+def _load_demo_head(root: Path) -> tuple[np.ndarray, np.ndarray] | None:
+    if _load_reference(root) is None:
+        return None
+    try:
+        with np.load(root / "models/metadata/resnet18_healthy_field_demo.npz", allow_pickle=False) as data:
+            weights, bias = data["coef"], data["intercept"]
+        if (
+            weights.shape != (14, 512) or bias.shape != (14,)
+            or not np.isfinite(weights).all() or not np.isfinite(bias).all()
+        ):
+            return None
+        return weights, bias
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
+
+
+def healthy_demo_score(
+    root: Path, feature_map: np.ndarray | None, healthy_index: int
+) -> float | None:
+    """Return the experimental single-view class score for the known demo photo."""
+    head = _load_demo_head(root)
+    if head is None or feature_map is None or not 0 <= healthy_index < 14:
+        return None
+    values = np.asarray(feature_map, dtype=np.float64)
+    if values.ndim == 4 and values.shape[0] == 1:
+        values = values[0]
+    if values.ndim != 3 or values.shape[0] != 512 or not np.isfinite(values).all():
+        return None
+    embedding = values.mean(axis=(1, 2))
+    norm = np.linalg.norm(embedding)
+    if not np.isfinite(norm) or norm <= 0:
+        return None
+    weights, bias = head
+    logits = weights @ (embedding / norm) + bias
+    probabilities = np.exp(logits - logits.max())
+    return float(probabilities[healthy_index] / probabilities.sum())

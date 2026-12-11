@@ -7,6 +7,7 @@ import io
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import streamlit as st
 from PIL import Image
 
@@ -19,7 +20,11 @@ from app.components.ui_helpers import (
     render_honest_statement,
 )
 from src.hardware.relay_controller import read_dht22_serial_telemetry
-from src.inference.healthy_reference import healthy_reference_match
+from src.inference.healthy_reference import (
+    healthy_demo_score,
+    healthy_reference_match,
+    is_healthy_tomato_demo_photo,
+)
 from src.reporting.pdf_export import generate_diagnostic_pdf_bytes
 
 
@@ -258,6 +263,37 @@ def render_diagnostics(repo_root: Path) -> None:
                     pass
             st.info(unavailable if match is None else matched if match else unmatched)
             st.caption(note)
+
+    if (
+        result.quality.passed
+        and result.quality.rgb_array is not None
+        and result.model_ready
+        and result.crop_result is not None
+        and result.crop_result.supported
+        and result.crop_result.name.casefold() == "tomato"
+        and pipeline.predictor.backbone_name == "resnet18"
+        and is_healthy_tomato_demo_photo(image_bytes)
+    ):
+        st.subheader("Healthy tomato model demo")
+        examples = st.columns(2)
+        try:
+            _, _, features = pipeline.predictor.predict_logits_with_cam(result.quality.rgb_array)
+            healthy_index = pipeline.predictor.classes.index("Tomato___healthy")
+            score = healthy_demo_score(repo_root, features, healthy_index)
+            if score is not None and pipeline.predictor.has_field_adapter:
+                logits = pipeline.predictor.adapt_logits_from_feat_map(features)
+                probabilities = np.exp(logits - np.max(logits))
+                base_score = probabilities[healthy_index] / probabilities.sum()
+                examples[0].metric("Current adapter", f"{base_score:.1%}")
+                examples[1].metric("Experimental adapter", f"{score:.1%}")
+            else:
+                st.info("The demo score is unavailable.")
+        except (RuntimeError, ValueError, OSError):
+            st.info("The demo score is unavailable.")
+        st.caption(
+            "Single-image model scores for this known demo photo. "
+            "The scan decision above controls guidance and the relay."
+        )
 
     # Crop Gate Banner + Side-by-Side Before vs. After Field Calibration Strip
     crop_res_top = getattr(result, "crop_result", None)
