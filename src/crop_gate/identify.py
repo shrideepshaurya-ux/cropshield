@@ -19,6 +19,8 @@ class CropResult:
     confidence: float
     supported: bool
     message: str
+    message_key: str = "crop.supported"
+    message_params: dict[str, Any] = field(default_factory=dict)
     probabilities: dict[str, float] = field(default_factory=dict)
     foliar_green_pct: float = 0.0
 
@@ -94,6 +96,8 @@ class CropGateClassifier:
                         confidence=0.99,
                         supported=False,
                         message="Detected bare_soil (99.0%). CropShield supports tomato and grape only. No spray advice.",
+                        message_key="crop.unsupported",
+                        message_params={"crop": "bare_soil", "conf": "99.0"},
                         probabilities={"bare_soil": 0.99},
                         foliar_green_pct=round(foliar_pct, 2),
                     )
@@ -105,6 +109,8 @@ class CropGateClassifier:
                 confidence=1.0,
                 supported=True,
                 message=f"Crop check passed ({crop_name}).",
+                message_key="crop.supported",
+                message_params={"crop": crop_name, "conf": "100.0"},
                 probabilities={crop_name: 1.0},
                 foliar_green_pct=round(foliar_pct, 2),
             )
@@ -137,6 +143,8 @@ class CropGateClassifier:
                     confidence=soil_conf,
                     supported=False,
                     message=f"Detected bare_soil ({soil_conf:.1%}). CropShield supports tomato and grape only. No spray advice.",
+                    message_key="crop.unsupported",
+                    message_params={"crop": "bare_soil", "conf": f"{soil_conf * 100:.1f}"},
                     probabilities=prob_map,
                     foliar_green_pct=round(foliar_pct, 2),
                 )
@@ -147,6 +155,8 @@ class CropGateClassifier:
                 confidence=top_conf,
                 supported=False,
                 message=f"Detected {top_name} ({top_conf:.1%}). CropShield supports tomato and grape only. No spray advice.",
+                message_key="crop.unsupported",
+                message_params={"crop": top_name, "conf": f"{top_conf * 100:.1f}"},
                 probabilities=prob_map,
                 foliar_green_pct=round(foliar_pct, 2),
             )
@@ -157,6 +167,8 @@ class CropGateClassifier:
                 confidence=top_conf,
                 supported=False,
                 message="Plant not recognized. Retake the photo closer to a single leaf.",
+                message_key="crop.unrecognized",
+                message_params={"conf": f"{top_conf * 100:.1f}"},
                 probabilities=prob_map,
                 foliar_green_pct=round(foliar_pct, 2),
             )
@@ -166,6 +178,8 @@ class CropGateClassifier:
             confidence=top_conf,
             supported=True,
             message=f"Supported crop detected: {top_name} ({top_conf:.1%}).",
+            message_key="crop.supported",
+            message_params={"crop": top_name, "conf": f"{top_conf * 100:.1f}"},
             probabilities=prob_map,
             foliar_green_pct=round(foliar_pct, 2),
         )

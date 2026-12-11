@@ -105,22 +105,29 @@ def check_reliability_gate(
     energy = float(compute_energy_score(logits_2d, temperature=temperature)[0])
 
     reasons: list[str] = []
+    reason_keys: list[dict[str, Any]] = []
     if norm_ent > max_normalized_entropy:
         reasons.append(f"high_predictive_entropy ({norm_ent:.3f} > {max_normalized_entropy:.3f})")
+        reason_keys.append({"key": "ood.high_entropy", "params": {"val": f"{norm_ent:.3f}", "max": f"{max_normalized_entropy:.3f}"}})
     if conf < min_confidence:
         reasons.append(f"low_calibrated_confidence ({conf:.3f} < {min_confidence:.3f})")
+        reason_keys.append({"key": "ood.low_conf", "params": {"val": f"{conf:.3f}", "min": f"{min_confidence:.3f}"}})
     if energy > max_ood_energy:
         reasons.append(f"high_ood_energy ({energy:.2f} > {max_ood_energy:.2f})")
+        reason_keys.append({"key": "ood.high_energy", "params": {"val": f"{energy:.2f}", "max": f"{max_ood_energy:.2f}"}})
 
     passed = len(reasons) == 0
     return {
         "reliable": passed,
         "abstain": not passed,
         "reasons": reasons,
+        "reason_keys": reason_keys,
         "calibrated_confidence": conf,
         "normalized_entropy": norm_ent,
         "ood_energy": energy,
         "probs": probs,
+        "message_key": "ood.passed" if passed else "ood.failed",
+        "message_params": {},
         "message": (
             "Prediction passed reliability and OOD checks."
             if passed

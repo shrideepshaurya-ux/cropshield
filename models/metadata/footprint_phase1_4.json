@@ -1,0 +1,31 @@
+{
+  "phase": "phase1_4",
+  "measured_at_ist": "2026-12-10T12:06:31.702186+05:30",
+  "flags": {
+    "VOICE_ENABLED": true,
+    "STT_ENABLED": true,
+    "CHAT_LLM_ENABLED": false
+  },
+  "cold_start": {
+    "import_ms": 5159.63,
+    "pipeline_init_ms": 616.51,
+    "total_cold_start_ms": 5776.14
+  },
+  "latency_ms": {
+    "first_inference": 72.96,
+    "median_inference_5_runs": 37.68,
+    "pdf_export_by_lang": {
+      "en": 276.77,
+      "hi": 311.23,
+      "mr": 312.83
+    }
+  },
+  "memory_rss_mb": {
+    "python_baseline": 19.61,
+    "after_pipeline_init": 315.57,
+    "after_pdf_export": 335.26,
+    "final_process_rss": 343.89,
+    "pipeline_delta_mb": 295.96
+  },
+  "optional_modules": {}
+}

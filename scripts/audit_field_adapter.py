@@ -288,15 +288,16 @@ def eval_cached_config(
 
         if use_adapter and row["ad_logits"] is not None:
             logits = row["ad_logits"]
+            a_temp = float(a_thr.get("temperature", 1.0))
             rel = check_reliability_gate(
                 logits_1d=logits,
-                temperature=1.0,
+                temperature=a_temp,
                 max_normalized_entropy=float(a_thr.get("max_normalized_entropy", 0.28)),
                 min_confidence=float(a_thr.get("min_confidence", 0.80)),
                 max_ood_energy=float(a_thr.get("max_ood_energy", -4.8)),
             )
             if row["sink_log"] is not None:
-                l15 = np.append(logits, row["sink_log"])
+                l15 = np.append(logits, row["sink_log"]) / max(a_temp, 1e-6)
                 l15_s = l15 - np.max(l15)
                 p15 = np.exp(l15_s) / np.sum(np.exp(l15_s))
                 sink_p = float(p15[-1])

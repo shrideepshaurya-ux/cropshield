@@ -43,6 +43,8 @@ def test_cropshield_pages_assets_and_presets_load() -> None:
     diagnostics = importlib.import_module("app.views.diagnostics")
     field_zones = importlib.import_module("app.views.field_zones")
     advisory_safety = importlib.import_module("app.views.advisory_safety")
+    ask_cropshield = importlib.import_module("app.views.ask_cropshield")
+    chat_panel = importlib.import_module("app.components.chat_panel")
     research_tab = importlib.import_module("app.views.research_tab")
     dashboard = importlib.import_module("app.dashboard")
 
@@ -51,8 +53,10 @@ def test_cropshield_pages_assets_and_presets_load() -> None:
     assert hasattr(diagnostics, "render_diagnostics")
     assert hasattr(field_zones, "render_field_zones")
     assert hasattr(advisory_safety, "render_advisory_safety")
+    assert hasattr(ask_cropshield, "render_ask_cropshield")
+    assert hasattr(chat_panel, "render_chat_panel")
     assert hasattr(research_tab, "render_research_tab")
-    assert "EN" in i18n.TRANSLATIONS
+    assert set(i18n.TRANSLATIONS.keys()) == {"EN", "HI"}
     assert "Not validated in the field" in ui_helpers.HONEST_STATEMENT
 
     assets_dir = REPO_ROOT / "app" / "assets"
@@ -64,3 +68,33 @@ def test_cropshield_pages_assets_and_presets_load() -> None:
     for filename in ui_helpers.PRESET_LABELS:
         raw = ui_helpers.load_preset_bytes(preset_dir, filename)
         assert len(raw) > 100
+
+
+def test_all_streamlit_views_render_without_exceptions() -> None:
+    """Render every multi-page CropShield view via AppTest (catching signature/import bugs)."""
+    from streamlit.testing.v1 import AppTest
+
+    root_str = repr(str(REPO_ROOT))
+    views = [
+        ("render_overview", "app.views.overview"),
+        ("render_diagnostics", "app.views.diagnostics"),
+        ("render_field_zones", "app.views.field_zones"),
+        ("render_advisory_safety", "app.views.advisory_safety"),
+        ("render_ask_cropshield", "app.views.ask_cropshield"),
+        ("render_research_tab", "app.views.research_tab"),
+    ]
+    for lang in ("en", "hi"):
+        for fn, mod in views:
+            code = "\n".join(
+                [
+                    "import sys",
+                    f"sys.path.insert(0, {root_str})",
+                    "import streamlit as st",
+                    f"st.session_state['ui_lang'] = {lang!r}",
+                    f"from {mod} import {fn}",
+                    f"{fn}()",
+                ]
+            )
+            at = AppTest.from_string(code, default_timeout=45)
+            at.run()
+            assert len(at.exception) == 0, f"{fn} ({lang}): {[e.value for e in at.exception]}"

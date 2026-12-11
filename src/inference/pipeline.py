@@ -299,6 +299,9 @@ class SprayerPipeline:
         use_crop_gate: bool = True,
         relay_serial_port: str | None = None,
         relay_dry_run: bool = True,
+        tank_litres: float = 15.0,
+        area_value: float | None = None,
+        area_unit: str = "acre",
     ) -> PipelineOutput:
         """Execute full gated pipeline from raw uploaded bytes (in memory only)."""
         q_cfg = self.cal_cfg["quality_check"]
@@ -337,8 +340,19 @@ class SprayerPipeline:
                 weather_status=weather_ctx.status,
                 quality_message=quality.user_message,
                 policy_cfg=self.policy_cfg,
+                quality_reason_keys=[{"key": quality.user_message_key, "params": quality.user_message_params}],
             )
-            advisory = lookup_advisory(None, abstained=True, csv_path=self.advisory_csv_path)
+            advisory = lookup_advisory(
+                None,
+                abstained=True,
+                csv_path=self.advisory_csv_path,
+                quality_passed=False,
+                crop_supported=True,
+                action=decision.action,
+                tank_litres=tank_litres,
+                area_value=area_value,
+                area_unit=area_unit,
+            )
             relay = active_relay.evaluate_and_actuate(
                 action=decision.action, quality_passed=False, abstained=True
             )
@@ -366,14 +380,26 @@ class SprayerPipeline:
         if not self.predictor.is_ready:
             decision = DecisionResult(
                 action=ACTION_EXPERT,
+                action_key="act.expert_verification",
                 reasons=[
                     "Trained model checkpoint/ONNX weights are not loaded yet. "
                     "Run Step 4 on Kaggle GPU and place exported weights under models/."
                 ],
+                reason_keys=[{"key": "dec.model_not_ready", "params": {}}],
                 pump_allowed=False,
                 abstained=True,
             )
-            advisory = lookup_advisory(None, abstained=True, csv_path=self.advisory_csv_path)
+            advisory = lookup_advisory(
+                None,
+                abstained=True,
+                csv_path=self.advisory_csv_path,
+                quality_passed=True,
+                crop_supported=True,
+                action=decision.action,
+                tank_litres=tank_litres,
+                area_value=area_value,
+                area_unit=area_unit,
+            )
             relay = active_relay.evaluate_and_actuate(
                 action=decision.action, quality_passed=True, abstained=True
             )
@@ -438,11 +464,23 @@ class SprayerPipeline:
             if not crop_result.supported:
                 decision = DecisionResult(
                     action=ACTION_EXPERT,
+                    action_key="act.expert_verification",
                     reasons=[crop_result.message],
+                    reason_keys=[{"key": crop_result.message_key, "params": crop_result.message_params}],
                     pump_allowed=False,
                     abstained=True,
                 )
-                advisory = lookup_advisory(None, abstained=True, csv_path=self.advisory_csv_path)
+                advisory = lookup_advisory(
+                    None,
+                    abstained=True,
+                    csv_path=self.advisory_csv_path,
+                    quality_passed=True,
+                    crop_supported=False,
+                    action=decision.action,
+                    tank_litres=tank_litres,
+                    area_value=area_value,
+                    area_unit=area_unit,
+                )
                 relay = active_relay.evaluate_and_actuate(
                     action=decision.action, quality_passed=True, abstained=True
                 )
@@ -467,6 +505,9 @@ class SprayerPipeline:
                         "max_confidence": float(crop_result.confidence),
                         "ood_energy": float(base_rel_blk["ood_energy"]),
                         "message": crop_result.message,
+                        "message_key": crop_result.message_key,
+                        "message_params": crop_result.message_params,
+                        "reason_keys": [],
                     },
                     top_predictions=[],
                     severity=severity,
@@ -503,16 +544,17 @@ class SprayerPipeline:
             logits = np.mean(np.stack(adapted_view_logits, axis=0), axis=0)
             adapter_applied = True
             a_thr = getattr(self.predictor, "_field_adapter_thresholds", None) or {}
+            a_temp = float(a_thr.get("temperature", 1.0))
             reliability = check_reliability_gate(
                 logits_1d=logits,
-                temperature=1.0,
+                temperature=a_temp,
                 max_normalized_entropy=float(a_thr.get("max_normalized_entropy", 0.28)),
                 min_confidence=float(a_thr.get("min_confidence", 0.80)),
                 max_ood_energy=float(a_thr.get("max_ood_energy", -4.8)),
             )
             if adapted_sink_logits:
                 mean_sink = float(np.mean(adapted_sink_logits))
-                l15 = np.append(logits, mean_sink)
+                l15 = np.append(logits, mean_sink) / max(a_temp, 1e-6)
                 l15_shift = l15 - np.max(l15)
                 p15 = np.exp(l15_shift) / np.sum(np.exp(l15_shift))
                 sink_prob = float(p15[-1])
@@ -520,6 +562,17 @@ class SprayerPipeline:
                 if sink_prob > max_sink_p or int(np.argmax(p15)) == len(l15) - 1:
                     reliability["reliable"] = False
                     reliability["abstain"] = True
+                    reliability["message_key"] = "ood.sink_triggered"
+                    reliability["message_params"] = {
+                        "prob": f"{sink_prob:.2f}",
+                        "max": f"{max_sink_p:.2f}",
+                    }
+                    reliability["reason_keys"] = [
+                        {
+                            "key": "ood.sink_triggered",
+                            "params": {"prob": f"{sink_prob:.2f}", "max": f"{max_sink_p:.2f}"},
+                        }
+                    ]
                     reliability["message"] = (
                         f"Debiased adapter OOD/non-target sink triggered ({sink_prob:.2f} > {max_sink_p:.2f}); "
                         "withholding disease label and pump actuation."
@@ -586,11 +639,21 @@ class SprayerPipeline:
             weather_reasons=weather_ctx.reasons,
             reliability_message=reliability["message"],
             policy_cfg=self.policy_cfg,
+            weather_reason_keys=weather_ctx.reason_keys,
+            reliability_reason_keys=reliability.get("reason_keys"),
         )
 
-        # Stage 9: Official advisory lookup (withheld if abstained)
+        # Stage 9: Official advisory lookup (withheld if abstained or non-intervention)
         advisory = lookup_advisory(
-            predicted_class=top_class, abstained=abstained, csv_path=self.advisory_csv_path
+            predicted_class=top_class,
+            abstained=abstained,
+            csv_path=self.advisory_csv_path,
+            quality_passed=True,
+            crop_supported=(crop_result.supported if crop_result is not None else True),
+            action=decision.action,
+            tank_litres=tank_litres,
+            area_value=area_value,
+            area_unit=area_unit,
         )
 
         # Stage 10: Hardware relay safety gate

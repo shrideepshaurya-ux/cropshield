@@ -1,476 +1,343 @@
-"""Page 2: CropShield Diagnostics Lab — Interactive Inference, Grad-CAM, Conformal & PDF Report."""
+"""Diagnostics Lab: crop-gate check, single-leaf classification, 48h IST spray timing, tank math & 1-page PDF."""
 
 from __future__ import annotations
 
-import html
-import io
-from pathlib import Path
-from typing import Any
-
+import altair as alt
+import pandas as pd
 import streamlit as st
-from PIL import Image
 
-from app.components.i18n import TRANSLATIONS, render_language_selector, tr
+from app.components.chat_panel import render_chat_panel
 from app.components.ui_helpers import (
+    ASSETS_DIR,
     PRESET_LABELS,
+    get_localized_preset_label,
     get_pipeline,
     load_preset_bytes,
     render_action_banner,
+    render_advisory_section,
     render_honest_statement,
+    render_page_header,
+    render_spray_windows_card,
 )
 from src.hardware.relay_controller import read_dht22_serial_telemetry
+from src.i18n.catalog import localize_action, localize_class, localize_crop, localize_reason_keys, t
 from src.reporting.pdf_export import generate_diagnostic_pdf_bytes
 
 
-def render_diagnostics(repo_root: Path) -> None:
-    """Render diagnostics studio with Grad-CAM, Conformal sets, webcam, field mode, and PDF export."""
-    lang = render_language_selector()
-    pipeline = get_pipeline(str(repo_root))
-    preset_dir = repo_root / "app" / "assets" / "demo_presets"
+def render_diagnostics() -> None:
+    """Render full Diagnostics Lab page cleanly in selected language."""
+    lang = render_page_header("diag.header_title", "diag.header_sub", key_suffix="diagnostics")
+    pipe = get_pipeline()
 
-    st.html(
-        '<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:0.8rem;">'
-        f'<div><h1 style="margin:0; color:#0B2B22; font-size:1.85rem;">{html.escape(tr("diag_title", lang))}</h1>'
-        f'<p style="margin:0.2rem 0 0 0; color:#475569; font-size:0.94rem;">{html.escape(tr("diag_sub", lang))}</p></div>'
-        f'<span class="cs-pill {"cs-pill-green" if pipeline.predictor.is_ready else "cs-pill-amber"}">'
-        f'{"Model Active: " + pipeline.predictor.backbone_name + " (" + pipeline.predictor.backend + ", T=" + f"{pipeline.predictor.temperature:.3f})" if pipeline.predictor.is_ready else "Model Weights Pending"}'
-        '</span></div>'
-    )
+    c_left, c_right = st.columns([1.05, 1.0], gap="large")
 
-    with st.container(border=True):
-        ctrl_left, ctrl_right = st.columns([1.05, 1.15], gap="large")
+    # ==================================================================
+    # INPUTS & OPTIONS
+    # ==================================================================
+    image_bytes: bytes | None = None
+    filename: str = "upload.jpg"
 
-        with ctrl_left:
-            st.markdown(f"**{tr('input_hdr', lang)}**")
-            input_mode = st.radio(
-                "Input source",
-                ["Preset Demo Scenarios", "Upload Leaf Photo (in-memory)", "Live Camera Capture (Webcam)"],
+    with c_left:
+        with st.container(border=True):
+            st.subheader(t("diag.panel_input", lang))
+            mode_opts = ["preset", "upload", "webcam"]
+            in_mode = st.radio(
+                t("diag.input_mode", lang),
+                options=mode_opts,
+                format_func=lambda m: t(f"diag.mode_{m}", lang),
                 horizontal=True,
-                label_visibility="collapsed",
+                key="diag_input_mode_radio",
             )
-            image_bytes: bytes | None = None
-            filename = "preset.jpg"
 
-            if input_mode == "Preset Demo Scenarios":
-                available = sorted(p.name for p in preset_dir.glob("*.jpg"))
-                if available:
-                    target_from_nav = st.session_state.pop("_target_preset", None)
-                    if target_from_nav in available:
-                        st.session_state["diag_preset_box"] = target_from_nav
-                    elif st.session_state.get("diag_preset_box") not in available:
-                        st.session_state["diag_preset_box"] = (
-                            "05_real_indian_field_seedling.jpg"
-                            if "05_real_indian_field_seedling.jpg" in available
-                            else available[0]
-                        )
-                    q1, q2, q3, q4 = st.columns(4, gap="small")
-                    with q1:
-                        if st.button("Field Tomato #1", width="stretch"):
-                            if "05_real_indian_field_seedling.jpg" in available:
-                                st.session_state["_target_preset"] = "05_real_indian_field_seedling.jpg"
-                                st.rerun()
-                    with q2:
-                        if st.button("Diseased Tomato", width="stretch"):
-                            st.session_state["_target_preset"] = "01_clear_diseased_tomato_early_blight.jpg"
-                            st.rerun()
-                    with q3:
-                        if st.button("Real Onion (OOD)", width="stretch"):
-                            if "07_real_onion_field_ood.jpg" in available:
-                                st.session_state["_target_preset"] = "07_real_onion_field_ood.jpg"
-                                st.rerun()
-                    with q4:
-                        if st.button("Apple Crop (OOD)", width="stretch"):
-                            st.session_state["_target_preset"] = "04_unfamiliar_crop_apple_scab.jpg"
-                            st.rerun()
-                    choice = st.selectbox(
-                        "Scenario preset",
-                        available,
-                        key="diag_preset_box",
-                        format_func=lambda f: PRESET_LABELS.get(f, f),
-                    )
-                    image_bytes = load_preset_bytes(preset_dir, choice)
-                    filename = choice
-            elif input_mode == "Upload Leaf Photo (in-memory)":
-                uploaded = st.file_uploader(
-                    "Upload JPG / PNG / WEBP leaf photo (never written to disk)",
-                    type=["jpg", "jpeg", "png", "webp"],
+            if in_mode == "preset":
+                preset_keys = list(PRESET_LABELS.keys())
+                chosen_preset = st.selectbox(
+                    t("diag.choose_preset", lang),
+                    options=preset_keys,
+                    format_func=lambda fn: get_localized_preset_label(fn, lang),
+                    key="diag_preset_select",
                 )
-                if uploaded is not None:
-                    image_bytes = uploaded.getvalue()
-                    filename = uploaded.name
+                image_bytes = load_preset_bytes(ASSETS_DIR / "demo_presets", chosen_preset)
+                filename = chosen_preset
+            elif in_mode == "upload":
+                up = st.file_uploader(
+                    t("diag.upload_label", lang),
+                    type=["jpg", "jpeg", "png", "webp"],
+                    key="diag_file_uploader",
+                )
+                if up is not None:
+                    image_bytes = up.getvalue()
+                    filename = up.name
             else:
-                cam_img = st.camera_input("Capture leaf directly from webcam (RAM-only)")
-                if cam_img is not None:
-                    image_bytes = cam_img.getvalue()
-                    filename = "webcam_capture.jpg"
+                cam = st.camera_input(t("diag.webcam_label", lang), key="diag_webcam_input")
+                if cam is not None:
+                    image_bytes = cam.getvalue()
+                    filename = "webcam.jpg"
 
-            field_mode = st.checkbox(
-                "Field Mode: GrabCut/ExG Leaf Foreground Isolation + 4-Crop TTA",
-                value=False,
-                help="Removes outdoor cluttered backgrounds (soil/sky/hands) and averages 4 leaf views on CPU.",
-            )
-            field_adapter_on = st.checkbox(
-                "Single-Site Field-Adapted Head (Soil-Debiased 512-d)",
-                value=True,
-                help="Toggles the 15-class soil-debiased domain adapter calibrated on PlantVillage + soil composites + single-site seedlings + PV OOD crops.",
-            )
-            crop_gate_on = st.checkbox(
-                "Pre-Classifier Crop Gate (Tomato / Grape Only)",
-                value=True,
-                help="Detects bare soil or non-target crops before disease classification and stops spray advice cleanly.",
-            )
+            t1, t2 = st.columns(2)
+            with t1:
+                field_mode = st.checkbox(t("diag.field_mode", lang), value=False, key="diag_field_mode_chk")
+                use_crop_gate = st.checkbox(t("diag.use_crop_gate", lang), value=True, key="diag_crop_gate_chk")
+            with t2:
+                use_adapter = st.checkbox(t("diag.use_adapter", lang), value=True, key="diag_adapter_chk")
+                relay_dry = st.checkbox(t("diag.relay_dry_run", lang), value=True, key="diag_relay_dry_chk")
 
-        with ctrl_right:
-            st.markdown(f"**{tr('wx_hdr', lang)}**")
-            weather_mode = st.radio(
-                "Weather mode",
-                ["Manual Field Inputs", "Live Open-Meteo", "Serial DHT22 Sensor", "Missing / Unknown"],
+            location_label = st.text_input(t("diag.location_input", lang), value="", key="diag_location_txt")
+
+    # ==================================================================
+    # WEATHER TELEMETRY & SPRAYER TANK/AREA INPUTS
+    # ==================================================================
+    weather_data: dict | None = None
+    lat_val: float | None = None
+    lon_val: float | None = None
+    serial_port: str | None = None
+
+    with c_right:
+        with st.container(border=True):
+            st.subheader(t("diag.panel_weather_calc", lang))
+            wx_opts = ["manual", "openmeteo", "serial", "missing"]
+            wx_mode = st.radio(
+                t("diag.wx_mode", lang),
+                options=wx_opts,
+                format_func=lambda w: t(f"diag.wx_{w}", lang),
                 horizontal=True,
-                label_visibility="collapsed",
+                key="diag_wx_mode_radio",
             )
-            weather_data: dict[str, Any] | None = None
-            lat = lon = None
-            if weather_mode == "Manual Field Inputs":
+
+            if wx_mode == "manual":
                 w1, w2, w3 = st.columns(3)
                 with w1:
-                    temp_c = st.slider("Temp (°C)", 0.0, 45.0, 24.0, 0.5)
-                    cur_rain = st.number_input("Rain now (mm)", 0.0, 50.0, 0.0, 0.1)
+                    temp_c = st.number_input(t("diag.temp_c", lang), -5.0, 55.0, 24.0, step=0.5, key="diag_wx_temp")
+                    cur_rain = st.number_input(t("diag.cur_rain", lang), 0.0, 100.0, 0.0, step=0.1, key="diag_wx_rain")
                 with w2:
-                    rh_pct = st.slider("Humidity (%)", 10.0, 100.0, 65.0, 1.0)
-                    fc_prob = st.slider("4h Rain Prob (%)", 0.0, 100.0, 10.0, 5.0)
+                    rh_pct = st.number_input(t("diag.rh_pct", lang), 5.0, 100.0, 65.0, step=1.0, key="diag_wx_rh")
+                    fc_prob = st.number_input(t("diag.fc_prob", lang), 0.0, 100.0, 10.0, step=5.0, key="diag_wx_fcprob")
                 with w3:
-                    wind_kmh = st.slider("Wind (km/h)", 0.0, 35.0, 5.5, 0.5)
-                    fc_rain = st.number_input("4h Rain (mm)", 0.0, 50.0, 0.0, 0.1)
+                    wind_kmh = st.number_input(t("diag.wind_kmh", lang), 0.0, 60.0, 5.5, step=0.5, key="diag_wx_wind")
+                    fc_rain = st.number_input(t("diag.fc_rain", lang), 0.0, 150.0, 0.0, step=0.5, key="diag_wx_fcrain")
                 weather_data = {
                     "source": "manual",
-                    "temperature_c": temp_c,
-                    "relative_humidity_pct": rh_pct,
-                    "wind_speed_kmh": wind_kmh,
-                    "current_rain_mm": cur_rain,
-                    "forecast_max_rain_prob_pct": fc_prob,
-                    "forecast_total_rain_mm": fc_rain,
+                    "temperature_c": float(temp_c),
+                    "relative_humidity_pct": float(rh_pct),
+                    "wind_speed_kmh": float(wind_kmh),
+                    "current_rain_mm": float(cur_rain),
+                    "forecast_max_rain_prob_pct": float(fc_prob),
+                    "forecast_total_rain_mm": float(fc_rain),
                 }
-            elif weather_mode == "Live Open-Meteo":
-                c_lat, c_lon = st.columns(2)
-                with c_lat:
-                    lat = st.number_input("Latitude", -90.0, 90.0, 18.5204, format="%.4f")
-                with c_lon:
-                    lon = st.number_input("Longitude", -180.0, 180.0, 73.8567, format="%.4f")
-            elif weather_mode == "Serial DHT22 Sensor":
-                s_col1, s_col2 = st.columns([1.4, 1.0])
-                with s_col1:
-                    com_port = st.text_input("Sensor Serial Port", value="COM3", key="dht_port")
-                with s_col2:
-                    dht_wind = st.number_input("Manual Wind (km/h)", 0.0, 35.0, 5.0, 0.5, key="dht_wind")
-                pkt = read_dht22_serial_telemetry(com_port)
+            elif wx_mode == "openmeteo":
+                g1, g2 = st.columns(2)
+                with g1:
+                    lat_val = float(st.number_input(t("diag.lat", lang), -90.0, 90.0, 18.5204, format="%.4f", key="diag_wx_lat"))
+                with g2:
+                    lon_val = float(st.number_input(t("diag.lon", lang), -180.0, 180.0, 73.8567, format="%.4f", key="diag_wx_lon"))
+            elif wx_mode == "serial":
+                serial_port = st.text_input(t("diag.serial_port", lang), value="COM3", key="diag_serial_port_txt")
+                pkt = read_dht22_serial_telemetry(serial_port)
                 if pkt.get("ok"):
-                    st.success(f"Live Sensor: {pkt['temperature_c']}°C | RH {pkt['relative_humidity_pct']}%")
                     weather_data = {
-                        "source": pkt["source"],
-                        "temperature_c": pkt["temperature_c"],
-                        "relative_humidity_pct": pkt["relative_humidity_pct"],
-                        "wind_speed_kmh": dht_wind,
+                        "source": str(pkt.get("source", "serial_dht22")),
+                        "temperature_c": pkt.get("temperature_c"),
+                        "relative_humidity_pct": pkt.get("relative_humidity_pct"),
+                        "wind_speed_kmh": 5.0,
                         "current_rain_mm": 0.0,
-                        "forecast_max_rain_prob_pct": 10.0,
+                        "forecast_max_rain_prob_pct": 0.0,
                         "forecast_total_rain_mm": 0.0,
                     }
                 else:
-                    st.warning(f"DHT22 serial sensor offline ({pkt.get('error', 'not attached')}). Telemetry status safely set to 'unknown'.")
+                    st.warning(t("diag.dht_fail_banner", lang, err=pkt.get("error", "")))
                     weather_data = None
             else:
-                st.info("Simulating unavailable weather telemetry (`status = 'unknown'`).")
+                weather_data = None
 
-    if image_bytes is None:
-        st.info("Select a preset scenario, upload a leaf photo, or capture via webcam to begin.")
-        render_honest_statement()
+            q1, q2, q3 = st.columns(3)
+            with q1:
+                tank_litres = float(
+                    st.number_input(t("diag.tank_litres", lang), min_value=1.0, max_value=2000.0, value=15.0, step=1.0, key="diag_tank_l")
+                )
+            with q2:
+                area_input = float(
+                    st.number_input(t("diag.area_value", lang), min_value=0.0, max_value=500.0, value=1.0, step=0.5, key="diag_area_val")
+                )
+            with q3:
+                area_unit = st.selectbox(
+                    t("diag.area_unit", lang),
+                    options=["acre", "hectare"],
+                    format_func=lambda u: t("diag.unit_acre_opt", lang) if u == "acre" else t("diag.unit_ha_opt", lang),
+                    key="diag_area_unit",
+                )
+
+    if not image_bytes:
+        st.info(t("diag.upload_prompt", lang))
+        render_honest_statement(lang)
         return
 
-    serial_port = st.session_state.get("relay_com_port") if not st.session_state.get("relay_dry_run", True) else None
-    dry_run_flag = bool(st.session_state.get("relay_dry_run", True))
+    with st.spinner(t("common.loading", lang)):
+        result = pipe.run_bytes(
+            image_bytes,
+            filename=filename,
+            weather_data=weather_data,
+            latitude=lat_val,
+            longitude=lon_val,
+            field_mode=field_mode,
+            use_field_adapter=use_adapter,
+            use_crop_gate=use_crop_gate,
+            relay_serial_port=None if relay_dry else serial_port,
+            relay_dry_run=relay_dry,
+            tank_litres=tank_litres,
+            area_value=area_input if area_input > 0 else None,
+            area_unit=area_unit,
+        )
 
-    result = pipeline.run_bytes(
-        image_bytes=image_bytes,
-        filename=filename,
-        weather_data=weather_data,
-        latitude=lat,
-        longitude=lon,
-        field_mode=field_mode,
-        use_field_adapter=field_adapter_on,
-        use_crop_gate=crop_gate_on,
-        relay_serial_port=serial_port,
-        relay_dry_run=dry_run_flag,
-    )
     st.session_state["last_result"] = result
     st.session_state["last_filename"] = filename
+    st.session_state["last_location"] = location_label
 
-    if result.decision is not None:
-        localized_action = TRANSLATIONS.get(lang, TRANSLATIONS["EN"])["actions"].get(
-            result.decision.action, result.decision.action
-        )
-        render_action_banner(
-            localized_action,
-            result.decision.reasons,
-            abstained=result.decision.abstained,
-            pump_on=(result.relay.pump_on if result.relay else None),
-            prefix=tr("banner_prefix", lang),
-        )
+    # ==================================================================
+    # TOP BANNERS & 1-PAGE PDF EXPORT
+    # ==================================================================
+    render_action_banner(result, lang=lang)
 
-    # Crop Gate Banner + Side-by-Side Before vs. After Field Calibration Strip
-    crop_res_top = getattr(result, "crop_result", None)
-    if result.quality.passed and result.model_ready and crop_res_top is not None:
-        c_bg = "#ECFDF5" if crop_res_top.supported else "#FEF2F2"
-        c_bd = "#6EE7B7" if crop_res_top.supported else "#FCA5A5"
-        c_tx = "#065F46" if crop_res_top.supported else "#991B1B"
-        st.html(
-            f'<div style="border-radius:12px; padding:0.55rem 0.9rem; margin-bottom:0.55rem; '
-            f'background:{c_bg}; border:1px solid {c_bd}; color:{c_tx}; font-size:0.86rem;">'
-            f'<strong>Crop-Identification Gate:</strong> {html.escape(crop_res_top.message)} '
-            f'<span style="opacity:0.85;">(Detected: <code>{html.escape(crop_res_top.name)}</code> | '
-            f'Confidence: {crop_res_top.confidence*100:.1f}% | Green foliage: {crop_res_top.foliar_green_pct:.1f}%)</span></div>'
-        )
-
-    fa_top = getattr(result, "field_adapter_info", {}) or {}
-    if result.quality.passed and result.model_ready and fa_top.get("available"):
-        b_cls_top = html.escape(
-            str(fa_top.get("baseline_class", "")).replace("___", " — ").replace("_", " ")
-        )
-        b_conf_top = float(fa_top.get("baseline_confidence", 0.0)) * 100.0
-        b_rel_badge = "RELIABLE ID" if fa_top.get("baseline_reliable") else "ABSTAINED / SOIL SHIFT"
-        if fa_top.get("blocked_by_crop_gate") and crop_res_top is not None:
-            now_cls_top = f"Blocked ({crop_res_top.name})"
-            now_conf_top = crop_res_top.confidence * 100.0
-            now_rel_badge = "CROP GATE STOP"
+    if result.crop_result is not None:
+        cr = result.crop_result
+        cr_name = localize_crop(cr.name, lang)
+        conf_pct = f"{cr.confidence * 100.0:.1f}"
+        if cr.supported:
+            st.success(f"{t('diag.crop_gate_title', lang)}: {t('diag.crop_gate_passed', lang, crop=cr_name, conf=conf_pct)}")
         else:
-            now_cls_top = (
-                html.escape(result.top_predictions[0]["class_name"].replace("___", " — ").replace("_", " "))
-                if result.top_predictions
-                else "Withheld / None"
-            )
-            now_conf_top = float(result.top_predictions[0]["probability"]) * 100.0 if result.top_predictions else 0.0
-            now_rel_badge = "RELIABLE ID" if result.reliability.get("reliable") else "ABSTAINED / OOD"
-        now_action_top = html.escape(result.decision.action if result.decision else "N/A")
-        hsv_pct_top = result.severity.affected_area_pct if result.severity else 0.0
-        cmp_l, cmp_r = st.columns(2, gap="medium")
-        with cmp_l:
-            st.html(
-                '<div style="border-radius:14px; padding:0.75rem 1rem; background:#FFFBEB; border:1px solid #FCD34D;">'
-                '<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#92400E;">'
-                'Before Adaptation (Config A: Base ONNX Lab Model, Adapter OFF)</div>'
-                f'<div style="font-size:1.0rem; font-weight:700; color:#78350F; margin-top:0.2rem;">'
-                f'{b_cls_top} <span style="font-weight:500;">({b_conf_top:.1f}% • {b_rel_badge})</span></div>'
-                '</div>'
-            )
-        with cmp_r:
-            if fa_top.get("blocked_by_crop_gate"):
-                after_title = "Crop Gate Stopped Before Disease Classification (Relay SAFE OFF)"
-                bg_col, bd_col, tx_col = "#FEF2F2", "#FCA5A5", "#991B1B"
-            elif fa_top.get("applied"):
-                after_title = "After Single-Site Debiased Adapter + Soil-Aware HSV (Config C/D Active)"
-                bg_col, bd_col, tx_col = "#ECFDF5", "#6EE7B7", "#065F46"
+            st.error(f"{t('diag.crop_gate_title', lang)}: {t('diag.crop_gate_blocked', lang, crop=cr_name, conf=conf_pct)}")
+
+    # Field adapter baseline vs adapted comparison
+    fa_info = result.field_adapter_info or {}
+    if fa_info:
+        b1, b2 = st.columns(2)
+        with b1:
+            base_cls = localize_class(fa_info.get("baseline_class"), lang)
+            base_conf = float(fa_info.get("baseline_confidence", 0.0)) * 100.0
+            st.info(f"**{t('diag.baseline_pred_label', lang)}:** {base_cls} ({base_conf:.1f}%)")
+        with b2:
+            if result.crop_result and not result.crop_result.supported:
+                adapted_txt = t("crop.unsupported", lang, crop=localize_crop(result.crop_result.name, lang), conf=f"{result.crop_result.confidence * 100.0:.1f}")
+            elif result.top_predictions and not result.decision.abstained:
+                top_c = result.top_predictions[0]
+                adapted_txt = f"{localize_class(top_c['class_name'], lang)} ({top_c['probability'] * 100.0:.1f}%)"
             else:
-                after_title = "Single-Site Field Adapter Currently Toggled OFF (Lab Baseline Active)"
-                bg_col, bd_col, tx_col = "#F1F5F9", "#CBD5E1", "#334155"
-            st.html(
-                f'<div style="border-radius:14px; padding:0.75rem 1rem; background:{bg_col}; border:1px solid {bd_col};">'
-                f'<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:{tx_col};">{after_title}</div>'
-                f'<div style="font-size:1.0rem; font-weight:700; color:{tx_col}; margin-top:0.2rem;">'
-                f'{now_cls_top} <span style="font-weight:500;">({now_conf_top:.1f}% • {now_rel_badge} • {hsv_pct_top:.2f}% HSV • {now_action_top})</span></div>'
-                '</div>'
-            )
+                adapted_txt = t("diag.no_preds_abstained", lang)
+            st.info(f"**{t('diag.adapted_pred_label', lang)}:** {adapted_txt}")
 
-    nav_col1, nav_col2, nav_col3 = st.columns([1.3, 1.4, 2.3])
-    with nav_col1:
-        if st.button(tr("open_adv_btn", lang), type="primary", width="stretch"):
-            st.switch_page(st.session_state["_pages"]["advisory"])
-    with nav_col2:
-        pdf_bytes = generate_diagnostic_pdf_bytes(result, filename=filename)
-        st.download_button(
-            tr("download_pdf", lang),
-            data=pdf_bytes,
-            file_name=f"CropShield_Report_{Path(filename).stem}.pdf",
-            mime="application/pdf",
-            width="stretch",
-        )
+    pdf_bytes = generate_diagnostic_pdf_bytes(
+        result,
+        filename=filename,
+        sector_id=location_label or None,
+        location_label=location_label or None,
+        lang=lang,
+    )
+    st.download_button(
+        label=t("diag.pdf_btn", lang, lang_code=lang.upper()),
+        data=pdf_bytes,
+        file_name=f"cropshield_report_{lang}.pdf",
+        mime="application/pdf",
+        key=f"diag_pdf_dl_{lang}",
+        type="primary",
+    )
 
-    # Visual Inspection Triad: Input Leaf | AI Grad-CAM | Affected-Area HSV Map
-    col_in, col_cam, col_hsv = st.columns(3, gap="medium")
-    with col_in:
-        with st.container(border=True):
-            st.markdown(f"#### {tr('qual_card', lang)}")
-            if result.quality.passed and result.quality.rgb_array is not None:
-                st.image(result.quality.rgb_array, width="stretch")
-                qm = result.quality.metrics
-                fg_badge = (
-                    f'<span class="cs-pill cs-pill-green">Field Isolated ({result.field_preprocess_info.get("kept_fg_pct")}% FG)</span>'
-                    if result.field_preprocess_info.get("applied")
-                    else ""
-                )
-                st.html(
-                    f'<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:0.4rem;">'
-                    f'<span class="cs-pill cs-pill-green">QUALITY PASSED</span>'
-                    f'<span class="cs-pill cs-pill-indigo">{qm.get("width")}×{qm.get("height")} px</span>'
-                    f'<span class="cs-pill cs-pill-indigo">Sharpness: {qm.get("laplacian_var")}</span>'
-                    f'<span class="cs-pill cs-pill-indigo">Brightness: {qm.get("mean_brightness")}</span>'
-                    f"{fg_badge}</div>"
-                )
-            else:
-                try:
-                    st.image(Image.open(io.BytesIO(image_bytes)), width="stretch")
-                except Exception:
-                    st.error("Unreadable or corrupt image bytes.")
-                st.error(result.quality.user_message)
-
-    with col_cam:
-        with st.container(border=True):
-            st.markdown(f"#### {tr('cam_card', lang)}")
-            if getattr(result, "cam_overlay_rgb", None) is not None:
-                st.image(result.cam_overlay_rgb, width="stretch")
-                cm = result.cam_meta or {}
-                st.html(
-                    f'<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:0.4rem;">'
-                    f'<span class="cs-pill cs-pill-indigo">ONNX Pre-GAP CAM</span>'
-                    f'<span class="cs-pill cs-pill-green">Focus Zone: {cm.get("high_focus_pct", 0):.1f}%</span>'
-                    "</div>"
-                )
-                st.caption("Model spatial attention for visual interpretability (not calibrated as chemical spray boundary).")
-            else:
-                st.info("Grad-CAM visual saliency skipped or unavailable on active input.")
-
-    with col_hsv:
-        with st.container(border=True):
-            st.markdown(f"#### {tr('hsv_card', lang)}")
-            if result.severity is not None:
-                st.image(result.severity.overlay_rgb, width="stretch")
-                pct = result.severity.affected_area_pct
-                st.html(
-                    f'<div style="margin-top:0.4rem;">'
-                    f'<div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:700;">'
-                    f'<span>Rough Lesion Coverage</span><span>{pct:.2f}%</span></div>'
-                    f'<div class="cs-bar-wrap"><div class="cs-bar-fill" style="width:{min(pct, 100.0):.1f}%; background:linear-gradient(90deg,#D97706,#DC2626);"></div></div>'
-                    "</div>"
-                )
-                st.caption(result.severity.disclaimer)
-            else:
-                st.info("Affected-area segmentation skipped because quality check failed.")
-
-    # Analytical Cards Row
-    c_pred, c_wx, c_loss = st.columns(3, gap="medium")
-
-    with c_pred:
-        if not result.quality.passed:
-            st.html('<div class="cs-card-3d"><div class="cs-kpi-label">Classifier & Reliability</div><p>Skipped after quality rejection.</p></div>')
-        elif not result.model_ready:
-            st.html('<div class="cs-card-3d"><div class="cs-kpi-label">Classifier & Reliability</div><p>Trained ONNX/PyTorch weights not loaded yet.</p></div>')
+    # ==================================================================
+    # VISUAL TRIAD: INPUT LEAF | GRAD-CAM | ROUGH HSV OVERLAY
+    # ==================================================================
+    st.subheader(t("diag.triad_title", lang))
+    v1, v2, v3 = st.columns(3)
+    with v1:
+        if result.quality.rgb_array is not None:
+            st.image(result.quality.rgb_array, caption=t("diag.triad_input", lang), width="stretch")
         else:
-            rel = result.reliability
-            pill = '<span class="cs-pill cs-pill-green">RELIABLE ID</span>' if rel["reliable"] else '<span class="cs-pill cs-pill-indigo">ABSTAINED / OOD</span>'
-            fa_info = getattr(result, "field_adapter_info", {}) or {}
-            adapter_note_html = ""
-            if fa_info.get("applied"):
-                b_cls = html.escape(str(fa_info.get("baseline_class", "")).replace("___", " — ").replace("_", " "))
-                b_conf = float(fa_info.get("baseline_confidence", 0.0)) * 100.0
-                b_rel_txt = "Reliable" if fa_info.get("baseline_reliable") else "Abstained"
-                top_cls_now = html.escape(
-                    result.top_predictions[0]["class_name"].replace("___", " — ").replace("_", " ")
-                ) if result.top_predictions else ""
-                changed_txt = (
-                    f"Fixed baseline shift (<strong>{b_cls}</strong> {b_conf:.0f}%, {b_rel_txt} → <strong>{top_cls_now}</strong>)"
-                    if fa_info.get("baseline_class") != (result.top_predictions[0]["class_name"] if result.top_predictions else "")
-                    or not fa_info.get("baseline_reliable")
-                    else f"Matches lab baseline ({b_cls} {b_conf:.0f}%)"
-                )
-                adapter_note_html = (
-                    '<div style="margin-top:0.5rem; padding:0.45rem 0.6rem; border-radius:10px; '
-                    'background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; font-size:0.78rem;">'
-                    f'<strong>Single-Site Field Adapter ON:</strong> {changed_txt}</div>'
-                )
-            elif fa_info.get("available"):
-                adapter_note_html = (
-                    '<div style="margin-top:0.5rem; padding:0.45rem 0.6rem; border-radius:10px; '
-                    'background:#FEF3C7; border:1px solid #FDE68A; color:#92400E; font-size:0.78rem;">'
-                    '<strong>Lab-Only Baseline Active:</strong> Toggle "Single-Site Field-Adapted Head" ON cleanly to enable field calibration.</div>'
-                )
-            bars_html = ""
-            for p in result.top_predictions:
-                pct_val = p["probability"] * 100.0
-                cname = html.escape(p["class_name"].replace("___", " — ").replace("_", " "))
-                bars_html += (
-                    f'<div style="font-size:0.82rem; display:flex; justify-content:space-between;">'
-                    f'<span>{cname}</span><strong>{pct_val:.1f}%</strong></div>'
-                    f'<div class="cs-bar-wrap"><div class="cs-bar-fill" style="width:{pct_val:.1f}%;"></div></div>'
-                )
-            conf_html = ""
-            if result.conformal and not rel["abstain"]:
-                c_cls = ", ".join(
-                    c["class_name"].replace("___", " — ").replace("_", " ")
-                    for c in result.conformal.get("classes", [])
-                )
-                cov_pct = int(round(result.conformal.get("target_coverage", 0.95) * 100))
-                conf_html = (
-                    f'<div style="margin-top:0.55rem; padding:0.45rem 0.6rem; border-radius:10px; background:#F1F5F9; font-size:0.79rem;">'
-                    f'<strong>{cov_pct}% Conformal Set (|C|={result.conformal.get("set_size", 1)}):</strong> {html.escape(c_cls)}</div>'
-                )
-            st.html(
-                f'<div class="cs-card-3d">'
-                f'<div class="cs-kpi-label">Prediction, Conformal & OOD Gate</div>'
-                f'<div style="margin-bottom:0.75rem;">{pill} <span class="cs-mono" style="font-size:0.78rem; color:#64748B;">{result.latency_ms} ms</span></div>'
-                f"{bars_html}"
-                f'<div style="font-size:0.79rem; color:#475569; margin-top:0.4rem;">'
-                f'Norm Entropy: <strong>{rel["normalized_entropy"]:.3f}</strong> | '
-                f'OOD Energy: <strong>{rel["ood_energy"]:.2f}</strong></div>'
-                f"{adapter_note_html}"
-                f"{conf_html}"
-                "</div>"
-            )
-
-    with c_wx:
-        w = result.weather
-        if w is not None:
-            w_pill_cls = "cs-pill-green" if w.status == "favorable" else ("cs-pill-amber" if w.status == "unfavorable" else "cs-pill-indigo")
-            wx_lbl = TRANSLATIONS.get(lang, TRANSLATIONS["EN"])["wx_status"].get(w.status, w.status.upper())
-            metrics_line = (
-                f"Temp: <strong>{w.temperature_c:.1f}°C</strong> • RH: <strong>{w.relative_humidity_pct}%</strong> • Wind: <strong>{w.wind_speed_kmh} km/h</strong>"
-                if w.temperature_c is not None
-                else "Telemetry fields unavailable."
-            )
-            reasons_li = "".join(f"<li>{html.escape(r)}</li>" for r in w.reasons)
-            st.html(
-                f'<div class="cs-card-3d">'
-                f'<div class="cs-kpi-label">Weather Rules ({html.escape(w.source)})</div>'
-                f'<div style="margin-bottom:0.65rem;"><span class="cs-pill {w_pill_cls}">{html.escape(wx_lbl)}</span></div>'
-                f'<p style="font-size:0.85rem; margin:0 0 0.5rem 0;">{metrics_line}</p>'
-                f'<ul style="margin:0; padding-left:1.1rem; font-size:0.82rem; color:#475569;">{reasons_li}</ul>'
-                "</div>"
-            )
-
-    with c_loss:
-        losses = result.decision.expected_losses if result.decision else {}
-        if losses:
-            max_l = max(max(losses.values()), 0.1)
-            loss_bars = ""
-            for act_name, val in losses.items():
-                w_pct = min(100.0 * val / max_l, 100.0)
-                is_win = result.decision and act_name == result.decision.action
-                bar_col = "#059669" if is_win else "#94A3B8"
-                bold_s = "font-weight:700; color:#0B2B22;" if is_win else "color:#475569;"
-                loss_bars += (
-                    f'<div style="font-size:0.81rem; display:flex; justify-content:space-between; {bold_s}">'
-                    f'<span>{html.escape(act_name)}</span><span>{val:.3f}</span></div>'
-                    f'<div class="cs-bar-wrap"><div class="cs-bar-fill" style="width:{w_pct:.1f}%; background:{bar_col};"></div></div>'
-                )
-            st.html(
-                '<div class="cs-card-3d">'
-                '<div class="cs-kpi-label">Expected-Loss Policy (Illustrative)</div>'
-                f"{loss_bars}"
-                '<div style="font-size:0.77rem; color:#64748B;">Lower expected loss wins (subject to weather/safety gates).</div>'
-                "</div>"
-            )
+            st.warning(t(result.quality.user_message_key, lang, **result.quality.user_message_params))
+    with v2:
+        if result.cam_overlay_rgb is not None:
+            st.image(result.cam_overlay_rgb, caption=t("diag.triad_cam", lang), width="stretch")
         else:
-            st.html(
-                '<div class="cs-card-3d">'
-                '<div class="cs-kpi-label">Expected-Loss Policy</div>'
-                '<p style="color:#475569; font-size:0.88rem;">Expected-loss optimization bypassed because pre-inference quality or reliability gate stopped execution safely.</p>'
-                "</div>"
-            )
+            st.info(t("diag.no_cam", lang))
+    with v3:
+        if result.severity and result.severity.overlay_rgb is not None:
+            st.image(result.severity.overlay_rgb, caption=t("diag.triad_hsv", lang), width="stretch")
+            st.metric(t("diag.area_metric_label", lang), f"{result.severity.affected_area_pct:.2f}%")
+            st.caption(t("sev.disclaimer", lang))
 
-    render_honest_statement()
+    # ==================================================================
+    # ANALYTICAL CARDS: PREDICTION/CONFORMAL | WEATHER/WINDOWS | LOSS MATRIX
+    # ==================================================================
+    a1, a2, a3 = st.columns(3)
+
+    with a1:
+        with st.container(border=True):
+            st.subheader(t("diag.card_pred", lang))
+            if result.top_predictions and not result.decision.abstained:
+                prob_rows = [
+                    {
+                        t("diag.prob_col_cls", lang): localize_class(p["class_name"], lang),
+                        t("diag.prob_col_p", lang): round(float(p["probability"]) * 100.0, 1),
+                    }
+                    for p in result.top_predictions
+                ]
+                df_prob = pd.DataFrame(prob_rows)
+                chart = (
+                    alt.Chart(df_prob)
+                    .mark_bar(cornerRadiusEnd=6, color="#059669")
+                    .encode(
+                        x=alt.X(f"{t('diag.prob_col_p', lang)}:Q", scale=alt.Scale(domain=[0, 100]), title=t("diag.prob_col_p", lang)),
+                        y=alt.Y(f"{t('diag.prob_col_cls', lang)}:N", sort="-x", title=None),
+                    )
+                    .properties(height=150)
+                )
+                st.altair_chart(chart, use_container_width=True)
+            else:
+                st.warning(t("diag.no_preds_abstained", lang))
+
+            conf_data = result.conformal or {}
+            if conf_data.get("classes"):
+                c_list = [localize_class(c["class_name"], lang) for c in conf_data["classes"]]
+                st.caption(t("diag.conformal_label", lang, size=len(c_list)))
+                st.write(c_list)
+
+    with a2:
+        with st.container(border=True):
+            st.subheader(t("diag.card_wx", lang))
+            if result.weather is not None:
+                wx = result.weather
+                st.markdown(f"**{t('pdf.status_badge', lang)}:** {t(f'wx.status_{wx.status}', lang)}")
+                render_spray_windows_card(wx, lang=lang)
+                wx_reasons = localize_reason_keys(wx.reason_keys, wx.reasons, lang)
+                if wx_reasons:
+                    st.caption(t("diag.wx_reasons_heading", lang))
+                    for item in wx_reasons:
+                        st.markdown(f"- {item}")
+
+    with a3:
+        with st.container(border=True):
+            st.subheader(t("diag.card_loss", lang))
+            losses = result.decision.expected_losses or {}
+            if losses:
+                df_loss = pd.DataFrame(
+                    [
+                        {
+                            t("diag.expected_loss_col_act", lang): localize_action(act_k, lang),
+                            t("diag.expected_loss_col_val", lang): val,
+                        }
+                        for act_k, val in losses.items()
+                    ]
+                )
+                st.dataframe(df_loss, hide_index=True, use_container_width=True)
+                st.caption(t(result.decision.costs_note_key, lang))
+            if result.relay is not None:
+                rel_txt = t(result.relay.reason_key, lang, **result.relay.reason_params)
+                st.info(rel_txt)
+                st.caption(t(result.relay.liquid_notice_key, lang))
+
+    # ==================================================================
+    # OFFICIAL ADVISORY & SAFETY SECTION
+    # ==================================================================
+    with st.container(border=True):
+        render_advisory_section(result.advisory, lang=lang)
+
+    with st.expander(t("chat.panel_title", lang), expanded=False):
+        render_chat_panel(lang=lang, key_prefix="diag_panel", compact=True)
+
+    render_honest_statement(lang)

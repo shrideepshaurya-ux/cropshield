@@ -1,0 +1,499 @@
+{
+  "evaluated_at_ist": "2026-12-10T16:13:50.490050+05:30",
+  "speaker_disclosure": {
+    "synthetic_tts_voices_evaluated": 3,
+    "human_microphone_speakers_recorded": 0,
+    "farmer_comprehension_test_n": 0,
+    "note": "STT WER/intent metrics measured on Piper-synthesized audio (1 voice per language) due to headless sandbox without human speakers; human multi-accent field STT and farmer comprehension testing remain Pending."
+  },
+  "summary_correctness": {
+    "n_cases": 18,
+    "passed_count": 18,
+    "pass_rate_95_wilson_ci": [
+      1.0,
+      0.8241,
+      1.0
+    ],
+    "cases": [
+      {
+        "scenario": "healthy",
+        "lang": "en",
+        "word_count": 41,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "healthy",
+        "lang": "hi",
+        "word_count": 40,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "healthy",
+        "lang": "mr",
+        "word_count": 34,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "spray",
+        "lang": "en",
+        "word_count": 73,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "spray",
+        "lang": "hi",
+        "word_count": 70,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "spray",
+        "lang": "mr",
+        "word_count": 66,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "delay_rain",
+        "lang": "en",
+        "word_count": 56,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "delay_rain",
+        "lang": "hi",
+        "word_count": 53,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "delay_rain",
+        "lang": "mr",
+        "word_count": 49,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "abstain_blur",
+        "lang": "en",
+        "word_count": 45,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "abstain_blur",
+        "lang": "hi",
+        "word_count": 41,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "abstain_blur",
+        "lang": "mr",
+        "word_count": 34,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "unsupported_crop",
+        "lang": "en",
+        "word_count": 46,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "unsupported_crop",
+        "lang": "hi",
+        "word_count": 43,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "unsupported_crop",
+        "lang": "mr",
+        "word_count": 36,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "viral",
+        "lang": "en",
+        "word_count": 58,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "viral",
+        "lang": "hi",
+        "word_count": 56,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "viral",
+        "lang": "mr",
+        "word_count": 48,
+        "under_90_words": true,
+        "has_safety_and_disclaimer": true,
+        "no_chemical_leak": true,
+        "passed": true
+      }
+    ]
+  },
+  "tts_evaluation": {
+    "en": {
+      "voice_available": true,
+      "backend": "piper_onnx_en",
+      "first_call_load_plus_synth_ms": 2664.63,
+      "warm_median_synth_ms": 1398.85,
+      "wav_bytes": 904236,
+      "native_speaker_clarity_rating": "Pending human native-speaker review (needs native-speaker/agronomist review)"
+    },
+    "hi": {
+      "voice_available": true,
+      "backend": "piper_onnx_hi",
+      "first_call_load_plus_synth_ms": 3122.72,
+      "warm_median_synth_ms": 2005.0,
+      "wav_bytes": 1389612,
+      "native_speaker_clarity_rating": "Pending human native-speaker review (needs native-speaker/agronomist review)"
+    },
+    "mr": {
+      "voice_available": true,
+      "backend": "piper_onnx_mr",
+      "first_call_load_plus_synth_ms": 3789.88,
+      "warm_median_synth_ms": 2190.54,
+      "wav_bytes": 1608236,
+      "native_speaker_clarity_rating": "Pending human native-speaker review (needs native-speaker/agronomist review)"
+    }
+  },
+  "stt_evaluation": {
+    "backend": "faster_whisper_tiny_int8",
+    "n_utterances": 25,
+    "mean_wer_overall": 0.8,
+    "intent_accuracy_95_wilson_ci": [
+      0.28,
+      0.1428,
+      0.4758
+    ],
+    "per_language": {
+      "en": {
+        "n": 9,
+        "mean_wer": 0.4444,
+        "intent_accuracy_95_wilson_ci": [
+          0.7778,
+          0.4526,
+          0.9368
+        ]
+      },
+      "hi": {
+        "n": 8,
+        "mean_wer": 1.0,
+        "intent_accuracy_95_wilson_ci": [
+          0.0,
+          0.0,
+          0.3244
+        ]
+      },
+      "mr": {
+        "n": 8,
+        "mean_wer": 1.0,
+        "intent_accuracy_95_wilson_ci": [
+          0.0,
+          0.0,
+          0.3244
+        ]
+      }
+    },
+    "utterances": [
+      {
+        "lang": "en",
+        "reference": "What is the result?",
+        "hypothesis": "What is the result?",
+        "wer": 0.0,
+        "confidence": 0.6788,
+        "expected_intent": "what_is_result",
+        "predicted_intent": "what_is_result",
+        "intent_match": true
+      },
+      {
+        "lang": "en",
+        "reference": "What should I do?",
+        "hypothesis": "What should I do?",
+        "wer": 0.0,
+        "confidence": 0.5085,
+        "expected_intent": "what_should_i_do",
+        "predicted_intent": "what_should_i_do",
+        "intent_match": true
+      },
+      {
+        "lang": "en",
+        "reference": "Tell me more",
+        "hypothesis": "Tell me more.",
+        "wer": 0.0,
+        "confidence": 0.5035,
+        "expected_intent": "tell_me_more",
+        "predicted_intent": "tell_me_more",
+        "intent_match": true
+      },
+      {
+        "lang": "en",
+        "reference": "Repeat",
+        "hypothesis": "Repeat.",
+        "wer": 0.0,
+        "confidence": 0.3187,
+        "expected_intent": "repeat",
+        "predicted_intent": "repeat",
+        "intent_match": true
+      },
+      {
+        "lang": "en",
+        "reference": "Slower",
+        "hypothesis": "So we're...",
+        "wer": 3.0,
+        "confidence": 0.1655,
+        "expected_intent": "slower",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "en",
+        "reference": "Stop",
+        "hypothesis": "up.",
+        "wer": 1.0,
+        "confidence": 0.1508,
+        "expected_intent": "stop",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "en",
+        "reference": "When should I spray?",
+        "hypothesis": "When should I spray?",
+        "wer": 0.0,
+        "confidence": 0.5899,
+        "expected_intent": "when_to_spray",
+        "predicted_intent": "when_to_spray",
+        "intent_match": true
+      },
+      {
+        "lang": "en",
+        "reference": "Is it safe?",
+        "hypothesis": "Is it safe?",
+        "wer": 0.0,
+        "confidence": 0.6099,
+        "expected_intent": "is_it_safe",
+        "predicted_intent": "is_it_safe",
+        "intent_match": true
+      },
+      {
+        "lang": "en",
+        "reference": "What is the dose for tomato early blight?",
+        "hypothesis": "What is the dose for tomato early blight?",
+        "wer": 0.0,
+        "confidence": 0.7499,
+        "expected_intent": null,
+        "predicted_intent": null,
+        "intent_match": true
+      },
+      {
+        "lang": "hi",
+        "reference": "नतीजा क्या है?",
+        "hypothesis": "Natijakya hai.",
+        "wer": 1.0,
+        "confidence": 0.3683,
+        "expected_intent": "what_is_result",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "hi",
+        "reference": "मुझे क्या करना चाहिए?",
+        "hypothesis": "muji keakar me chahi.",
+        "wer": 1.0,
+        "confidence": 0.3769,
+        "expected_intent": "what_should_i_do",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "hi",
+        "reference": "और बताओ",
+        "hypothesis": "Orbatao.",
+        "wer": 1.0,
+        "confidence": 0.3005,
+        "expected_intent": "tell_me_more",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "hi",
+        "reference": "फिर से बोलो",
+        "hypothesis": "Pilsa Bolo",
+        "wer": 1.0,
+        "confidence": 0.3803,
+        "expected_intent": "repeat",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "hi",
+        "reference": "धीरे बोलो",
+        "hypothesis": "Diri Bullo.",
+        "wer": 1.0,
+        "confidence": 0.3302,
+        "expected_intent": "slower",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "hi",
+        "reference": "रुको",
+        "hypothesis": "Ega.",
+        "wer": 1.0,
+        "confidence": 0.2411,
+        "expected_intent": "stop",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "hi",
+        "reference": "कब छिड़काव करें?",
+        "hypothesis": "..touchure kaavarti.",
+        "wer": 1.0,
+        "confidence": 0.065,
+        "expected_intent": "when_to_spray",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "hi",
+        "reference": "क्या यह सुरक्षित है?",
+        "hypothesis": "Geha surakshite.",
+        "wer": 1.0,
+        "confidence": 0.3346,
+        "expected_intent": "is_it_safe",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "mr",
+        "reference": "निकाल काय आहे?",
+        "hypothesis": "Mikal kaya hai?",
+        "wer": 1.0,
+        "confidence": 0.298,
+        "expected_intent": "what_is_result",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "mr",
+        "reference": "मी काय करू?",
+        "hypothesis": "Mi Kaikaru?",
+        "wer": 1.0,
+        "confidence": 0.304,
+        "expected_intent": "what_should_i_do",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "mr",
+        "reference": "आणखी सांगा",
+        "hypothesis": "Anki sandha",
+        "wer": 1.0,
+        "confidence": 0.3386,
+        "expected_intent": "tell_me_more",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "mr",
+        "reference": "पुन्हा सांगा",
+        "hypothesis": "Bonassanda",
+        "wer": 1.0,
+        "confidence": 0.3433,
+        "expected_intent": "repeat",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "mr",
+        "reference": "हळू बोला",
+        "hypothesis": "Harobula",
+        "wer": 1.0,
+        "confidence": 0.2904,
+        "expected_intent": "slower",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "mr",
+        "reference": "थांबा",
+        "hypothesis": "Tamba",
+        "wer": 1.0,
+        "confidence": 0.2994,
+        "expected_intent": "stop",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "mr",
+        "reference": "कधी फवारणी करावी?",
+        "hypothesis": "Kaditha Vaayani Karavi",
+        "wer": 1.0,
+        "confidence": 0.3032,
+        "expected_intent": "when_to_spray",
+        "predicted_intent": null,
+        "intent_match": false
+      },
+      {
+        "lang": "mr",
+        "reference": "हे सुरक्षित आहे का?",
+        "hypothesis": "Hissurokshidahi ga?",
+        "wer": 1.0,
+        "confidence": 0.3844,
+        "expected_intent": "is_it_safe",
+        "predicted_intent": null,
+        "intent_match": false
+      }
+    ]
+  }
+}

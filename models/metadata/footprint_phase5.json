@@ -1,0 +1,39 @@
+{
+  "phase": "phase5",
+  "measured_at_ist": "2026-12-10T16:03:52.662217+05:30",
+  "flags": {
+    "VOICE_ENABLED": true,
+    "STT_ENABLED": true,
+    "CHAT_LLM_ENABLED": false
+  },
+  "cold_start": {
+    "import_ms": 7305.29,
+    "pipeline_init_ms": 635.13,
+    "total_cold_start_ms": 7940.41
+  },
+  "latency_ms": {
+    "first_inference": 84.11,
+    "median_inference_5_runs": 45.55,
+    "pdf_export_by_lang": {
+      "en": 376.97,
+      "hi": 506.05,
+      "mr": 486.15
+    }
+  },
+  "memory_rss_mb": {
+    "python_baseline": 19.68,
+    "after_pipeline_init": 315.58,
+    "after_pdf_export": 335.25,
+    "final_process_rss": 724.97,
+    "pipeline_delta_mb": 295.9
+  },
+  "optional_modules": {
+    "chatbot": {
+      "init_ms": 65.68,
+      "query_ms": 1352.98,
+      "backend": "onnx_multilingual_e5_small_int8",
+      "confidence": "high",
+      "rss_after_mb": 724.97
+    }
+  }
+}

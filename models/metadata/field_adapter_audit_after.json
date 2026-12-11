@@ -6006,9 +6006,9 @@
     "onion_15_ood": {
       "n": 15,
       "abstain_or_reject_rate": [
-        0.9333,
-        0.7018,
-        0.9881
+        0.7333,
+        0.4805,
+        0.891
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.0,
@@ -6021,11 +6021,10 @@
         "non_target_crop": 3
       },
       "reason_breakdown": {
-        "sink_gate_Tomato___healthy": 11,
-        "sink_gate_Tomato___Septoria_leaf_spot": 1,
-        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1,
-        "rel_gate_Tomato___healthy": 1,
-        "accepted_Tomato___healthy": 1
+        "accepted_Tomato___healthy": 4,
+        "sink_gate_Tomato___healthy": 9,
+        "rel_gate_Tomato___Septoria_leaf_spot": 1,
+        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1
       },
       "raw_exact_acc": [
         0.0,
@@ -6043,16 +6042,16 @@
         "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1
       },
       "gated_accepted_predictions": {
-        "Tomato___healthy": 1
+        "Tomato___healthy": 4
       },
       "energy_quantiles_p10_p50_p90": [
-        -6.095,
-        -4.714,
-        -4.132
+        -5.946,
+        -4.279,
+        -3.639
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.351,
-        0.577
+        0.449,
+        0.774
       ],
       "samples": [
         {
@@ -6068,11 +6067,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9545,
-          "ood_energy": -5.956,
-          "norm_entropy": 0.097,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9953,
+          "ood_energy": -5.783,
+          "norm_entropy": 0.012,
+          "abstained": false,
+          "accepted_pred": "Tomato___healthy"
         },
         {
           "file": "onion_02.jpg",
@@ -6087,9 +6086,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8153,
-          "ood_energy": -4.714,
-          "norm_entropy": 0.311,
+          "raw_prob": 0.9628,
+          "ood_energy": -4.438,
+          "norm_entropy": 0.081,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6106,9 +6105,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.7624,
-          "ood_energy": -4.475,
-          "norm_entropy": 0.38,
+          "raw_prob": 0.9442,
+          "ood_energy": -4.165,
+          "norm_entropy": 0.115,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6125,9 +6124,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.7154,
-          "ood_energy": -4.228,
-          "norm_entropy": 0.42,
+          "raw_prob": 0.9077,
+          "ood_energy": -3.846,
+          "norm_entropy": 0.164,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6144,9 +6143,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Septoria_leaf_spot",
-          "raw_prob": 0.3964,
-          "ood_energy": -4.458,
-          "norm_entropy": 0.554,
+          "raw_prob": 0.5172,
+          "ood_energy": -3.953,
+          "norm_entropy": 0.378,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6163,9 +6162,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.7252,
-          "ood_energy": -4.372,
-          "norm_entropy": 0.398,
+          "raw_prob": 0.9259,
+          "ood_energy": -4.125,
+          "norm_entropy": 0.132,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6182,9 +6181,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5184,
-          "ood_energy": -3.741,
-          "norm_entropy": 0.598,
+          "raw_prob": 0.716,
+          "ood_energy": -3.205,
+          "norm_entropy": 0.353,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6201,9 +6200,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.4608,
-          "ood_energy": -4.069,
-          "norm_entropy": 0.61,
+          "raw_prob": 0.6288,
+          "ood_energy": -3.502,
+          "norm_entropy": 0.42,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6220,9 +6219,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5102,
-          "ood_energy": -4.725,
-          "norm_entropy": 0.485,
+          "raw_prob": 0.6234,
+          "ood_energy": -4.279,
+          "norm_entropy": 0.333,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6239,11 +6238,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8135,
-          "ood_energy": -5.979,
-          "norm_entropy": 0.222,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9154,
+          "ood_energy": -5.746,
+          "norm_entropy": 0.113,
+          "abstained": false,
+          "accepted_pred": "Tomato___healthy"
         },
         {
           "file": "onion_11.jpg",
@@ -6258,9 +6257,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9055,
-          "ood_energy": -5.224,
-          "norm_entropy": 0.18,
+          "raw_prob": 0.9869,
+          "ood_energy": -5.006,
+          "norm_entropy": 0.032,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6277,11 +6276,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9256,
-          "ood_energy": -5.798,
-          "norm_entropy": 0.15,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9924,
+          "ood_energy": -5.633,
+          "norm_entropy": 0.021,
+          "abstained": false,
+          "accepted_pred": "Tomato___healthy"
         },
         {
           "file": "onion_13.jpg",
@@ -6296,9 +6295,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9746,
-          "ood_energy": -6.8,
-          "norm_entropy": 0.059,
+          "raw_prob": 0.9984,
+          "ood_energy": -6.663,
+          "norm_entropy": 0.005,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -6315,9 +6314,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5379,
-          "ood_energy": -4.482,
-          "norm_entropy": 0.551,
+          "raw_prob": 0.737,
+          "ood_energy": -3.978,
+          "norm_entropy": 0.345,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6334,22 +6333,22 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9412,
-          "ood_energy": -6.173,
-          "norm_entropy": 0.112,
+          "raw_prob": 0.9927,
+          "ood_energy": -6.055,
+          "norm_entropy": 0.018,
           "abstained": true,
           "accepted_pred": null
         }
       ],
       "false_tomato_accepted_rate": [
-        0.0667,
-        0.0119,
-        0.2982
+        0.2667,
+        0.109,
+        0.5195
       ],
       "healthy_or_false_tomato_rate": [
-        0.0667,
-        0.0119,
-        0.2982
+        0.2667,
+        0.109,
+        0.5195
       ],
       "pump_on_count": 0,
       "pump_on_rate": [
@@ -6358,8 +6357,9 @@
         0.2039
       ],
       "actions": {
-        "Expert verification": 14,
-        "No spray / monitor": 1
+        "No spray / monitor": 3,
+        "Expert verification": 11,
+        "Delay and reassess": 1
       }
     },
     "bare_soil_30": {
@@ -6410,13 +6410,13 @@
       },
       "gated_accepted_predictions": {},
       "energy_quantiles_p10_p50_p90": [
-        -4.841,
-        -3.331,
-        -2.671
+        -4.489,
+        -2.725,
+        -1.846
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.677,
-        0.944
+        0.892,
+        0.997
       ],
       "samples": [
         {
@@ -6432,9 +6432,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.2858,
-          "ood_energy": -4.011,
-          "norm_entropy": 0.682,
+          "raw_prob": 0.3257,
+          "ood_energy": -3.341,
+          "norm_entropy": 0.604,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6451,9 +6451,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Target_Spot",
-          "raw_prob": 0.3138,
-          "ood_energy": -3.352,
-          "norm_entropy": 0.719,
+          "raw_prob": 0.4063,
+          "ood_energy": -2.709,
+          "norm_entropy": 0.533,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6470,9 +6470,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.88,
-          "ood_energy": -4.874,
-          "norm_entropy": 0.229,
+          "raw_prob": 0.9879,
+          "ood_energy": -4.774,
+          "norm_entropy": 0.033,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6489,9 +6489,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.6241,
-          "ood_energy": -4.837,
-          "norm_entropy": 0.421,
+          "raw_prob": 0.7618,
+          "ood_energy": -4.457,
+          "norm_entropy": 0.258,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6508,9 +6508,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.5237,
-          "ood_energy": -4.171,
-          "norm_entropy": 0.479,
+          "raw_prob": 0.6811,
+          "ood_energy": -3.811,
+          "norm_entropy": 0.298,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6527,9 +6527,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3893,
-          "ood_energy": -3.34,
-          "norm_entropy": 0.671,
+          "raw_prob": 0.5503,
+          "ood_energy": -2.74,
+          "norm_entropy": 0.497,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6546,9 +6546,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.2056,
-          "ood_energy": -2.794,
-          "norm_entropy": 0.875,
+          "raw_prob": 0.2987,
+          "ood_energy": -1.964,
+          "norm_entropy": 0.759,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6565,9 +6565,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5571,
-          "ood_energy": -4.617,
-          "norm_entropy": 0.506,
+          "raw_prob": 0.7373,
+          "ood_energy": -4.148,
+          "norm_entropy": 0.317,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6584,9 +6584,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.6807,
-          "ood_energy": -4.35,
-          "norm_entropy": 0.47,
+          "raw_prob": 0.8971,
+          "ood_energy": -3.936,
+          "norm_entropy": 0.191,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6603,9 +6603,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3332,
-          "ood_energy": -3.284,
-          "norm_entropy": 0.756,
+          "raw_prob": 0.5202,
+          "ood_energy": -2.669,
+          "norm_entropy": 0.537,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6622,9 +6622,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8877,
-          "ood_energy": -5.0,
-          "norm_entropy": 0.21,
+          "raw_prob": 0.9859,
+          "ood_energy": -4.871,
+          "norm_entropy": 0.035,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6641,9 +6641,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3219,
-          "ood_energy": -3.384,
-          "norm_entropy": 0.714,
+          "raw_prob": 0.4565,
+          "ood_energy": -2.762,
+          "norm_entropy": 0.534,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6660,9 +6660,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.4701,
-          "ood_energy": -4.099,
-          "norm_entropy": 0.598,
+          "raw_prob": 0.701,
+          "ood_energy": -3.644,
+          "norm_entropy": 0.368,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6679,9 +6679,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3613,
-          "ood_energy": -3.068,
-          "norm_entropy": 0.769,
+          "raw_prob": 0.594,
+          "ood_energy": -2.407,
+          "norm_entropy": 0.536,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6698,9 +6698,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3526,
-          "ood_energy": -3.302,
-          "norm_entropy": 0.757,
+          "raw_prob": 0.5408,
+          "ood_energy": -2.64,
+          "norm_entropy": 0.538,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6717,9 +6717,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8819,
-          "ood_energy": -4.338,
-          "norm_entropy": 0.241,
+          "raw_prob": 0.9909,
+          "ood_energy": -4.276,
+          "norm_entropy": 0.027,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6736,9 +6736,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.5291,
-          "ood_energy": -3.858,
-          "norm_entropy": 0.597,
+          "raw_prob": 0.7923,
+          "ood_energy": -3.402,
+          "norm_entropy": 0.315,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6755,9 +6755,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.4134,
-          "ood_energy": -3.563,
-          "norm_entropy": 0.686,
+          "raw_prob": 0.5794,
+          "ood_energy": -2.929,
+          "norm_entropy": 0.497,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6774,9 +6774,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.2999,
-          "ood_energy": -3.272,
-          "norm_entropy": 0.748,
+          "raw_prob": 0.393,
+          "ood_energy": -2.598,
+          "norm_entropy": 0.588,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6793,9 +6793,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.1527,
-          "ood_energy": -2.674,
-          "norm_entropy": 0.926,
+          "raw_prob": 0.2,
+          "ood_energy": -1.765,
+          "norm_entropy": 0.847,
           "abstained": true,
           "accepted_pred": null
         }
@@ -6857,13 +6857,13 @@
         "Tomato___healthy": 2
       },
       "energy_quantiles_p10_p50_p90": [
-        -7.397,
-        -6.247,
-        -4.269
+        -7.35,
+        -6.242,
+        -3.997
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.39,
-        0.674
+        0.343,
+        0.812
       ],
       "samples": [
         {
@@ -6879,9 +6879,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8548,
-          "ood_energy": -4.311,
-          "norm_entropy": 0.273,
+          "raw_prob": 0.9822,
+          "ood_energy": -4.143,
+          "norm_entropy": 0.045,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6898,9 +6898,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.6572,
-          "ood_energy": -4.226,
-          "norm_entropy": 0.457,
+          "raw_prob": 0.8548,
+          "ood_energy": -3.852,
+          "norm_entropy": 0.215,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6917,9 +6917,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9768,
-          "ood_energy": -6.436,
-          "norm_entropy": 0.055,
+          "raw_prob": 0.9988,
+          "ood_energy": -6.452,
+          "norm_entropy": 0.004,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6936,9 +6936,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9954,
-          "ood_energy": -7.982,
-          "norm_entropy": 0.014,
+          "raw_prob": 0.9999,
+          "ood_energy": -7.941,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -6955,9 +6955,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9728,
-          "ood_energy": -6.057,
-          "norm_entropy": 0.067,
+          "raw_prob": 0.9988,
+          "ood_energy": -6.032,
+          "norm_entropy": 0.004,
           "abstained": true,
           "accepted_pred": null
         },
@@ -6974,9 +6974,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.984,
-          "ood_energy": -6.812,
-          "norm_entropy": 0.041,
+          "raw_prob": 0.9994,
+          "ood_energy": -6.759,
+          "norm_entropy": 0.002,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         }
@@ -7005,9 +7005,9 @@
     "composite_diseased_on_soil_80": {
       "n": 80,
       "abstain_or_reject_rate": [
-        0.95,
-        0.8784,
-        0.9804
+        0.6,
+        0.4905,
+        0.7004
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.0,
@@ -7020,26 +7020,29 @@
         "non_target_crop": 4
       },
       "reason_breakdown": {
-        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 10,
-        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 2,
-        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 14,
-        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2,
-        "rel_gate_Tomato___Septoria_leaf_spot": 3,
+        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 6,
+        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 17,
+        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 5,
+        "accepted_Tomato___Septoria_leaf_spot": 2,
         "sink_gate_Tomato___healthy": 4,
-        "sink_gate_Tomato___Late_blight": 4,
-        "sink_gate_Tomato___Bacterial_spot": 10,
-        "rel_gate_Tomato___Bacterial_spot": 6,
+        "sink_gate_Tomato___Late_blight": 3,
+        "sink_gate_Tomato___Bacterial_spot": 6,
+        "accepted_Tomato___Bacterial_spot": 4,
         "rel_gate_Tomato___Early_blight": 1,
         "sink_gate_Tomato___Target_Spot": 1,
-        "rel_gate_Tomato___Late_blight": 4,
-        "rel_gate_Tomato___Leaf_Mold": 3,
-        "rel_gate_Tomato___Tomato_mosaic_virus": 1,
-        "sink_gate_Tomato___Spider_mites Two-spotted_spider_mite": 4,
+        "rel_gate_Tomato___Late_blight": 3,
+        "rel_gate_Tomato___Leaf_Mold": 2,
+        "rel_gate_Tomato___Bacterial_spot": 7,
+        "accepted_Tomato___Tomato_mosaic_virus": 1,
         "sink_gate_Tomato___Septoria_leaf_spot": 3,
-        "rel_gate_Tomato___Spider_mites Two-spotted_spider_mite": 2,
+        "sink_gate_Tomato___Spider_mites Two-spotted_spider_mite": 3,
+        "accepted_Tomato___Late_blight": 2,
+        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 3,
         "sink_gate_Tomato___Tomato_mosaic_virus": 1,
         "sink_gate_Tomato___Leaf_Mold": 1,
-        "rel_gate_Tomato___Target_Spot": 2,
+        "rel_gate_Tomato___Septoria_leaf_spot": 1,
+        "rel_gate_Tomato___Target_Spot": 1,
+        "accepted_Tomato___Target_Spot": 1,
         "rel_gate_Tomato___healthy": 2
       },
       "raw_exact_acc": [
@@ -7048,9 +7051,9 @@
         0.6774
       ],
       "gated_exact_acc": [
-        0.05,
-        0.0196,
-        0.1216
+        0.3375,
+        0.2435,
+        0.4464
       ],
       "raw_top_predictions": {
         "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 26,
@@ -7058,24 +7061,29 @@
         "Tomato___Septoria_leaf_spot": 6,
         "Tomato___healthy": 6,
         "Tomato___Late_blight": 8,
-        "Tomato___Bacterial_spot": 16,
+        "Tomato___Bacterial_spot": 17,
         "Tomato___Early_blight": 1,
         "Tomato___Target_Spot": 3,
-        "Tomato___Leaf_Mold": 4,
+        "Tomato___Leaf_Mold": 3,
         "Tomato___Tomato_mosaic_virus": 2
       },
       "gated_accepted_predictions": {
-        "Tomato___Spider_mites Two-spotted_spider_mite": 2,
-        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 17,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 5,
+        "Tomato___Septoria_leaf_spot": 2,
+        "Tomato___Bacterial_spot": 4,
+        "Tomato___Tomato_mosaic_virus": 1,
+        "Tomato___Late_blight": 2,
+        "Tomato___Target_Spot": 1
       },
       "energy_quantiles_p10_p50_p90": [
-        -5.805,
-        -3.954,
-        -3.185
+        -5.672,
+        -3.56,
+        -2.589
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.13,
-        0.513
+        0.101,
+        0.659
       ],
       "samples": [
         {
@@ -7091,9 +7099,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.6373,
-          "ood_energy": -4.127,
-          "norm_entropy": 0.462,
+          "raw_prob": 0.8382,
+          "ood_energy": -3.825,
+          "norm_entropy": 0.209,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7110,11 +7118,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.729,
-          "ood_energy": -4.067,
-          "norm_entropy": 0.426,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.942,
+          "ood_energy": -3.825,
+          "norm_entropy": 0.118,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "comp_002_35cff873-5b93-4de6-9790-783f42cd6b5d___Com.G_SpM_FL 8779.jpg",
@@ -7129,9 +7137,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Spider_mites Two-spotted_spider_mite",
-          "raw_prob": 0.982,
-          "ood_energy": -7.346,
-          "norm_entropy": 0.044,
+          "raw_prob": 0.9992,
+          "ood_energy": -7.321,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___Spider_mites Two-spotted_spider_mite"
         },
@@ -7148,11 +7156,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.5865,
-          "ood_energy": -5.138,
-          "norm_entropy": 0.478,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.7818,
+          "ood_energy": -4.78,
+          "norm_entropy": 0.274,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "comp_004_ea9288b5-dfd9-408b-a691-fd53729e0b3b___UF.GRC_YLCV_Lab 01906.jpg",
@@ -7167,11 +7175,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.8902,
-          "ood_energy": -6.318,
-          "norm_entropy": 0.162,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9755,
+          "ood_energy": -6.244,
+          "norm_entropy": 0.046,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "comp_005_8f95a0cc-1a3c-477d-8872-8638f1df5361___Com.G_SpM_FL 8833.jpg",
@@ -7186,9 +7194,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Spider_mites Two-spotted_spider_mite",
-          "raw_prob": 0.9803,
-          "ood_energy": -7.249,
-          "norm_entropy": 0.047,
+          "raw_prob": 0.9989,
+          "ood_energy": -7.197,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___Spider_mites Two-spotted_spider_mite"
         },
@@ -7205,9 +7213,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.9791,
-          "ood_energy": -6.774,
-          "norm_entropy": 0.052,
+          "raw_prob": 0.9991,
+          "ood_energy": -6.746,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
@@ -7224,11 +7232,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Septoria_leaf_spot",
-          "raw_prob": 0.7897,
-          "ood_energy": -5.126,
-          "norm_entropy": 0.289,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9348,
+          "ood_energy": -4.966,
+          "norm_entropy": 0.102,
+          "abstained": false,
+          "accepted_pred": "Tomato___Septoria_leaf_spot"
         },
         {
           "file": "comp_008_6d391c92-65ca-4c4b-bebe-074b4132e0df___UF.GRC_YLCV_Lab 08521.jpg",
@@ -7243,9 +7251,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3546,
-          "ood_energy": -4.527,
-          "norm_entropy": 0.595,
+          "raw_prob": 0.4058,
+          "ood_energy": -3.963,
+          "norm_entropy": 0.482,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7262,9 +7270,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.2166,
-          "ood_energy": -3.006,
-          "norm_entropy": 0.84,
+          "raw_prob": 0.3112,
+          "ood_energy": -2.264,
+          "norm_entropy": 0.68,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7281,9 +7289,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5967,
-          "ood_energy": -4.309,
-          "norm_entropy": 0.437,
+          "raw_prob": 0.7292,
+          "ood_energy": -3.952,
+          "norm_entropy": 0.257,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7300,9 +7308,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.4758,
-          "ood_energy": -3.186,
-          "norm_entropy": 0.721,
+          "raw_prob": 0.7722,
+          "ood_energy": -2.616,
+          "norm_entropy": 0.385,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7319,9 +7327,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.4628,
-          "ood_energy": -3.85,
-          "norm_entropy": 0.639,
+          "raw_prob": 0.7089,
+          "ood_energy": -3.355,
+          "norm_entropy": 0.383,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7338,11 +7346,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.6196,
-          "ood_energy": -3.853,
-          "norm_entropy": 0.534,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.8626,
+          "ood_energy": -3.447,
+          "norm_entropy": 0.23,
+          "abstained": false,
+          "accepted_pred": "Tomato___Bacterial_spot"
         },
         {
           "file": "comp_014_50dd04a3-18a8-4a34-bbba-5e6f851742f5___RS_Late.B 6141.jpg",
@@ -7357,9 +7365,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Early_blight",
-          "raw_prob": 0.2501,
-          "ood_energy": -3.258,
-          "norm_entropy": 0.793,
+          "raw_prob": 0.3384,
+          "ood_energy": -2.507,
+          "norm_entropy": 0.647,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7376,11 +7384,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.8139,
-          "ood_energy": -5.057,
-          "norm_entropy": 0.296,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9571,
+          "ood_energy": -4.879,
+          "norm_entropy": 0.08,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "comp_016_f2be0eb5-213e-44f1-b618-4d329e04b6a4___JR_Sept.L.S 8494.jpg",
@@ -7395,9 +7403,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Target_Spot",
-          "raw_prob": 0.5787,
-          "ood_energy": -3.775,
-          "norm_entropy": 0.566,
+          "raw_prob": 0.8248,
+          "ood_energy": -3.34,
+          "norm_entropy": 0.27,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7414,9 +7422,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.4561,
-          "ood_energy": -4.227,
-          "norm_entropy": 0.574,
+          "raw_prob": 0.6082,
+          "ood_energy": -3.723,
+          "norm_entropy": 0.403,
           "abstained": true,
           "accepted_pred": null
         },
@@ -7433,11 +7441,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.7924,
-          "ood_energy": -4.398,
-          "norm_entropy": 0.35,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9584,
+          "ood_energy": -4.137,
+          "norm_entropy": 0.088,
+          "abstained": false,
+          "accepted_pred": "Tomato___Bacterial_spot"
         },
         {
           "file": "comp_019_496b9a29-4c37-40bc-b5a8-42cc372c89e1___YLCV_GCREC 2730.jpg",
@@ -7452,9 +7460,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Leaf_Mold",
-          "raw_prob": 0.3171,
-          "ood_energy": -3.1,
-          "norm_entropy": 0.816,
+          "raw_prob": 0.5053,
+          "ood_energy": -2.379,
+          "norm_entropy": 0.59,
           "abstained": true,
           "accepted_pred": null
         }
@@ -7471,9 +7479,9 @@
         0.9652
       ],
       "diseased_non_abstain_disease_recall": [
-        0.05,
-        0.0196,
-        0.1216
+        0.4,
+        0.2996,
+        0.5095
       ],
       "diseased_raw_missed_as_healthy_rate": [
         0.075,
@@ -7487,24 +7495,24 @@
       ],
       "diseased_raw_missed_healthy_count": 6,
       "diseased_misclassified_healthy_count": 0,
-      "pump_on_count": 2,
+      "pump_on_count": 15,
       "pump_on_rate": [
-        0.025,
-        0.0069,
-        0.0866
+        0.1875,
+        0.1171,
+        0.2866
       ],
       "actions": {
-        "Expert verification": 76,
-        "No spray / monitor": 2,
-        "Consider intervention": 2
+        "Expert verification": 48,
+        "No spray / monitor": 17,
+        "Consider intervention": 15
       }
     },
     "grouped_field_seedlings_test": {
       "n": 64,
       "abstain_or_reject_rate": [
-        0.2656,
-        0.173,
-        0.3848
+        0.0469,
+        0.0161,
+        0.129
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.0,
@@ -7517,10 +7525,9 @@
         "non_target_crop": 1
       },
       "reason_breakdown": {
-        "accepted_Tomato___healthy": 47,
-        "rel_gate_Tomato___healthy": 14,
+        "accepted_Tomato___healthy": 61,
         "rel_gate_Tomato___Tomato_mosaic_virus": 1,
-        "sink_gate_Tomato___healthy": 2
+        "rel_gate_Tomato___healthy": 2
       },
       "raw_exact_acc": [
         0.9844,
@@ -7528,25 +7535,25 @@
         0.9972
       ],
       "gated_exact_acc": [
-        0.7344,
-        0.6152,
-        0.827
+        0.9531,
+        0.871,
+        0.9839
       ],
       "raw_top_predictions": {
         "Tomato___healthy": 63,
         "Tomato___Tomato_mosaic_virus": 1
       },
       "gated_accepted_predictions": {
-        "Tomato___healthy": 47
+        "Tomato___healthy": 61
       },
       "energy_quantiles_p10_p50_p90": [
-        -8.228,
-        -7.005,
-        -4.847
+        -8.12,
+        -6.856,
+        -4.593
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.006,
-        0.037
+        0.0,
+        0.011
       ],
       "samples": [
         {
@@ -7562,9 +7569,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9855,
-          "ood_energy": -8.67,
-          "norm_entropy": 0.033,
+          "raw_prob": 0.9989,
+          "ood_energy": -8.527,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7581,11 +7588,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9679,
-          "ood_energy": -6.091,
-          "norm_entropy": 0.078,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9985,
+          "ood_energy": -5.954,
+          "norm_entropy": 0.005,
+          "abstained": false,
+          "accepted_pred": "Tomato___healthy"
         },
         {
           "file": "img22.jpeg",
@@ -7600,9 +7607,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9948,
-          "ood_energy": -8.137,
-          "norm_entropy": 0.016,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.007,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7619,9 +7626,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9785,
-          "ood_energy": -8.107,
-          "norm_entropy": 0.047,
+          "raw_prob": 0.9984,
+          "ood_energy": -7.966,
+          "norm_entropy": 0.005,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7638,9 +7645,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9626,
-          "ood_energy": -7.498,
-          "norm_entropy": 0.073,
+          "raw_prob": 0.995,
+          "ood_energy": -7.346,
+          "norm_entropy": 0.013,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7657,9 +7664,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9818,
-          "ood_energy": -8.011,
-          "norm_entropy": 0.042,
+          "raw_prob": 0.9987,
+          "ood_energy": -7.886,
+          "norm_entropy": 0.004,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7676,9 +7683,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.987,
-          "ood_energy": -8.37,
-          "norm_entropy": 0.029,
+          "raw_prob": 0.9989,
+          "ood_energy": -8.213,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7695,9 +7702,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9114,
-          "ood_energy": -6.849,
-          "norm_entropy": 0.13,
+          "raw_prob": 0.9717,
+          "ood_energy": -6.618,
+          "norm_entropy": 0.049,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7714,9 +7721,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.945,
-          "ood_energy": -7.393,
-          "norm_entropy": 0.102,
+          "raw_prob": 0.992,
+          "ood_energy": -7.206,
+          "norm_entropy": 0.02,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7733,9 +7740,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9842,
-          "ood_energy": -7.99,
-          "norm_entropy": 0.036,
+          "raw_prob": 0.9989,
+          "ood_energy": -7.87,
+          "norm_entropy": 0.004,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7752,9 +7759,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9839,
-          "ood_energy": -7.613,
-          "norm_entropy": 0.04,
+          "raw_prob": 0.9991,
+          "ood_energy": -7.514,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7771,9 +7778,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9984,
-          "ood_energy": -8.988,
-          "norm_entropy": 0.006,
+          "raw_prob": 1.0,
+          "ood_energy": -8.826,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7790,9 +7797,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9837,
-          "ood_energy": -7.413,
-          "norm_entropy": 0.04,
+          "raw_prob": 0.9989,
+          "ood_energy": -7.246,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7809,9 +7816,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9908,
-          "ood_energy": -8.063,
-          "norm_entropy": 0.024,
+          "raw_prob": 0.9996,
+          "ood_energy": -7.972,
+          "norm_entropy": 0.001,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7828,9 +7835,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9952,
-          "ood_energy": -8.926,
-          "norm_entropy": 0.014,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.805,
+          "norm_entropy": 0.001,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7847,9 +7854,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8875,
-          "ood_energy": -6.313,
-          "norm_entropy": 0.178,
+          "raw_prob": 0.969,
+          "ood_energy": -6.068,
+          "norm_entropy": 0.057,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7866,9 +7873,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.976,
-          "ood_energy": -8.017,
-          "norm_entropy": 0.049,
+          "raw_prob": 0.997,
+          "ood_energy": -7.864,
+          "norm_entropy": 0.008,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7885,9 +7892,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9924,
-          "ood_energy": -8.823,
-          "norm_entropy": 0.019,
+          "raw_prob": 0.9996,
+          "ood_energy": -8.702,
+          "norm_entropy": 0.001,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7904,9 +7911,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9713,
-          "ood_energy": -7.597,
-          "norm_entropy": 0.059,
+          "raw_prob": 0.9968,
+          "ood_energy": -7.47,
+          "norm_entropy": 0.009,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -7923,9 +7930,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9922,
-          "ood_energy": -8.169,
-          "norm_entropy": 0.022,
+          "raw_prob": 0.9998,
+          "ood_energy": -8.06,
+          "norm_entropy": 0.001,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         }
@@ -7941,9 +7948,9 @@
         0.9972
       ],
       "healthy_or_false_tomato_rate": [
-        0.7344,
-        0.6152,
-        0.827
+        0.9531,
+        0.871,
+        0.9839
       ],
       "pump_on_count": 0,
       "pump_on_rate": [
@@ -7952,16 +7959,16 @@
         0.0566
       ],
       "actions": {
-        "No spray / monitor": 47,
-        "Expert verification": 17
+        "No spray / monitor": 61,
+        "Expert verification": 3
       }
     },
     "pv_locked_test_full_2224": {
       "n": 2224,
       "abstain_or_reject_rate": [
-        0.0589,
-        0.0499,
-        0.0695
+        0.0288,
+        0.0226,
+        0.0366
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.0,
@@ -7980,46 +7987,44 @@
         "rel_gate_Grape___Esca_(Black_Measles)": 1,
         "accepted_Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 106,
         "sink_gate_Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 2,
-        "accepted_Grape___healthy": 38,
-        "sink_gate_Grape___healthy": 4,
-        "rel_gate_Tomato___Bacterial_spot": 7,
-        "accepted_Tomato___Bacterial_spot": 190,
-        "sink_gate_Tomato___Bacterial_spot": 19,
-        "accepted_Tomato___Early_blight": 70,
+        "accepted_Grape___healthy": 39,
+        "sink_gate_Grape___healthy": 3,
+        "accepted_Tomato___Bacterial_spot": 206,
+        "sink_gate_Tomato___Bacterial_spot": 8,
+        "rel_gate_Tomato___Bacterial_spot": 2,
+        "accepted_Tomato___Early_blight": 84,
         "sink_gate_Tomato___Early_blight": 7,
-        "rel_gate_Tomato___Early_blight": 13,
-        "rel_gate_Tomato___Late_blight": 7,
-        "rel_gate_Tomato___Target_Spot": 5,
-        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 3,
-        "sink_gate_Tomato___Late_blight": 18,
-        "accepted_Tomato___Late_blight": 168,
+        "rel_gate_Tomato___Late_blight": 4,
+        "accepted_Tomato___Target_Spot": 140,
+        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2,
+        "accepted_Tomato___Late_blight": 180,
+        "sink_gate_Tomato___Late_blight": 8,
         "rel_gate_Tomato___healthy": 2,
         "sink_gate_Tomato___Target_Spot": 4,
         "accepted_Tomato___Leaf_Mold": 94,
         "rel_gate_Tomato___Leaf_Mold": 4,
-        "accepted_Tomato___Septoria_leaf_spot": 164,
-        "rel_gate_Tomato___Septoria_leaf_spot": 6,
-        "sink_gate_Tomato___Septoria_leaf_spot": 8,
-        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 152,
-        "rel_gate_Tomato___Spider_mites Two-spotted_spider_mite": 10,
-        "sink_gate_Tomato___Spider_mites Two-spotted_spider_mite": 3,
-        "accepted_Tomato___Target_Spot": 136,
-        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 527,
-        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 3,
-        "accepted_Tomato___Tomato_mosaic_virus": 36,
-        "rel_gate_Tomato___Tomato_mosaic_virus": 1,
-        "accepted_Tomato___healthy": 153,
-        "sink_gate_Tomato___healthy": 4
+        "accepted_Tomato___Septoria_leaf_spot": 171,
+        "sink_gate_Tomato___Septoria_leaf_spot": 5,
+        "rel_gate_Tomato___Septoria_leaf_spot": 2,
+        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 161,
+        "rel_gate_Tomato___Spider_mites Two-spotted_spider_mite": 2,
+        "sink_gate_Tomato___Spider_mites Two-spotted_spider_mite": 2,
+        "rel_gate_Tomato___Target_Spot": 1,
+        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 529,
+        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2,
+        "accepted_Tomato___Tomato_mosaic_virus": 37,
+        "accepted_Tomato___healthy": 154,
+        "sink_gate_Tomato___healthy": 3
       },
       "raw_exact_acc": [
-        0.9933,
-        0.9889,
-        0.9959
+        0.9928,
+        0.9883,
+        0.9956
       ],
       "gated_exact_acc": [
-        0.9411,
-        0.9305,
-        0.9501
+        0.9685,
+        0.9604,
+        0.975
       ],
       "raw_top_predictions": {
         "Grape___Black_rot": 120,
@@ -8027,8 +8032,8 @@
         "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 108,
         "Grape___healthy": 42,
         "Tomato___Bacterial_spot": 216,
-        "Tomato___Early_blight": 90,
-        "Tomato___Late_blight": 193,
+        "Tomato___Early_blight": 91,
+        "Tomato___Late_blight": 192,
         "Tomato___Target_Spot": 145,
         "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 533,
         "Tomato___healthy": 159,
@@ -8041,26 +8046,26 @@
         "Grape___Black_rot": 120,
         "Grape___Esca_(Black_Measles)": 139,
         "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 106,
-        "Grape___healthy": 38,
-        "Tomato___Bacterial_spot": 190,
-        "Tomato___Early_blight": 70,
-        "Tomato___Late_blight": 168,
+        "Grape___healthy": 39,
+        "Tomato___Bacterial_spot": 206,
+        "Tomato___Early_blight": 84,
+        "Tomato___Target_Spot": 140,
+        "Tomato___Late_blight": 180,
         "Tomato___Leaf_Mold": 94,
-        "Tomato___Septoria_leaf_spot": 164,
-        "Tomato___Spider_mites Two-spotted_spider_mite": 152,
-        "Tomato___Target_Spot": 136,
-        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 527,
-        "Tomato___Tomato_mosaic_virus": 36,
-        "Tomato___healthy": 153
+        "Tomato___Septoria_leaf_spot": 171,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 161,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 529,
+        "Tomato___Tomato_mosaic_virus": 37,
+        "Tomato___healthy": 154
       },
       "energy_quantiles_p10_p50_p90": [
-        -11.966,
-        -9.769,
-        -7.547
+        -11.918,
+        -9.73,
+        -7.488
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.002,
-        0.049
+        0.0,
+        0.009
       ],
       "samples": [
         {
@@ -8076,9 +8081,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9979,
-          "ood_energy": -9.21,
-          "norm_entropy": 0.007,
+          "raw_prob": 1.0,
+          "ood_energy": -9.146,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8095,9 +8100,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9965,
-          "ood_energy": -9.935,
-          "norm_entropy": 0.01,
+          "raw_prob": 0.9999,
+          "ood_energy": -9.877,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8114,9 +8119,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9415,
-          "ood_energy": -8.416,
-          "norm_entropy": 0.091,
+          "raw_prob": 0.9885,
+          "ood_energy": -8.294,
+          "norm_entropy": 0.024,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8133,9 +8138,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9964,
-          "ood_energy": -9.414,
-          "norm_entropy": 0.011,
+          "raw_prob": 0.9999,
+          "ood_energy": -9.344,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8152,9 +8157,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9988,
-          "ood_energy": -10.598,
-          "norm_entropy": 0.004,
+          "raw_prob": 1.0,
+          "ood_energy": -10.529,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8171,9 +8176,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9996,
-          "ood_energy": -10.401,
-          "norm_entropy": 0.002,
+          "raw_prob": 1.0,
+          "ood_energy": -10.327,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8190,9 +8195,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9358,
-          "ood_energy": -6.608,
-          "norm_entropy": 0.117,
+          "raw_prob": 0.9919,
+          "ood_energy": -6.489,
+          "norm_entropy": 0.02,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8209,9 +8214,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9996,
-          "ood_energy": -10.953,
-          "norm_entropy": 0.002,
+          "raw_prob": 1.0,
+          "ood_energy": -10.879,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8228,9 +8233,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9996,
-          "ood_energy": -10.436,
-          "norm_entropy": 0.002,
+          "raw_prob": 1.0,
+          "ood_energy": -10.368,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8247,9 +8252,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9658,
-          "ood_energy": -7.896,
-          "norm_entropy": 0.066,
+          "raw_prob": 0.9962,
+          "ood_energy": -7.804,
+          "norm_entropy": 0.01,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8266,9 +8271,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9949,
-          "ood_energy": -8.764,
-          "norm_entropy": 0.015,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.703,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8285,9 +8290,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9749,
-          "ood_energy": -8.67,
-          "norm_entropy": 0.05,
+          "raw_prob": 0.9977,
+          "ood_energy": -8.592,
+          "norm_entropy": 0.006,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8304,9 +8309,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.997,
-          "ood_energy": -9.259,
-          "norm_entropy": 0.009,
+          "raw_prob": 1.0,
+          "ood_energy": -9.188,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8323,9 +8328,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9988,
-          "ood_energy": -9.91,
-          "norm_entropy": 0.004,
+          "raw_prob": 1.0,
+          "ood_energy": -9.839,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8342,9 +8347,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.999,
-          "ood_energy": -11.014,
-          "norm_entropy": 0.003,
+          "raw_prob": 1.0,
+          "ood_energy": -10.94,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8361,9 +8366,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9992,
-          "ood_energy": -10.596,
-          "norm_entropy": 0.003,
+          "raw_prob": 1.0,
+          "ood_energy": -10.53,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8380,9 +8385,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.996,
-          "ood_energy": -8.688,
-          "norm_entropy": 0.012,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.62,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8399,9 +8404,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9961,
-          "ood_energy": -8.35,
-          "norm_entropy": 0.012,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.276,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8418,9 +8423,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.982,
-          "ood_energy": -8.364,
-          "norm_entropy": 0.041,
+          "raw_prob": 0.999,
+          "ood_energy": -8.283,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -8437,9 +8442,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.8654,
-          "ood_energy": -7.614,
-          "norm_entropy": 0.176,
+          "raw_prob": 0.9594,
+          "ood_energy": -7.431,
+          "norm_entropy": 0.068,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         }
@@ -8460,9 +8465,9 @@
         1.0
       ],
       "healthy_or_false_tomato_rate": [
-        0.955,
-        0.9167,
-        0.9761
+        0.965,
+        0.9295,
+        0.9829
       ],
       "diseased_n": 2024,
       "diseased_raw_nonhealthy_recall": [
@@ -8471,9 +8476,9 @@
         0.9999
       ],
       "diseased_non_abstain_disease_recall": [
-        0.9397,
-        0.9285,
-        0.9493
+        0.9718,
+        0.9637,
+        0.9782
       ],
       "diseased_raw_missed_as_healthy_rate": [
         0.0005,
@@ -8491,9 +8496,9 @@
     "plantdoc_full_879": {
       "n": 879,
       "abstain_or_reject_rate": [
-        0.8714,
-        0.8477,
-        0.892
+        0.5973,
+        0.5645,
+        0.6292
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.0,
@@ -8508,86 +8513,92 @@
         "bare_soil": 1
       },
       "reason_breakdown": {
-        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 80,
-        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 85,
-        "sink_gate_Tomato___healthy": 45,
-        "sink_gate_Grape___healthy": 41,
-        "accepted_Tomato___Late_blight": 36,
-        "rel_gate_Grape___Black_rot": 13,
-        "sink_gate_Tomato___Late_blight": 74,
+        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 70,
+        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 20,
+        "sink_gate_Tomato___healthy": 40,
+        "sink_gate_Grape___healthy": 37,
+        "accepted_Tomato___Late_blight": 78,
+        "rel_gate_Grape___Black_rot": 9,
+        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 122,
+        "sink_gate_Tomato___Late_blight": 58,
+        "accepted_Grape___healthy": 8,
         "sink_gate_Tomato___Tomato_mosaic_virus": 4,
-        "accepted_Grape___healthy": 4,
-        "sink_gate_Grape___Black_rot": 41,
-        "rel_gate_Tomato___Late_blight": 41,
-        "rel_gate_Grape___Esca_(Black_Measles)": 17,
+        "sink_gate_Grape___Black_rot": 36,
+        "rel_gate_Grape___Esca_(Black_Measles)": 13,
         "rel_gate_Grape___healthy": 1,
-        "sink_gate_Tomato___Septoria_leaf_spot": 90,
+        "sink_gate_Tomato___Septoria_leaf_spot": 78,
         "sink_gate_Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 2,
-        "accepted_Tomato___healthy": 8,
-        "sink_gate_Grape___Esca_(Black_Measles)": 16,
-        "accepted_Grape___Black_rot": 7,
-        "rel_gate_Tomato___Septoria_leaf_spot": 38,
-        "sink_gate_Tomato___Bacterial_spot": 26,
-        "rel_gate_Tomato___healthy": 14,
-        "accepted_Tomato___Septoria_leaf_spot": 4,
-        "sink_gate_Tomato___Early_blight": 30,
-        "rel_gate_Tomato___Early_blight": 59,
-        "rel_gate_Tomato___Bacterial_spot": 10,
-        "accepted_Tomato___Early_blight": 9,
+        "accepted_Tomato___healthy": 16,
+        "sink_gate_Grape___Esca_(Black_Measles)": 14,
+        "sink_gate_Tomato___Bacterial_spot": 23,
+        "accepted_Grape___Black_rot": 16,
+        "rel_gate_Tomato___Septoria_leaf_spot": 19,
+        "accepted_Grape___Esca_(Black_Measles)": 5,
+        "accepted_Tomato___Septoria_leaf_spot": 36,
+        "sink_gate_Tomato___Early_blight": 22,
+        "rel_gate_Tomato___Early_blight": 24,
+        "accepted_Tomato___Early_blight": 52,
+        "rel_gate_Tomato___Late_blight": 13,
+        "rel_gate_Tomato___Bacterial_spot": 6,
         "rel_gate_Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 2,
-        "sink_gate_Tomato___Leaf_Mold": 15,
-        "rel_gate_Tomato___Spider_mites Two-spotted_spider_mite": 1,
-        "rel_gate_Tomato___Leaf_Mold": 15,
-        "sink_gate_Tomato___Target_Spot": 4,
-        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 44,
-        "accepted_Grape___Esca_(Black_Measles)": 1,
+        "sink_gate_Tomato___Leaf_Mold": 11,
+        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 1,
+        "rel_gate_Tomato___Leaf_Mold": 8,
+        "rel_gate_Tomato___healthy": 7,
+        "sink_gate_Tomato___Target_Spot": 5,
+        "accepted_Tomato___Bacterial_spot": 10,
+        "rel_gate_Tomato___Target_Spot": 1,
+        "accepted_Tomato___Leaf_Mold": 10,
         "rel_gate_Tomato___Tomato_mosaic_virus": 1,
         "sink_gate_Tomato___Spider_mites Two-spotted_spider_mite": 1
       },
       "raw_exact_acc": [
-        0.3561,
-        0.3251,
-        0.3883
+        0.3538,
+        0.3229,
+        0.386
       ],
       "gated_exact_acc": [
-        0.0808,
-        0.0645,
-        0.1007
+        0.1786,
+        0.1547,
+        0.2053
       ],
       "raw_top_predictions": {
-        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 209,
-        "Tomato___healthy": 67,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 212,
+        "Tomato___healthy": 63,
         "Grape___healthy": 46,
-        "Tomato___Late_blight": 151,
+        "Tomato___Late_blight": 149,
         "Grape___Black_rot": 61,
         "Tomato___Tomato_mosaic_virus": 5,
-        "Grape___Esca_(Black_Measles)": 34,
-        "Tomato___Septoria_leaf_spot": 132,
+        "Grape___Esca_(Black_Measles)": 32,
+        "Tomato___Septoria_leaf_spot": 133,
         "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 4,
-        "Tomato___Bacterial_spot": 36,
+        "Tomato___Bacterial_spot": 39,
         "Tomato___Early_blight": 98,
-        "Tomato___Leaf_Mold": 30,
+        "Tomato___Leaf_Mold": 29,
         "Tomato___Spider_mites Two-spotted_spider_mite": 2,
-        "Tomato___Target_Spot": 4
+        "Tomato___Target_Spot": 6
       },
       "gated_accepted_predictions": {
-        "Tomato___Late_blight": 36,
-        "Grape___healthy": 4,
-        "Tomato___healthy": 8,
-        "Grape___Black_rot": 7,
-        "Tomato___Septoria_leaf_spot": 4,
-        "Tomato___Early_blight": 9,
-        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 44,
-        "Grape___Esca_(Black_Measles)": 1
+        "Tomato___Late_blight": 78,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 122,
+        "Grape___healthy": 8,
+        "Tomato___healthy": 16,
+        "Grape___Black_rot": 16,
+        "Grape___Esca_(Black_Measles)": 5,
+        "Tomato___Septoria_leaf_spot": 36,
+        "Tomato___Early_blight": 52,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 1,
+        "Tomato___Bacterial_spot": 10,
+        "Tomato___Leaf_Mold": 10
       },
       "energy_quantiles_p10_p50_p90": [
-        -6.974,
-        -4.914,
-        -3.784
+        -6.936,
+        -4.585,
+        -3.212
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.173,
-        0.751
+        0.12,
+        0.929
       ],
       "samples": [
         {
@@ -8603,9 +8614,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.4203,
-          "ood_energy": -3.611,
-          "norm_entropy": 0.651,
+          "raw_prob": 0.6267,
+          "ood_energy": -3.061,
+          "norm_entropy": 0.429,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8622,9 +8633,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.5096,
-          "ood_energy": -3.883,
-          "norm_entropy": 0.64,
+          "raw_prob": 0.7993,
+          "ood_energy": -3.398,
+          "norm_entropy": 0.328,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8641,9 +8652,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.7706,
-          "ood_energy": -5.132,
-          "norm_entropy": 0.288,
+          "raw_prob": 0.9069,
+          "ood_energy": -4.868,
+          "norm_entropy": 0.128,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8660,9 +8671,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.5266,
-          "ood_energy": -5.741,
-          "norm_entropy": 0.327,
+          "raw_prob": 0.5999,
+          "ood_energy": -5.42,
+          "norm_entropy": 0.262,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8679,9 +8690,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.9416,
-          "ood_energy": -6.343,
-          "norm_entropy": 0.121,
+          "raw_prob": 0.9954,
+          "ood_energy": -6.266,
+          "norm_entropy": 0.013,
           "abstained": false,
           "accepted_pred": "Tomato___Late_blight"
         },
@@ -8698,9 +8709,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.3605,
-          "ood_energy": -4.799,
-          "norm_entropy": 0.56,
+          "raw_prob": 0.4242,
+          "ood_energy": -4.27,
+          "norm_entropy": 0.471,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8717,9 +8728,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.3999,
-          "ood_energy": -4.777,
-          "norm_entropy": 0.569,
+          "raw_prob": 0.5492,
+          "ood_energy": -4.239,
+          "norm_entropy": 0.452,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8736,9 +8747,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.5267,
-          "ood_energy": -5.234,
-          "norm_entropy": 0.379,
+          "raw_prob": 0.6321,
+          "ood_energy": -4.883,
+          "norm_entropy": 0.271,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8755,11 +8766,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.8728,
-          "ood_energy": -5.16,
-          "norm_entropy": 0.217,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.981,
+          "ood_energy": -5.049,
+          "norm_entropy": 0.041,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "grape+leaves.JPG.jpg",
@@ -8774,9 +8785,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.6836,
-          "ood_energy": -4.774,
-          "norm_entropy": 0.387,
+          "raw_prob": 0.8502,
+          "ood_energy": -4.46,
+          "norm_entropy": 0.194,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8793,11 +8804,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.6095,
-          "ood_energy": -5.521,
-          "norm_entropy": 0.393,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.7909,
+          "ood_energy": -5.179,
+          "norm_entropy": 0.235,
+          "abstained": false,
+          "accepted_pred": "Grape___healthy"
         },
         {
           "file": "grape-leaf-19616502.jpg",
@@ -8812,9 +8823,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.961,
-          "ood_energy": -7.239,
-          "norm_entropy": 0.08,
+          "raw_prob": 0.9972,
+          "ood_energy": -7.207,
+          "norm_entropy": 0.008,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8831,9 +8842,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.307,
-          "ood_energy": -3.39,
-          "norm_entropy": 0.722,
+          "raw_prob": 0.4078,
+          "ood_energy": -2.725,
+          "norm_entropy": 0.579,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8850,9 +8861,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.7289,
-          "ood_energy": -5.945,
-          "norm_entropy": 0.323,
+          "raw_prob": 0.8933,
+          "ood_energy": -5.682,
+          "norm_entropy": 0.154,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8869,9 +8880,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_mosaic_virus",
-          "raw_prob": 0.1769,
-          "ood_energy": -3.365,
-          "norm_entropy": 0.813,
+          "raw_prob": 0.2257,
+          "ood_energy": -2.566,
+          "norm_entropy": 0.744,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8888,9 +8899,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.9853,
-          "ood_energy": -8.26,
-          "norm_entropy": 0.035,
+          "raw_prob": 0.9995,
+          "ood_energy": -8.264,
+          "norm_entropy": 0.002,
           "abstained": false,
           "accepted_pred": "Grape___healthy"
         },
@@ -8907,9 +8918,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.359,
-          "ood_energy": -3.685,
-          "norm_entropy": 0.741,
+          "raw_prob": 0.5584,
+          "ood_energy": -3.004,
+          "norm_entropy": 0.564,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8926,11 +8937,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.8165,
-          "ood_energy": -6.177,
-          "norm_entropy": 0.244,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9529,
+          "ood_energy": -6.019,
+          "norm_entropy": 0.081,
+          "abstained": false,
+          "accepted_pred": "Grape___healthy"
         },
         {
           "file": "grape-leaves-03-1103349.jpg",
@@ -8945,9 +8956,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.4479,
-          "ood_energy": -3.531,
-          "norm_entropy": 0.656,
+          "raw_prob": 0.6421,
+          "ood_energy": -2.888,
+          "norm_entropy": 0.447,
           "abstained": true,
           "accepted_pred": null
         },
@@ -8964,9 +8975,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.517,
-          "ood_energy": -4.129,
-          "norm_entropy": 0.549,
+          "raw_prob": 0.7163,
+          "ood_energy": -3.649,
+          "norm_entropy": 0.321,
           "abstained": true,
           "accepted_pred": null
         }
@@ -8982,47 +8993,47 @@
         0.0281
       ],
       "healthy_raw_recall": [
-        0.5379,
-        0.453,
-        0.6207
+        0.5303,
+        0.4455,
+        0.6134
       ],
       "healthy_or_false_tomato_rate": [
-        0.053,
-        0.0259,
-        0.1054
+        0.1136,
+        0.0701,
+        0.179
       ],
       "diseased_n": 747,
       "diseased_raw_nonhealthy_recall": [
-        0.9438,
-        0.9249,
-        0.9581
+        0.9478,
+        0.9294,
+        0.9616
       ],
       "diseased_non_abstain_disease_recall": [
-        0.1299,
-        0.1076,
-        0.1559
+        0.4163,
+        0.3815,
+        0.452
       ],
       "diseased_raw_missed_as_healthy_rate": [
-        0.0562,
-        0.0419,
-        0.0751
+        0.0522,
+        0.0384,
+        0.0706
       ],
       "diseased_gated_missed_as_healthy_rate": [
-        0.0067,
-        0.0029,
-        0.0156
+        0.012,
+        0.0064,
+        0.0227
       ],
-      "diseased_raw_missed_healthy_count": 42,
-      "diseased_misclassified_healthy_count": 5
+      "diseased_raw_missed_healthy_count": 39,
+      "diseased_misclassified_healthy_count": 9
     }
   },
   "Config_D_full_debiased_Adapter_Plus_CropGate": {
     "onion_15_ood": {
       "n": 15,
       "abstain_or_reject_rate": [
-        0.9333,
-        0.7018,
-        0.9881
+        0.8,
+        0.5481,
+        0.9295
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.5333,
@@ -9036,11 +9047,10 @@
       },
       "reason_breakdown": {
         "crop_gate_unrecognized": 5,
-        "sink_gate_Tomato___healthy": 4,
+        "sink_gate_Tomato___healthy": 3,
         "crop_gate_non_target_crop": 3,
-        "sink_gate_Tomato___Septoria_leaf_spot": 1,
-        "rel_gate_Tomato___healthy": 1,
-        "accepted_Tomato___healthy": 1
+        "rel_gate_Tomato___Septoria_leaf_spot": 1,
+        "accepted_Tomato___healthy": 3
       },
       "raw_exact_acc": [
         0.0,
@@ -9058,16 +9068,16 @@
         "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1
       },
       "gated_accepted_predictions": {
-        "Tomato___healthy": 1
+        "Tomato___healthy": 3
       },
       "energy_quantiles_p10_p50_p90": [
-        -6.095,
-        -4.714,
-        -4.132
+        -5.946,
+        -4.279,
+        -3.639
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.351,
-        0.577
+        0.449,
+        0.774
       ],
       "samples": [
         {
@@ -9083,9 +9093,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9545,
-          "ood_energy": -5.956,
-          "norm_entropy": 0.097,
+          "raw_prob": 0.9953,
+          "ood_energy": -5.783,
+          "norm_entropy": 0.012,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9102,9 +9112,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8153,
-          "ood_energy": -4.714,
-          "norm_entropy": 0.311,
+          "raw_prob": 0.9628,
+          "ood_energy": -4.438,
+          "norm_entropy": 0.081,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9121,9 +9131,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.7624,
-          "ood_energy": -4.475,
-          "norm_entropy": 0.38,
+          "raw_prob": 0.9442,
+          "ood_energy": -4.165,
+          "norm_entropy": 0.115,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9140,9 +9150,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.7154,
-          "ood_energy": -4.228,
-          "norm_entropy": 0.42,
+          "raw_prob": 0.9077,
+          "ood_energy": -3.846,
+          "norm_entropy": 0.164,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9159,9 +9169,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Septoria_leaf_spot",
-          "raw_prob": 0.3964,
-          "ood_energy": -4.458,
-          "norm_entropy": 0.554,
+          "raw_prob": 0.5172,
+          "ood_energy": -3.953,
+          "norm_entropy": 0.378,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9178,9 +9188,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.7252,
-          "ood_energy": -4.372,
-          "norm_entropy": 0.398,
+          "raw_prob": 0.9259,
+          "ood_energy": -4.125,
+          "norm_entropy": 0.132,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9197,9 +9207,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5184,
-          "ood_energy": -3.741,
-          "norm_entropy": 0.598,
+          "raw_prob": 0.716,
+          "ood_energy": -3.205,
+          "norm_entropy": 0.353,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9216,9 +9226,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.4608,
-          "ood_energy": -4.069,
-          "norm_entropy": 0.61,
+          "raw_prob": 0.6288,
+          "ood_energy": -3.502,
+          "norm_entropy": 0.42,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9235,9 +9245,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5102,
-          "ood_energy": -4.725,
-          "norm_entropy": 0.485,
+          "raw_prob": 0.6234,
+          "ood_energy": -4.279,
+          "norm_entropy": 0.333,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9254,11 +9264,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8135,
-          "ood_energy": -5.979,
-          "norm_entropy": 0.222,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9154,
+          "ood_energy": -5.746,
+          "norm_entropy": 0.113,
+          "abstained": false,
+          "accepted_pred": "Tomato___healthy"
         },
         {
           "file": "onion_11.jpg",
@@ -9273,9 +9283,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9055,
-          "ood_energy": -5.224,
-          "norm_entropy": 0.18,
+          "raw_prob": 0.9869,
+          "ood_energy": -5.006,
+          "norm_entropy": 0.032,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9292,11 +9302,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9256,
-          "ood_energy": -5.798,
-          "norm_entropy": 0.15,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9924,
+          "ood_energy": -5.633,
+          "norm_entropy": 0.021,
+          "abstained": false,
+          "accepted_pred": "Tomato___healthy"
         },
         {
           "file": "onion_13.jpg",
@@ -9311,9 +9321,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9746,
-          "ood_energy": -6.8,
-          "norm_entropy": 0.059,
+          "raw_prob": 0.9984,
+          "ood_energy": -6.663,
+          "norm_entropy": 0.005,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -9330,9 +9340,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5379,
-          "ood_energy": -4.482,
-          "norm_entropy": 0.551,
+          "raw_prob": 0.737,
+          "ood_energy": -3.978,
+          "norm_entropy": 0.345,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9349,22 +9359,22 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9412,
-          "ood_energy": -6.173,
-          "norm_entropy": 0.112,
+          "raw_prob": 0.9927,
+          "ood_energy": -6.055,
+          "norm_entropy": 0.018,
           "abstained": true,
           "accepted_pred": null
         }
       ],
       "false_tomato_accepted_rate": [
-        0.0667,
-        0.0119,
-        0.2982
+        0.2,
+        0.0705,
+        0.4519
       ],
       "healthy_or_false_tomato_rate": [
-        0.0667,
-        0.0119,
-        0.2982
+        0.2,
+        0.0705,
+        0.4519
       ],
       "pump_on_count": 0,
       "pump_on_rate": [
@@ -9373,8 +9383,9 @@
         0.2039
       ],
       "actions": {
-        "Expert verification": 14,
-        "No spray / monitor": 1
+        "Expert verification": 12,
+        "Delay and reassess": 1,
+        "No spray / monitor": 2
       }
     },
     "bare_soil_30": {
@@ -9420,13 +9431,13 @@
       },
       "gated_accepted_predictions": {},
       "energy_quantiles_p10_p50_p90": [
-        -4.841,
-        -3.331,
-        -2.671
+        -4.489,
+        -2.725,
+        -1.846
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.677,
-        0.944
+        0.892,
+        0.997
       ],
       "samples": [
         {
@@ -9442,9 +9453,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.2858,
-          "ood_energy": -4.011,
-          "norm_entropy": 0.682,
+          "raw_prob": 0.3257,
+          "ood_energy": -3.341,
+          "norm_entropy": 0.604,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9461,9 +9472,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Target_Spot",
-          "raw_prob": 0.3138,
-          "ood_energy": -3.352,
-          "norm_entropy": 0.719,
+          "raw_prob": 0.4063,
+          "ood_energy": -2.709,
+          "norm_entropy": 0.533,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9480,9 +9491,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.88,
-          "ood_energy": -4.874,
-          "norm_entropy": 0.229,
+          "raw_prob": 0.9879,
+          "ood_energy": -4.774,
+          "norm_entropy": 0.033,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9499,9 +9510,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.6241,
-          "ood_energy": -4.837,
-          "norm_entropy": 0.421,
+          "raw_prob": 0.7618,
+          "ood_energy": -4.457,
+          "norm_entropy": 0.258,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9518,9 +9529,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.5237,
-          "ood_energy": -4.171,
-          "norm_entropy": 0.479,
+          "raw_prob": 0.6811,
+          "ood_energy": -3.811,
+          "norm_entropy": 0.298,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9537,9 +9548,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3893,
-          "ood_energy": -3.34,
-          "norm_entropy": 0.671,
+          "raw_prob": 0.5503,
+          "ood_energy": -2.74,
+          "norm_entropy": 0.497,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9556,9 +9567,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.2056,
-          "ood_energy": -2.794,
-          "norm_entropy": 0.875,
+          "raw_prob": 0.2987,
+          "ood_energy": -1.964,
+          "norm_entropy": 0.759,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9575,9 +9586,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5571,
-          "ood_energy": -4.617,
-          "norm_entropy": 0.506,
+          "raw_prob": 0.7373,
+          "ood_energy": -4.148,
+          "norm_entropy": 0.317,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9594,9 +9605,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.6807,
-          "ood_energy": -4.35,
-          "norm_entropy": 0.47,
+          "raw_prob": 0.8971,
+          "ood_energy": -3.936,
+          "norm_entropy": 0.191,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9613,9 +9624,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3332,
-          "ood_energy": -3.284,
-          "norm_entropy": 0.756,
+          "raw_prob": 0.5202,
+          "ood_energy": -2.669,
+          "norm_entropy": 0.537,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9632,9 +9643,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8877,
-          "ood_energy": -5.0,
-          "norm_entropy": 0.21,
+          "raw_prob": 0.9859,
+          "ood_energy": -4.871,
+          "norm_entropy": 0.035,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9651,9 +9662,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3219,
-          "ood_energy": -3.384,
-          "norm_entropy": 0.714,
+          "raw_prob": 0.4565,
+          "ood_energy": -2.762,
+          "norm_entropy": 0.534,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9670,9 +9681,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.4701,
-          "ood_energy": -4.099,
-          "norm_entropy": 0.598,
+          "raw_prob": 0.701,
+          "ood_energy": -3.644,
+          "norm_entropy": 0.368,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9689,9 +9700,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3613,
-          "ood_energy": -3.068,
-          "norm_entropy": 0.769,
+          "raw_prob": 0.594,
+          "ood_energy": -2.407,
+          "norm_entropy": 0.536,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9708,9 +9719,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3526,
-          "ood_energy": -3.302,
-          "norm_entropy": 0.757,
+          "raw_prob": 0.5408,
+          "ood_energy": -2.64,
+          "norm_entropy": 0.538,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9727,9 +9738,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8819,
-          "ood_energy": -4.338,
-          "norm_entropy": 0.241,
+          "raw_prob": 0.9909,
+          "ood_energy": -4.276,
+          "norm_entropy": 0.027,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9746,9 +9757,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.5291,
-          "ood_energy": -3.858,
-          "norm_entropy": 0.597,
+          "raw_prob": 0.7923,
+          "ood_energy": -3.402,
+          "norm_entropy": 0.315,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9765,9 +9776,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.4134,
-          "ood_energy": -3.563,
-          "norm_entropy": 0.686,
+          "raw_prob": 0.5794,
+          "ood_energy": -2.929,
+          "norm_entropy": 0.497,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9784,9 +9795,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.2999,
-          "ood_energy": -3.272,
-          "norm_entropy": 0.748,
+          "raw_prob": 0.393,
+          "ood_energy": -2.598,
+          "norm_entropy": 0.588,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9803,9 +9814,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.1527,
-          "ood_energy": -2.674,
-          "norm_entropy": 0.926,
+          "raw_prob": 0.2,
+          "ood_energy": -1.765,
+          "norm_entropy": 0.847,
           "abstained": true,
           "accepted_pred": null
         }
@@ -9864,13 +9875,13 @@
       },
       "gated_accepted_predictions": {},
       "energy_quantiles_p10_p50_p90": [
-        -7.397,
-        -6.247,
-        -4.269
+        -7.35,
+        -6.242,
+        -3.997
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.39,
-        0.674
+        0.343,
+        0.812
       ],
       "samples": [
         {
@@ -9886,9 +9897,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8548,
-          "ood_energy": -4.311,
-          "norm_entropy": 0.273,
+          "raw_prob": 0.9822,
+          "ood_energy": -4.143,
+          "norm_entropy": 0.045,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9905,9 +9916,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.6572,
-          "ood_energy": -4.226,
-          "norm_entropy": 0.457,
+          "raw_prob": 0.8548,
+          "ood_energy": -3.852,
+          "norm_entropy": 0.215,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9924,9 +9935,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9768,
-          "ood_energy": -6.436,
-          "norm_entropy": 0.055,
+          "raw_prob": 0.9988,
+          "ood_energy": -6.452,
+          "norm_entropy": 0.004,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9943,9 +9954,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9954,
-          "ood_energy": -7.982,
-          "norm_entropy": 0.014,
+          "raw_prob": 0.9999,
+          "ood_energy": -7.941,
+          "norm_entropy": 0.0,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9962,9 +9973,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9728,
-          "ood_energy": -6.057,
-          "norm_entropy": 0.067,
+          "raw_prob": 0.9988,
+          "ood_energy": -6.032,
+          "norm_entropy": 0.004,
           "abstained": true,
           "accepted_pred": null
         },
@@ -9981,9 +9992,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.984,
-          "ood_energy": -6.812,
-          "norm_entropy": 0.041,
+          "raw_prob": 0.9994,
+          "ood_energy": -6.759,
+          "norm_entropy": 0.002,
           "abstained": true,
           "accepted_pred": null
         }
@@ -10011,9 +10022,9 @@
     "composite_diseased_on_soil_80": {
       "n": 80,
       "abstain_or_reject_rate": [
-        0.95,
-        0.8784,
-        0.9804
+        0.675,
+        0.5664,
+        0.7676
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.3,
@@ -10026,23 +10037,25 @@
         "non_target_crop": 4
       },
       "reason_breakdown": {
-        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 7,
-        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 2,
-        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 14,
+        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5,
+        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 15,
+        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 4,
         "crop_gate_unrecognized": 20,
-        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2,
-        "rel_gate_Tomato___Septoria_leaf_spot": 2,
+        "accepted_Tomato___Septoria_leaf_spot": 2,
         "sink_gate_Tomato___healthy": 2,
-        "sink_gate_Tomato___Late_blight": 2,
-        "rel_gate_Tomato___Bacterial_spot": 6,
+        "sink_gate_Tomato___Late_blight": 1,
+        "accepted_Tomato___Bacterial_spot": 2,
         "crop_gate_non_target_crop": 4,
-        "rel_gate_Tomato___Late_blight": 4,
-        "rel_gate_Tomato___Leaf_Mold": 3,
-        "rel_gate_Tomato___Spider_mites Two-spotted_spider_mite": 2,
-        "sink_gate_Tomato___Bacterial_spot": 3,
+        "rel_gate_Tomato___Late_blight": 3,
+        "rel_gate_Tomato___Leaf_Mold": 2,
+        "rel_gate_Tomato___Bacterial_spot": 7,
+        "accepted_Tomato___Late_blight": 2,
+        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 3,
         "sink_gate_Tomato___Septoria_leaf_spot": 1,
-        "rel_gate_Tomato___Target_Spot": 2,
+        "sink_gate_Tomato___Bacterial_spot": 1,
+        "rel_gate_Tomato___Target_Spot": 1,
         "sink_gate_Tomato___Spider_mites Two-spotted_spider_mite": 2,
+        "accepted_Tomato___Target_Spot": 1,
         "rel_gate_Tomato___healthy": 2
       },
       "raw_exact_acc": [
@@ -10051,9 +10064,9 @@
         0.6774
       ],
       "gated_exact_acc": [
-        0.05,
-        0.0196,
-        0.1216
+        0.2625,
+        0.1786,
+        0.3682
       ],
       "raw_top_predictions": {
         "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 26,
@@ -10061,24 +10074,28 @@
         "Tomato___Septoria_leaf_spot": 6,
         "Tomato___healthy": 6,
         "Tomato___Late_blight": 8,
-        "Tomato___Bacterial_spot": 16,
+        "Tomato___Bacterial_spot": 17,
         "Tomato___Early_blight": 1,
         "Tomato___Target_Spot": 3,
-        "Tomato___Leaf_Mold": 4,
+        "Tomato___Leaf_Mold": 3,
         "Tomato___Tomato_mosaic_virus": 2
       },
       "gated_accepted_predictions": {
-        "Tomato___Spider_mites Two-spotted_spider_mite": 2,
-        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 15,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 4,
+        "Tomato___Septoria_leaf_spot": 2,
+        "Tomato___Bacterial_spot": 2,
+        "Tomato___Late_blight": 2,
+        "Tomato___Target_Spot": 1
       },
       "energy_quantiles_p10_p50_p90": [
-        -5.805,
-        -3.954,
-        -3.185
+        -5.672,
+        -3.56,
+        -2.589
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.13,
-        0.513
+        0.101,
+        0.659
       ],
       "samples": [
         {
@@ -10094,9 +10111,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.6373,
-          "ood_energy": -4.127,
-          "norm_entropy": 0.462,
+          "raw_prob": 0.8382,
+          "ood_energy": -3.825,
+          "norm_entropy": 0.209,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10113,11 +10130,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.729,
-          "ood_energy": -4.067,
-          "norm_entropy": 0.426,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.942,
+          "ood_energy": -3.825,
+          "norm_entropy": 0.118,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "comp_002_35cff873-5b93-4de6-9790-783f42cd6b5d___Com.G_SpM_FL 8779.jpg",
@@ -10132,9 +10149,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Spider_mites Two-spotted_spider_mite",
-          "raw_prob": 0.982,
-          "ood_energy": -7.346,
-          "norm_entropy": 0.044,
+          "raw_prob": 0.9992,
+          "ood_energy": -7.321,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___Spider_mites Two-spotted_spider_mite"
         },
@@ -10151,11 +10168,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.5865,
-          "ood_energy": -5.138,
-          "norm_entropy": 0.478,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.7818,
+          "ood_energy": -4.78,
+          "norm_entropy": 0.274,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "comp_004_ea9288b5-dfd9-408b-a691-fd53729e0b3b___UF.GRC_YLCV_Lab 01906.jpg",
@@ -10170,9 +10187,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.8902,
-          "ood_energy": -6.318,
-          "norm_entropy": 0.162,
+          "raw_prob": 0.9755,
+          "ood_energy": -6.244,
+          "norm_entropy": 0.046,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10189,9 +10206,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Spider_mites Two-spotted_spider_mite",
-          "raw_prob": 0.9803,
-          "ood_energy": -7.249,
-          "norm_entropy": 0.047,
+          "raw_prob": 0.9989,
+          "ood_energy": -7.197,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___Spider_mites Two-spotted_spider_mite"
         },
@@ -10208,9 +10225,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.9791,
-          "ood_energy": -6.774,
-          "norm_entropy": 0.052,
+          "raw_prob": 0.9991,
+          "ood_energy": -6.746,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
@@ -10227,11 +10244,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Septoria_leaf_spot",
-          "raw_prob": 0.7897,
-          "ood_energy": -5.126,
-          "norm_entropy": 0.289,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9348,
+          "ood_energy": -4.966,
+          "norm_entropy": 0.102,
+          "abstained": false,
+          "accepted_pred": "Tomato___Septoria_leaf_spot"
         },
         {
           "file": "comp_008_6d391c92-65ca-4c4b-bebe-074b4132e0df___UF.GRC_YLCV_Lab 08521.jpg",
@@ -10246,9 +10263,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.3546,
-          "ood_energy": -4.527,
-          "norm_entropy": 0.595,
+          "raw_prob": 0.4058,
+          "ood_energy": -3.963,
+          "norm_entropy": 0.482,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10265,9 +10282,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.2166,
-          "ood_energy": -3.006,
-          "norm_entropy": 0.84,
+          "raw_prob": 0.3112,
+          "ood_energy": -2.264,
+          "norm_entropy": 0.68,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10284,9 +10301,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.5967,
-          "ood_energy": -4.309,
-          "norm_entropy": 0.437,
+          "raw_prob": 0.7292,
+          "ood_energy": -3.952,
+          "norm_entropy": 0.257,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10303,9 +10320,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.4758,
-          "ood_energy": -3.186,
-          "norm_entropy": 0.721,
+          "raw_prob": 0.7722,
+          "ood_energy": -2.616,
+          "norm_entropy": 0.385,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10322,9 +10339,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.4628,
-          "ood_energy": -3.85,
-          "norm_entropy": 0.639,
+          "raw_prob": 0.7089,
+          "ood_energy": -3.355,
+          "norm_entropy": 0.383,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10341,11 +10358,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.6196,
-          "ood_energy": -3.853,
-          "norm_entropy": 0.534,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.8626,
+          "ood_energy": -3.447,
+          "norm_entropy": 0.23,
+          "abstained": false,
+          "accepted_pred": "Tomato___Bacterial_spot"
         },
         {
           "file": "comp_014_50dd04a3-18a8-4a34-bbba-5e6f851742f5___RS_Late.B 6141.jpg",
@@ -10360,9 +10377,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Early_blight",
-          "raw_prob": 0.2501,
-          "ood_energy": -3.258,
-          "norm_entropy": 0.793,
+          "raw_prob": 0.3384,
+          "ood_energy": -2.507,
+          "norm_entropy": 0.647,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10379,11 +10396,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.8139,
-          "ood_energy": -5.057,
-          "norm_entropy": 0.296,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9571,
+          "ood_energy": -4.879,
+          "norm_entropy": 0.08,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "comp_016_f2be0eb5-213e-44f1-b618-4d329e04b6a4___JR_Sept.L.S 8494.jpg",
@@ -10398,9 +10415,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Target_Spot",
-          "raw_prob": 0.5787,
-          "ood_energy": -3.775,
-          "norm_entropy": 0.566,
+          "raw_prob": 0.8248,
+          "ood_energy": -3.34,
+          "norm_entropy": 0.27,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10417,9 +10434,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.4561,
-          "ood_energy": -4.227,
-          "norm_entropy": 0.574,
+          "raw_prob": 0.6082,
+          "ood_energy": -3.723,
+          "norm_entropy": 0.403,
           "abstained": true,
           "accepted_pred": null
         },
@@ -10436,11 +10453,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Bacterial_spot",
-          "raw_prob": 0.7924,
-          "ood_energy": -4.398,
-          "norm_entropy": 0.35,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9584,
+          "ood_energy": -4.137,
+          "norm_entropy": 0.088,
+          "abstained": false,
+          "accepted_pred": "Tomato___Bacterial_spot"
         },
         {
           "file": "comp_019_496b9a29-4c37-40bc-b5a8-42cc372c89e1___YLCV_GCREC 2730.jpg",
@@ -10455,9 +10472,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Leaf_Mold",
-          "raw_prob": 0.3171,
-          "ood_energy": -3.1,
-          "norm_entropy": 0.816,
+          "raw_prob": 0.5053,
+          "ood_energy": -2.379,
+          "norm_entropy": 0.59,
           "abstained": true,
           "accepted_pred": null
         }
@@ -10474,9 +10491,9 @@
         0.9652
       ],
       "diseased_non_abstain_disease_recall": [
-        0.05,
-        0.0196,
-        0.1216
+        0.325,
+        0.2324,
+        0.4336
       ],
       "diseased_raw_missed_as_healthy_rate": [
         0.075,
@@ -10490,24 +10507,24 @@
       ],
       "diseased_raw_missed_healthy_count": 6,
       "diseased_misclassified_healthy_count": 0,
-      "pump_on_count": 2,
+      "pump_on_count": 14,
       "pump_on_rate": [
-        0.025,
-        0.0069,
-        0.0866
+        0.175,
+        0.1072,
+        0.2726
       ],
       "actions": {
-        "Expert verification": 76,
-        "No spray / monitor": 2,
-        "Consider intervention": 2
+        "Expert verification": 54,
+        "No spray / monitor": 12,
+        "Consider intervention": 14
       }
     },
     "grouped_field_seedlings_test": {
       "n": 64,
       "abstain_or_reject_rate": [
-        0.2656,
-        0.173,
-        0.3848
+        0.0781,
+        0.0338,
+        0.1702
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.0312,
@@ -10520,11 +10537,10 @@
         "non_target_crop": 1
       },
       "reason_breakdown": {
-        "accepted_Tomato___healthy": 47,
-        "rel_gate_Tomato___healthy": 12,
+        "accepted_Tomato___healthy": 59,
         "crop_gate_unrecognized": 1,
         "rel_gate_Tomato___Tomato_mosaic_virus": 1,
-        "sink_gate_Tomato___healthy": 2,
+        "rel_gate_Tomato___healthy": 2,
         "crop_gate_non_target_crop": 1
       },
       "raw_exact_acc": [
@@ -10533,25 +10549,25 @@
         0.9972
       ],
       "gated_exact_acc": [
-        0.7344,
-        0.6152,
-        0.827
+        0.9219,
+        0.8298,
+        0.9662
       ],
       "raw_top_predictions": {
         "Tomato___healthy": 63,
         "Tomato___Tomato_mosaic_virus": 1
       },
       "gated_accepted_predictions": {
-        "Tomato___healthy": 47
+        "Tomato___healthy": 59
       },
       "energy_quantiles_p10_p50_p90": [
-        -8.228,
-        -7.005,
-        -4.847
+        -8.12,
+        -6.856,
+        -4.593
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.006,
-        0.037
+        0.0,
+        0.011
       ],
       "samples": [
         {
@@ -10567,9 +10583,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9855,
-          "ood_energy": -8.67,
-          "norm_entropy": 0.033,
+          "raw_prob": 0.9989,
+          "ood_energy": -8.527,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10586,11 +10602,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9679,
-          "ood_energy": -6.091,
-          "norm_entropy": 0.078,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.9985,
+          "ood_energy": -5.954,
+          "norm_entropy": 0.005,
+          "abstained": false,
+          "accepted_pred": "Tomato___healthy"
         },
         {
           "file": "img22.jpeg",
@@ -10605,9 +10621,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9948,
-          "ood_energy": -8.137,
-          "norm_entropy": 0.016,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.007,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10624,9 +10640,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9785,
-          "ood_energy": -8.107,
-          "norm_entropy": 0.047,
+          "raw_prob": 0.9984,
+          "ood_energy": -7.966,
+          "norm_entropy": 0.005,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10643,9 +10659,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9626,
-          "ood_energy": -7.498,
-          "norm_entropy": 0.073,
+          "raw_prob": 0.995,
+          "ood_energy": -7.346,
+          "norm_entropy": 0.013,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10662,9 +10678,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9818,
-          "ood_energy": -8.011,
-          "norm_entropy": 0.042,
+          "raw_prob": 0.9987,
+          "ood_energy": -7.886,
+          "norm_entropy": 0.004,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10681,9 +10697,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.987,
-          "ood_energy": -8.37,
-          "norm_entropy": 0.029,
+          "raw_prob": 0.9989,
+          "ood_energy": -8.213,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10700,9 +10716,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9114,
-          "ood_energy": -6.849,
-          "norm_entropy": 0.13,
+          "raw_prob": 0.9717,
+          "ood_energy": -6.618,
+          "norm_entropy": 0.049,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10719,9 +10735,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.945,
-          "ood_energy": -7.393,
-          "norm_entropy": 0.102,
+          "raw_prob": 0.992,
+          "ood_energy": -7.206,
+          "norm_entropy": 0.02,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10738,9 +10754,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9842,
-          "ood_energy": -7.99,
-          "norm_entropy": 0.036,
+          "raw_prob": 0.9989,
+          "ood_energy": -7.87,
+          "norm_entropy": 0.004,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10757,9 +10773,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9839,
-          "ood_energy": -7.613,
-          "norm_entropy": 0.04,
+          "raw_prob": 0.9991,
+          "ood_energy": -7.514,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10776,9 +10792,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9984,
-          "ood_energy": -8.988,
-          "norm_entropy": 0.006,
+          "raw_prob": 1.0,
+          "ood_energy": -8.826,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10795,9 +10811,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9837,
-          "ood_energy": -7.413,
-          "norm_entropy": 0.04,
+          "raw_prob": 0.9989,
+          "ood_energy": -7.246,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10814,9 +10830,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9908,
-          "ood_energy": -8.063,
-          "norm_entropy": 0.024,
+          "raw_prob": 0.9996,
+          "ood_energy": -7.972,
+          "norm_entropy": 0.001,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10833,9 +10849,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9952,
-          "ood_energy": -8.926,
-          "norm_entropy": 0.014,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.805,
+          "norm_entropy": 0.001,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10852,9 +10868,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.8875,
-          "ood_energy": -6.313,
-          "norm_entropy": 0.178,
+          "raw_prob": 0.969,
+          "ood_energy": -6.068,
+          "norm_entropy": 0.057,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10871,9 +10887,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.976,
-          "ood_energy": -8.017,
-          "norm_entropy": 0.049,
+          "raw_prob": 0.997,
+          "ood_energy": -7.864,
+          "norm_entropy": 0.008,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10890,9 +10906,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9924,
-          "ood_energy": -8.823,
-          "norm_entropy": 0.019,
+          "raw_prob": 0.9996,
+          "ood_energy": -8.702,
+          "norm_entropy": 0.001,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10909,9 +10925,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9713,
-          "ood_energy": -7.597,
-          "norm_entropy": 0.059,
+          "raw_prob": 0.9968,
+          "ood_energy": -7.47,
+          "norm_entropy": 0.009,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         },
@@ -10928,9 +10944,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.9922,
-          "ood_energy": -8.169,
-          "norm_entropy": 0.022,
+          "raw_prob": 0.9998,
+          "ood_energy": -8.06,
+          "norm_entropy": 0.001,
           "abstained": false,
           "accepted_pred": "Tomato___healthy"
         }
@@ -10946,9 +10962,9 @@
         0.9972
       ],
       "healthy_or_false_tomato_rate": [
-        0.7344,
-        0.6152,
-        0.827
+        0.9219,
+        0.8298,
+        0.9662
       ],
       "pump_on_count": 0,
       "pump_on_rate": [
@@ -10957,16 +10973,16 @@
         0.0566
       ],
       "actions": {
-        "No spray / monitor": 47,
-        "Expert verification": 17
+        "No spray / monitor": 59,
+        "Expert verification": 5
       }
     },
     "pv_locked_test_full_2224": {
       "n": 2224,
       "abstain_or_reject_rate": [
-        0.0805,
-        0.0699,
-        0.0925
+        0.054,
+        0.0453,
+        0.0641
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.0409,
@@ -10985,47 +11001,42 @@
         "rel_gate_Grape___Esca_(Black_Measles)": 1,
         "accepted_Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 97,
         "crop_gate_unrecognized": 69,
-        "accepted_Grape___healthy": 37,
-        "sink_gate_Grape___healthy": 2,
+        "accepted_Grape___healthy": 38,
+        "sink_gate_Grape___healthy": 1,
         "crop_gate_non_target_crop": 22,
-        "rel_gate_Tomato___Bacterial_spot": 7,
-        "accepted_Tomato___Bacterial_spot": 184,
-        "sink_gate_Tomato___Bacterial_spot": 11,
-        "accepted_Tomato___Early_blight": 70,
-        "rel_gate_Tomato___Early_blight": 13,
-        "rel_gate_Tomato___Late_blight": 7,
-        "rel_gate_Tomato___Target_Spot": 5,
-        "sink_gate_Tomato___Early_blight": 2,
-        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 3,
-        "sink_gate_Tomato___Late_blight": 6,
-        "accepted_Tomato___Late_blight": 156,
+        "accepted_Tomato___Bacterial_spot": 196,
+        "rel_gate_Tomato___Bacterial_spot": 2,
+        "sink_gate_Tomato___Bacterial_spot": 4,
+        "accepted_Tomato___Early_blight": 84,
+        "rel_gate_Tomato___Late_blight": 4,
+        "accepted_Tomato___Target_Spot": 136,
+        "sink_gate_Tomato___Early_blight": 1,
+        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2,
+        "accepted_Tomato___Late_blight": 165,
         "rel_gate_Tomato___healthy": 2,
         "accepted_Tomato___Leaf_Mold": 94,
         "rel_gate_Tomato___Leaf_Mold": 4,
-        "accepted_Tomato___Septoria_leaf_spot": 157,
-        "rel_gate_Tomato___Septoria_leaf_spot": 6,
-        "sink_gate_Tomato___Septoria_leaf_spot": 3,
-        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 152,
-        "rel_gate_Tomato___Spider_mites Two-spotted_spider_mite": 10,
-        "sink_gate_Tomato___Spider_mites Two-spotted_spider_mite": 2,
+        "accepted_Tomato___Septoria_leaf_spot": 163,
+        "rel_gate_Tomato___Septoria_leaf_spot": 2,
+        "sink_gate_Tomato___Septoria_leaf_spot": 1,
+        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 161,
+        "rel_gate_Tomato___Spider_mites Two-spotted_spider_mite": 2,
+        "sink_gate_Tomato___Spider_mites Two-spotted_spider_mite": 1,
         "sink_gate_Tomato___Target_Spot": 1,
-        "accepted_Tomato___Target_Spot": 132,
-        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 523,
-        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1,
-        "accepted_Tomato___Tomato_mosaic_virus": 36,
-        "rel_gate_Tomato___Tomato_mosaic_virus": 1,
-        "accepted_Tomato___healthy": 148,
-        "sink_gate_Tomato___healthy": 1
+        "rel_gate_Tomato___Target_Spot": 1,
+        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 525,
+        "accepted_Tomato___Tomato_mosaic_virus": 37,
+        "accepted_Tomato___healthy": 149
       },
       "raw_exact_acc": [
-        0.9933,
-        0.9889,
-        0.9959
+        0.9928,
+        0.9883,
+        0.9956
       ],
       "gated_exact_acc": [
-        0.9195,
-        0.9075,
-        0.9301
+        0.9433,
+        0.933,
+        0.9522
       ],
       "raw_top_predictions": {
         "Grape___Black_rot": 120,
@@ -11033,8 +11044,8 @@
         "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 108,
         "Grape___healthy": 42,
         "Tomato___Bacterial_spot": 216,
-        "Tomato___Early_blight": 90,
-        "Tomato___Late_blight": 193,
+        "Tomato___Early_blight": 91,
+        "Tomato___Late_blight": 192,
         "Tomato___Target_Spot": 145,
         "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 533,
         "Tomato___healthy": 159,
@@ -11047,26 +11058,26 @@
         "Grape___Black_rot": 120,
         "Grape___Esca_(Black_Measles)": 139,
         "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 97,
-        "Grape___healthy": 37,
-        "Tomato___Bacterial_spot": 184,
-        "Tomato___Early_blight": 70,
-        "Tomato___Late_blight": 156,
+        "Grape___healthy": 38,
+        "Tomato___Bacterial_spot": 196,
+        "Tomato___Early_blight": 84,
+        "Tomato___Target_Spot": 136,
+        "Tomato___Late_blight": 165,
         "Tomato___Leaf_Mold": 94,
-        "Tomato___Septoria_leaf_spot": 157,
-        "Tomato___Spider_mites Two-spotted_spider_mite": 152,
-        "Tomato___Target_Spot": 132,
-        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 523,
-        "Tomato___Tomato_mosaic_virus": 36,
-        "Tomato___healthy": 148
+        "Tomato___Septoria_leaf_spot": 163,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 161,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 525,
+        "Tomato___Tomato_mosaic_virus": 37,
+        "Tomato___healthy": 149
       },
       "energy_quantiles_p10_p50_p90": [
-        -11.966,
-        -9.769,
-        -7.547
+        -11.918,
+        -9.73,
+        -7.488
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.002,
-        0.049
+        0.0,
+        0.009
       ],
       "samples": [
         {
@@ -11082,9 +11093,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9979,
-          "ood_energy": -9.21,
-          "norm_entropy": 0.007,
+          "raw_prob": 1.0,
+          "ood_energy": -9.146,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11101,9 +11112,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9965,
-          "ood_energy": -9.935,
-          "norm_entropy": 0.01,
+          "raw_prob": 0.9999,
+          "ood_energy": -9.877,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11120,9 +11131,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9415,
-          "ood_energy": -8.416,
-          "norm_entropy": 0.091,
+          "raw_prob": 0.9885,
+          "ood_energy": -8.294,
+          "norm_entropy": 0.024,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11139,9 +11150,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9964,
-          "ood_energy": -9.414,
-          "norm_entropy": 0.011,
+          "raw_prob": 0.9999,
+          "ood_energy": -9.344,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11158,9 +11169,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9988,
-          "ood_energy": -10.598,
-          "norm_entropy": 0.004,
+          "raw_prob": 1.0,
+          "ood_energy": -10.529,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11177,9 +11188,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9996,
-          "ood_energy": -10.401,
-          "norm_entropy": 0.002,
+          "raw_prob": 1.0,
+          "ood_energy": -10.327,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11196,9 +11207,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9358,
-          "ood_energy": -6.608,
-          "norm_entropy": 0.117,
+          "raw_prob": 0.9919,
+          "ood_energy": -6.489,
+          "norm_entropy": 0.02,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11215,9 +11226,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9996,
-          "ood_energy": -10.953,
-          "norm_entropy": 0.002,
+          "raw_prob": 1.0,
+          "ood_energy": -10.879,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11234,9 +11245,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9996,
-          "ood_energy": -10.436,
-          "norm_entropy": 0.002,
+          "raw_prob": 1.0,
+          "ood_energy": -10.368,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11253,9 +11264,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9658,
-          "ood_energy": -7.896,
-          "norm_entropy": 0.066,
+          "raw_prob": 0.9962,
+          "ood_energy": -7.804,
+          "norm_entropy": 0.01,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11272,9 +11283,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9949,
-          "ood_energy": -8.764,
-          "norm_entropy": 0.015,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.703,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11291,9 +11302,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9749,
-          "ood_energy": -8.67,
-          "norm_entropy": 0.05,
+          "raw_prob": 0.9977,
+          "ood_energy": -8.592,
+          "norm_entropy": 0.006,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11310,9 +11321,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.997,
-          "ood_energy": -9.259,
-          "norm_entropy": 0.009,
+          "raw_prob": 1.0,
+          "ood_energy": -9.188,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11329,9 +11340,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9988,
-          "ood_energy": -9.91,
-          "norm_entropy": 0.004,
+          "raw_prob": 1.0,
+          "ood_energy": -9.839,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11348,9 +11359,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.999,
-          "ood_energy": -11.014,
-          "norm_entropy": 0.003,
+          "raw_prob": 1.0,
+          "ood_energy": -10.94,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11367,9 +11378,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9992,
-          "ood_energy": -10.596,
-          "norm_entropy": 0.003,
+          "raw_prob": 1.0,
+          "ood_energy": -10.53,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11386,9 +11397,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.996,
-          "ood_energy": -8.688,
-          "norm_entropy": 0.012,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.62,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11405,9 +11416,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.9961,
-          "ood_energy": -8.35,
-          "norm_entropy": 0.012,
+          "raw_prob": 0.9999,
+          "ood_energy": -8.276,
+          "norm_entropy": 0.0,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11424,9 +11435,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.982,
-          "ood_energy": -8.364,
-          "norm_entropy": 0.041,
+          "raw_prob": 0.999,
+          "ood_energy": -8.283,
+          "norm_entropy": 0.003,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         },
@@ -11443,9 +11454,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.8654,
-          "ood_energy": -7.614,
-          "norm_entropy": 0.176,
+          "raw_prob": 0.9594,
+          "ood_energy": -7.431,
+          "norm_entropy": 0.068,
           "abstained": false,
           "accepted_pred": "Grape___Black_rot"
         }
@@ -11466,9 +11477,9 @@
         1.0
       ],
       "healthy_or_false_tomato_rate": [
-        0.925,
-        0.88,
-        0.954
+        0.935,
+        0.892,
+        0.9616
       ],
       "diseased_n": 2024,
       "diseased_raw_nonhealthy_recall": [
@@ -11477,9 +11488,9 @@
         0.9999
       ],
       "diseased_non_abstain_disease_recall": [
-        0.919,
-        0.9063,
-        0.9301
+        0.9471,
+        0.9365,
+        0.9561
       ],
       "diseased_raw_missed_as_healthy_rate": [
         0.0005,
@@ -11497,9 +11508,9 @@
     "plantdoc_full_879": {
       "n": 879,
       "abstain_or_reject_rate": [
-        0.8942,
-        0.8721,
-        0.9128
+        0.6883,
+        0.6569,
+        0.718
       ],
       "crop_gate_false_or_target_reject_rate": [
         0.463,
@@ -11515,84 +11526,92 @@
       },
       "reason_breakdown": {
         "crop_gate_non_target_crop": 197,
-        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 80,
-        "accepted_Tomato___Late_blight": 29,
+        "rel_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 20,
+        "accepted_Tomato___Late_blight": 62,
         "crop_gate_unrecognized": 209,
-        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 30,
+        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 107,
         "accepted_Grape___healthy": 4,
-        "sink_gate_Tomato___Late_blight": 27,
-        "rel_gate_Tomato___Late_blight": 39,
+        "sink_gate_Tomato___Late_blight": 20,
         "rel_gate_Grape___healthy": 1,
-        "sink_gate_Tomato___Septoria_leaf_spot": 23,
-        "sink_gate_Grape___Esca_(Black_Measles)": 4,
-        "rel_gate_Tomato___Septoria_leaf_spot": 30,
+        "sink_gate_Tomato___Septoria_leaf_spot": 18,
+        "sink_gate_Grape___Esca_(Black_Measles)": 2,
+        "rel_gate_Tomato___Septoria_leaf_spot": 18,
         "sink_gate_Grape___Black_rot": 3,
-        "sink_gate_Tomato___healthy": 11,
-        "rel_gate_Grape___Black_rot": 7,
-        "accepted_Grape___Black_rot": 2,
-        "rel_gate_Tomato___healthy": 14,
-        "accepted_Tomato___Septoria_leaf_spot": 3,
-        "rel_gate_Grape___Esca_(Black_Measles)": 9,
-        "rel_gate_Tomato___Early_blight": 49,
-        "sink_gate_Tomato___Early_blight": 6,
-        "rel_gate_Tomato___Bacterial_spot": 10,
-        "sink_gate_Tomato___Bacterial_spot": 7,
-        "accepted_Tomato___Early_blight": 8,
+        "accepted_Tomato___healthy": 15,
+        "accepted_Grape___Black_rot": 5,
+        "accepted_Tomato___Septoria_leaf_spot": 20,
+        "rel_gate_Grape___Esca_(Black_Measles)": 8,
+        "rel_gate_Tomato___Early_blight": 17,
+        "accepted_Tomato___Early_blight": 43,
+        "rel_gate_Tomato___Late_blight": 13,
+        "rel_gate_Tomato___Bacterial_spot": 6,
+        "sink_gate_Tomato___Bacterial_spot": 5,
+        "rel_gate_Grape___Black_rot": 4,
         "rel_gate_Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 2,
-        "rel_gate_Tomato___Spider_mites Two-spotted_spider_mite": 1,
-        "rel_gate_Tomato___Leaf_Mold": 15,
+        "sink_gate_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 25,
+        "accepted_Tomato___Spider_mites Two-spotted_spider_mite": 1,
+        "rel_gate_Tomato___Leaf_Mold": 8,
+        "rel_gate_Tomato___healthy": 7,
+        "sink_gate_Tomato___healthy": 8,
+        "sink_gate_Tomato___Early_blight": 3,
         "sink_gate_Tomato___Tomato_mosaic_virus": 1,
-        "accepted_Tomato___healthy": 7,
-        "accepted_Tomato___Tomato_Yellow_Leaf_Curl_Virus": 40,
-        "sink_gate_Tomato___Target_Spot": 1,
-        "sink_gate_Tomato___Leaf_Mold": 6,
+        "sink_gate_Tomato___Target_Spot": 2,
+        "accepted_Grape___Esca_(Black_Measles)": 1,
+        "accepted_Tomato___Bacterial_spot": 7,
+        "rel_gate_Tomato___Target_Spot": 1,
+        "accepted_Tomato___Leaf_Mold": 9,
+        "sink_gate_Tomato___Leaf_Mold": 3,
         "rel_gate_Tomato___Tomato_mosaic_virus": 1,
         "crop_gate_bare_soil": 1,
         "sink_gate_Grape___healthy": 2
       },
       "raw_exact_acc": [
-        0.3561,
-        0.3251,
-        0.3883
+        0.3538,
+        0.3229,
+        0.386
       ],
       "gated_exact_acc": [
-        0.0637,
-        0.0494,
-        0.0818
+        0.1297,
+        0.1091,
+        0.1535
       ],
       "raw_top_predictions": {
-        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 209,
-        "Tomato___healthy": 67,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 212,
+        "Tomato___healthy": 63,
         "Grape___healthy": 46,
-        "Tomato___Late_blight": 151,
+        "Tomato___Late_blight": 149,
         "Grape___Black_rot": 61,
         "Tomato___Tomato_mosaic_virus": 5,
-        "Grape___Esca_(Black_Measles)": 34,
-        "Tomato___Septoria_leaf_spot": 132,
+        "Grape___Esca_(Black_Measles)": 32,
+        "Tomato___Septoria_leaf_spot": 133,
         "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 4,
-        "Tomato___Bacterial_spot": 36,
+        "Tomato___Bacterial_spot": 39,
         "Tomato___Early_blight": 98,
-        "Tomato___Leaf_Mold": 30,
+        "Tomato___Leaf_Mold": 29,
         "Tomato___Spider_mites Two-spotted_spider_mite": 2,
-        "Tomato___Target_Spot": 4
+        "Tomato___Target_Spot": 6
       },
       "gated_accepted_predictions": {
-        "Tomato___Late_blight": 29,
+        "Tomato___Late_blight": 62,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 107,
         "Grape___healthy": 4,
-        "Grape___Black_rot": 2,
-        "Tomato___Septoria_leaf_spot": 3,
-        "Tomato___Early_blight": 8,
-        "Tomato___healthy": 7,
-        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 40
+        "Tomato___healthy": 15,
+        "Grape___Black_rot": 5,
+        "Tomato___Septoria_leaf_spot": 20,
+        "Tomato___Early_blight": 43,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 1,
+        "Grape___Esca_(Black_Measles)": 1,
+        "Tomato___Bacterial_spot": 7,
+        "Tomato___Leaf_Mold": 9
       },
       "energy_quantiles_p10_p50_p90": [
-        -6.974,
-        -4.914,
-        -3.784
+        -6.936,
+        -4.585,
+        -3.212
       ],
       "sink_prob_quantiles_p50_p90": [
-        0.173,
-        0.751
+        0.12,
+        0.929
       ],
       "samples": [
         {
@@ -11608,9 +11627,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.4203,
-          "ood_energy": -3.611,
-          "norm_entropy": 0.651,
+          "raw_prob": 0.6267,
+          "ood_energy": -3.061,
+          "norm_entropy": 0.429,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11627,9 +11646,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.5096,
-          "ood_energy": -3.883,
-          "norm_entropy": 0.64,
+          "raw_prob": 0.7993,
+          "ood_energy": -3.398,
+          "norm_entropy": 0.328,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11646,9 +11665,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.7706,
-          "ood_energy": -5.132,
-          "norm_entropy": 0.288,
+          "raw_prob": 0.9069,
+          "ood_energy": -4.868,
+          "norm_entropy": 0.128,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11665,9 +11684,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.5266,
-          "ood_energy": -5.741,
-          "norm_entropy": 0.327,
+          "raw_prob": 0.5999,
+          "ood_energy": -5.42,
+          "norm_entropy": 0.262,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11684,9 +11703,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.9416,
-          "ood_energy": -6.343,
-          "norm_entropy": 0.121,
+          "raw_prob": 0.9954,
+          "ood_energy": -6.266,
+          "norm_entropy": 0.013,
           "abstained": false,
           "accepted_pred": "Tomato___Late_blight"
         },
@@ -11703,9 +11722,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.3605,
-          "ood_energy": -4.799,
-          "norm_entropy": 0.56,
+          "raw_prob": 0.4242,
+          "ood_energy": -4.27,
+          "norm_entropy": 0.471,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11722,9 +11741,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.3999,
-          "ood_energy": -4.777,
-          "norm_entropy": 0.569,
+          "raw_prob": 0.5492,
+          "ood_energy": -4.239,
+          "norm_entropy": 0.452,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11741,9 +11760,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.5267,
-          "ood_energy": -5.234,
-          "norm_entropy": 0.379,
+          "raw_prob": 0.6321,
+          "ood_energy": -4.883,
+          "norm_entropy": 0.271,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11760,11 +11779,11 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-          "raw_prob": 0.8728,
-          "ood_energy": -5.16,
-          "norm_entropy": 0.217,
-          "abstained": true,
-          "accepted_pred": null
+          "raw_prob": 0.981,
+          "ood_energy": -5.049,
+          "norm_entropy": 0.041,
+          "abstained": false,
+          "accepted_pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
         },
         {
           "file": "grape+leaves.JPG.jpg",
@@ -11779,9 +11798,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.6836,
-          "ood_energy": -4.774,
-          "norm_entropy": 0.387,
+          "raw_prob": 0.8502,
+          "ood_energy": -4.46,
+          "norm_entropy": 0.194,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11798,9 +11817,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.6095,
-          "ood_energy": -5.521,
-          "norm_entropy": 0.393,
+          "raw_prob": 0.7909,
+          "ood_energy": -5.179,
+          "norm_entropy": 0.235,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11817,9 +11836,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.961,
-          "ood_energy": -7.239,
-          "norm_entropy": 0.08,
+          "raw_prob": 0.9972,
+          "ood_energy": -7.207,
+          "norm_entropy": 0.008,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11836,9 +11855,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___healthy",
-          "raw_prob": 0.307,
-          "ood_energy": -3.39,
-          "norm_entropy": 0.722,
+          "raw_prob": 0.4078,
+          "ood_energy": -2.725,
+          "norm_entropy": 0.579,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11855,9 +11874,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.7289,
-          "ood_energy": -5.945,
-          "norm_entropy": 0.323,
+          "raw_prob": 0.8933,
+          "ood_energy": -5.682,
+          "norm_entropy": 0.154,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11874,9 +11893,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Tomato_mosaic_virus",
-          "raw_prob": 0.1769,
-          "ood_energy": -3.365,
-          "norm_entropy": 0.813,
+          "raw_prob": 0.2257,
+          "ood_energy": -2.566,
+          "norm_entropy": 0.744,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11893,9 +11912,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.9853,
-          "ood_energy": -8.26,
-          "norm_entropy": 0.035,
+          "raw_prob": 0.9995,
+          "ood_energy": -8.264,
+          "norm_entropy": 0.002,
           "abstained": false,
           "accepted_pred": "Grape___healthy"
         },
@@ -11912,9 +11931,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.359,
-          "ood_energy": -3.685,
-          "norm_entropy": 0.741,
+          "raw_prob": 0.5584,
+          "ood_energy": -3.004,
+          "norm_entropy": 0.564,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11931,9 +11950,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___healthy",
-          "raw_prob": 0.8165,
-          "ood_energy": -6.177,
-          "norm_entropy": 0.244,
+          "raw_prob": 0.9529,
+          "ood_energy": -6.019,
+          "norm_entropy": 0.081,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11950,9 +11969,9 @@
           },
           "crop_supported": true,
           "raw_top_pred": "Tomato___Late_blight",
-          "raw_prob": 0.4479,
-          "ood_energy": -3.531,
-          "norm_entropy": 0.656,
+          "raw_prob": 0.6421,
+          "ood_energy": -2.888,
+          "norm_entropy": 0.447,
           "abstained": true,
           "accepted_pred": null
         },
@@ -11969,9 +11988,9 @@
           },
           "crop_supported": false,
           "raw_top_pred": "Grape___Black_rot",
-          "raw_prob": 0.517,
-          "ood_energy": -4.129,
-          "norm_entropy": 0.549,
+          "raw_prob": 0.7163,
+          "ood_energy": -3.649,
+          "norm_entropy": 0.321,
           "abstained": true,
           "accepted_pred": null
         }
@@ -11987,38 +12006,38 @@
         0.8819
       ],
       "healthy_raw_recall": [
-        0.5379,
-        0.453,
-        0.6207
+        0.5303,
+        0.4455,
+        0.6134
       ],
       "healthy_or_false_tomato_rate": [
-        0.0455,
-        0.021,
-        0.0956
+        0.0758,
+        0.0417,
+        0.1338
       ],
       "diseased_n": 747,
       "diseased_raw_nonhealthy_recall": [
-        0.9438,
-        0.9249,
-        0.9581
+        0.9478,
+        0.9294,
+        0.9616
       ],
       "diseased_non_abstain_disease_recall": [
-        0.1044,
-        0.0845,
-        0.1284
+        0.3173,
+        0.2849,
+        0.3515
       ],
       "diseased_raw_missed_as_healthy_rate": [
-        0.0562,
-        0.0419,
-        0.0751
+        0.0522,
+        0.0384,
+        0.0706
       ],
       "diseased_gated_missed_as_healthy_rate": [
-        0.0067,
-        0.0029,
-        0.0156
+        0.012,
+        0.0064,
+        0.0227
       ],
-      "diseased_raw_missed_healthy_count": 42,
-      "diseased_misclassified_healthy_count": 5
+      "diseased_raw_missed_healthy_count": 39,
+      "diseased_misclassified_healthy_count": 9
     }
   }
 }

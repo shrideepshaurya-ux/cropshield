@@ -306,3 +306,36 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   background: rgba(255, 255, 255, 0.92);
   box-shadow: var(--cs-shadow-sm);
 }
+
+/* Low-literacy Voice Mode cards & >=56px high-contrast touch targets */
+.cs-voice-card {
+  border-radius: 22px;
+  padding: 1.4rem 1.6rem;
+  border: 3px solid;
+  margin: 0.6rem 0 1rem 0;
+  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.18);
+}
+.cs-voice-green { background: #ECFDF5; border-color: #16A34A; color: #14532D; }
+.cs-voice-yellow { background: #FFFBEB; border-color: #D97706; color: #78350F; }
+.cs-voice-red { background: #FEF2F2; border-color: #DC2626; color: #7F1D1D; }
+.cs-voice-grey { background: #F1F5F9; border-color: #64748B; color: #1E293B; }
+
+.cs-voice-card-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
+}
+.cs-voice-card-sub {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+div[class*="st-key-voice"] button,
+div[class*="st-key-diag_voice"] button,
+div[class*="st-key-adv_voice"] button {
+  min-height: 56px !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+}

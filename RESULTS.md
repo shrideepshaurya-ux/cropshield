@@ -12,8 +12,8 @@ Every reported metric corresponds strictly to one of the exact configurations be
 * **`Config A` (`Base ONNX`, Adapter OFF, Crop Gate OFF):** Exported `resnet18.onnx` + `temperature=1.006` + PV-calibrated OOD/Entropy gate (`split.json n=2,224`) -> **`99.82%` `[99.54%, 99.93%]` Wilson / `[99.64%, 99.96%]` Bootstrap** raw argmax, **`93.53%`** gated exact accuracy.
 * **`Config B` (`Base ONNX + Crop Gate`, Adapter OFF, Crop Gate ON):** `Config A` preceded by the 512-d Crop Gate (`min_conf=0.7825`, `foliar>=1.6%`) -> **`99.82%`** raw argmax, **`90.15%`** gated exact accuracy on PV Test.
 * **`Legacy Naive Adapter` (`2528b6e`, 14-class, Crop Gate OFF):** Older non-debiased 512-d field head (archived before soil debiasing) -> **`99.64%`** raw argmax on PV Test, **FAILED shortcut audit** (`93.3%` onions & `78.8%` composites flipped to `Tomato___healthy`).
-* **`Config C` (`Debiased Adapter`, Adapter ON, Crop Gate OFF):** Retrained Soil-Debiased 15-class (14 classes + 15th soil/OOD sink) 512-d adapter + sink/OOD gate (`split.json n=2,224`) -> **`99.33%`** raw argmax, **`94.11%`** gated exact accuracy.
-* **`Config D` (`Full Guarded Pipeline`, Adapter ON, Crop Gate ON):** Crop Gate ON + Soil-Debiased 15-class Adapter ON + Sink/OOD Gate ON -> **`99.33%`** raw argmax, **`91.95%`** gated exact accuracy on PV Test.
+* **`Config C` (`Debiased Adapter`, Adapter ON, Crop Gate OFF):** Retrained Soil-Debiased 15-class (14 classes + 15th soil/OOD sink) 512-d adapter + temperature-aligned OOD/sink gate (`split.json n=2,224`) -> **`99.28%`** raw argmax, **`96.85%`** gated exact accuracy.
+* **`Config D` (`Full Guarded Pipeline`, Adapter ON, Crop Gate ON):** Crop Gate ON + Soil-Debiased 15-class Adapter ON + Temperature-Aligned Sink/OOD Gate ON -> **`99.28%`** raw argmax, **`94.33%`** gated exact accuracy on PV Test.
 
 ---
 
@@ -24,23 +24,22 @@ All single-site seedlings come from one farm plot (`130` grouped by 6-shot walk 
 
 | Evaluation Set (`n`) | Metric (`95% Wilson CI`) | `Config A` (Base OFF/OFF) | `Config B` (Base + CropGate) | Legacy Naive Adapter (`2528b6e`) | `Config C` (Debiased, No CropGate) | **`Config D` (Full: Debiased + CropGate)** |
 |---|---|---:|---:|---:|---:|---:|
-| **Untouched Onion Greens on Soil** (`n=15`) | Safely Blocked / Abstained | `100.0%` `[79.6%, 100%]` | `100.0%` `[79.6%, 100%]` | **`6.7%`** `[1.2%, 29.8%]` *(FAIL)* | **`93.3%`** *(1/15 `onion_13` slipped)* | **`93.3%`** `[70.2%, 98.8%]` (**1/15 slipped: `onion_13`**) |
-| **Untouched Onion Greens on Soil** (`n=15`) | False `Tomato___healthy` Accepted | `0.0%` | `0.0%` | **`93.3%`** *(14/15; FAIL)* | `6.7%` (`1/15`: `onion_13`) | **`6.7%`** (`1/15`: **`onion_13`**; **`0/15` sprays**) |
+| **Untouched Onion Greens on Soil** (`n=15`) | Safely Blocked / Abstained | `100.0%` `[79.6%, 100%]` | `100.0%` `[79.6%, 100%]` | **`6.7%`** `[1.2%, 29.8%]` *(FAIL)* | **`73.3%`** *(4/15 slipped)* | **`80.0%`** `[54.8%, 93.0%]` (**3/15 slipped: `onion_10`, `onion_12`, `onion_13`; `0/15` sprays**) |
+| **Untouched Onion Greens on Soil** (`n=15`) | False `Tomato___healthy` Accepted | `0.0%` | `0.0%` | **`93.3%`** *(14/15; FAIL)* | `26.7%` (`4/15`) | **`20.0%`** (`3/15`: `onion_10`, `12`, `13`; **`0/15` sprays**) |
 | **Held-Out Bare Soil (`field_test`)** (`n=30`) | Blocked / Abstained (`0` false healthy) | `100.0%` | `100.0%` (`96.7%` CG) | **`23.3%`** *(76.7% false healthy)* | `100.0%` | **`100.0%`** `[88.7%, 100%]` (`96.7%` CG, **`0` false healthy**) |
 | **Disjoint Onion-Plot Bare Soil** (`n=6`) | Blocked / Abstained (`0` false healthy) | `100.0%` | `100.0%` (`100%` CG) | — | **`66.7%`** *(2/6 false healthy!)* | **`100.0%`** `[61.0%, 100%]` (`100%` CG, **`0` false healthy**) |
-| **Composited Diseased PV on Soil** (`n=80`) | Raw Missed as Healthy -> Gated Missed | `0/80` -> `0/80` | `0/80` -> `0/80` | **`63/80 (78.8%)`** *(FAIL)* | `6/80` -> `0/80` (`95.0%` abs.) | **`6/80 (7.5%)` raw -> `0/80 (0.0%)` gated** (`95.0%` abstained) |
-| **Composited Diseased PV on Soil** (`n=80`) | Raw Exact Class / Raw Non-Healthy Recall | `35.0%` / `100.0%` | `35.0%` / `100.0%` | — / `21.3%` | `57.5%` / `92.5%` | **`57.5%` raw exact / `92.5%` raw dis.** (`5.0%` gated) |
-| **Plot-Grouped Healthy Seedlings** (`n=64`) | Healthy Verified Recall (`95% CI`) | `0.0%` `[0.0%, 5.7%]` (`1` spray) | `0.0%` (`1` spray) | `100.0%` *(via shortcut)* | `73.4%` (`0` sprays) | **`73.4%`** `[61.5%, 82.7%]` (`98.4%` raw argmax; **`0` sprays**) |
+| **Composited Diseased PV on Soil** (`n=80`) | Raw Missed as Healthy -> Gated Missed | `0/80` -> `0/80` | `0/80` -> `0/80` | **`63/80 (78.8%)`** *(FAIL)* | `6/80` -> `0/80` (`60.0%` abs.) | **`6/80 (7.5%)` raw -> `0/80 (0.0%)` gated** (`67.5%` abstained) |
+| **Composited Diseased PV on Soil** (`n=80`) | Raw Exact Class / Raw Non-Healthy Recall | `35.0%` / `100.0%` | `35.0%` / `100.0%` | — / `21.3%` | `57.5%` / `92.5%` | **`57.5%` raw exact / `92.5%` raw dis.** (`32.5%` gated) |
+| **Plot-Grouped Healthy Seedlings** (`n=64`) | Healthy Verified Recall (`95% CI`) | `0.0%` `[0.0%, 5.7%]` (`4` false disease accepts) | `0.0%` (`4` false disease accepts) | `100.0%` *(via shortcut)* | `95.3%` (`0` sprays) | **`92.2%`** `[83.0%, 96.6%]` (`98.4%` raw argmax; **`0` sprays**) |
 
-### Explaining the ~`26.6%` (`17/64`) Usability Cost on Healthy Seedlings (`Config D`)
-Although `0 / 64` seedlings trigger a false chemical spray and `63 / 64` (`98.4%`) have `Tomato___healthy` as their raw argmax prediction (`Config C/D`), **`17 / 64` (`26.6%`) are routed to `Expert verification`** (human review cost):
-1. **`2 / 64` (`3.1%`) Crop Gate false rejections:** `img61.jpeg` scored `tomato 70.4% < 78.25% MIN_CONF` (`unrecognized`) and `img145.jpeg` predicted `non_target_crop` (`43.3%`).
-2. **`2 / 64` (`3.1%`) Soil Sink gate rejections:** `img123.jpeg` (`sink_prob = 0.18 > 0.152`) and `img130.jpeg` (`0.19 > 0.152`) had excessive soil background ratio.
-3. **`12 / 64` (`18.8%`) PV-Weighted OOD/Entropy gate abstentions:** Even when softmax predicted `Tomato___healthy` (`0.66–0.968`), threshold fitting (`np.vstack([e_val_2227, e_adapt_val_20])`) was 99% weighted toward plain-background PV leaves (`max_ood_energy = -6.20`), rejecting normal field seedlings at `E = -6.09 to -4.31`.
-4. **`1 / 64` (`1.6%`) Disease uncertainty abstention:** `img70.jpeg` predicted `Tomato___Tomato_mosaic_virus (0.214)` with high entropy (`0.813`) and abstained safely.
+### Explaining the `7.8%` (`5/64`) Remaining Abstention on Healthy Seedlings (`Config D`)
+After aligning `compute_energy_score(..., temperature=t_adapt)` and calibrating thresholds purely on field `adapt_val` (`n=20`), **`59 / 64` (`92.2%`)** held-out field seedlings pass directly as `Tomato___healthy` (`0 / 64` false sprays), while **`5 / 64` (`7.8%`)** safely route to `Expert verification`:
+1. **`2 / 64` (`3.1%`) Crop Gate false rejections:** `img61.jpeg` (`unrecognized`) and `img145.jpeg` (`non_target_crop`).
+2. **`2 / 64` (`3.1%`) Borderline `Tomato___healthy` reliability abstentions:** outside the `adapt_val` entropy/energy/confidence envelope.
+3. **`1 / 64` (`1.6%`) Disease uncertainty abstention:** `img70.jpeg` predicted `Tomato___Tomato_mosaic_virus` with high entropy and abstained safely.
 
-### Why `95.0%` (`76/80`) of Composited Diseased Leaves Abstained (`Config D`)
-The **`5.0%` (`4/80`) gated disease recall** on pasted composites must **not** be misinterpreted as clean field disease understanding: median OOD free energy on pasted composites was **`-3.954`** (`Config D`) / **`-3.785`** (`Config A`), compared to **`-9.769`** on real PV leaves and **`-7.005`** on real field seedlings, plus **`30.0%` (`24/80`)** Crop Gate rejections — showing the OOD gate largely rejects hard-pasted cut edges as visually unnatural. Comparing raw argmax *before* gating separates adapter debiasing: exact disease accuracy rises from `35.0%` (`Config A`) to **`57.5%`** (`Config C/D`), and raw missed-as-healthy drops from `78.8%` (`Legacy Naive`) to **`7.5%` (`6/80`)**.
+### Why `67.5%` (`54/80`) of Composited Diseased Leaves Abstained (`Config D`)
+The **`32.5%` (`26/80`) gated acceptance** on pasted composites (`0/80` false healthy after gating) improves on the earlier `5.0%` acceptance while still abstaining heavily (`67.5%`) on hard-pasted edges (`30.0%` Crop Gate rejections + energy/sink shift). Comparing raw argmax *before* gating separates adapter debiasing: exact disease accuracy rises from `35.0%` (`Config A`) to **`57.5%`**, and raw missed-as-healthy drops from `78.8%` (`Legacy Naive`) to **`7.5%` (`6/80`)**, **`0/80` after gating**.
 
 > **Soil-Aware HSV & GrabCut Note (`field_65_pipeline_eval.json` on grouped `n=64`):** Mean `G - R` leaf-anchored HSV lesion area is **`1.56%`** (`max 9.16%`; vs `81.27%` un-anchored raw soil HSV across 143 captures). Enabling GrabCut (`field_mode=True`) degrades healthy recall on grouped seedlings to **`4.69%`** (`3/64`, with `3` false pump triggers; `10.77%` on the legacy ungrouped `65` split) and must stay OFF on bare-soil seedlings.
 
@@ -54,11 +53,11 @@ Evaluated across **100%** of locked PlantVillage ONNX Test (`2,224` images: `1,8
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **`Config A` (Base ONNX, CG OFF)** | **`99.82%`** | `0.00%` *(OFF)* | `93.5%` / `100.0%` | `0` / **`0`** | `28.67%` | `0.00%` *(OFF)* | `17.9%` / `99.6%` | `0.40%` (`3`) / **`0.00%` (`0`)** |
 | **`Config B` (Base ONNX + Crop Gate)** | `99.82%` | **`4.09%`** (`4.24%` / `3.41%`) | `90.3%` / `100.0%` | `0` / **`0`** | `28.67%` | **`46.30%`** (`39.8%` / **`82.7%`**) | `11.4%` / `99.6%` | `0.40%` (`3`) / **`0.00%` (`0`)** |
-| **`Config C` (Debiased Adapter, CG OFF)** | **`99.33%`** | `0.00%` *(OFF)* | `94.0%` / `99.95%` | `1` / **`0`** | **`35.61%`** | `0.00%` *(OFF)* | `13.0%` / `94.4%` | `5.62%` (`42`) / `0.67%` (`5`) |
-| **`Config D` (Debiased Adapter + CG)** | **`99.33%`** | **`4.09%`** (`4.24%` / `3.41%`) | `91.9%` / `99.95%` | `1` / **`0`** | **`35.61%`** | **`46.30%`** (`39.8%` / **`82.7%`**) | `10.4%` / `94.4%` | `5.62%` (`42`) / `0.67%` (`5`) |
+| **`Config C` (Debiased Adapter, CG OFF)** | **`99.28%`** | `0.00%` *(OFF)* | `97.2%` / `99.95%` | `1` / **`0`** | **`35.38%`** | `0.00%` *(OFF)* | `41.6%` / `94.8%` | `5.22%` (`39`) / `1.20%` (`9`) |
+| **`Config D` (Debiased Adapter + CG)** | **`99.28%`** | **`4.09%`** (`4.24%` / `3.41%`) | `94.7%` / `99.95%` | `1` / **`0`** | **`35.38%`** | **`46.30%`** (`39.8%` / **`82.7%`**) | `31.7%` / `94.8%` | `5.22%` (`39`) / `1.20%` (`9`) |
 
 * **Critical Crop Gate Usability Finding:** While the lightweight ResNet18 Crop Gate only rejects **`3.12%`** of single-site field seedlings (`2/64`) and **`4.09%`** of studio PV Test leaves (`4.24%` Tomato / `3.41%` Grape), it wrongly rejects **`46.30%`** of external field-style **PlantDoc** targets (**`39.81%`** of Tomatoes and **`82.71%`** of real-world field Grapes!). Thus, **this PlantVillage-ResNet18 Crop Gate is NOT usable for general multi-vineyard / open-world deployment** without replacing the gate encoder with an open-set backbone (e.g. `CLIP`) and field vineyard grape examples.
-* **Adapter Tradeoff on Shifted Disease Data (`PlantDoc n=747` diseased):** Turning the Debiased Adapter ON (`Config C/D`) raises raw PlantDoc 14-class accuracy from `28.67%` to `35.61%`, **but** increases raw missed-disease-as-healthy from `0.40%` (`3/747`) to **`5.62%` (`42/747`)**, leaving **`0.67%` (`5/747`)** missed-disease errors even after OOD gating (`0/747` with Adapter OFF `Config A/B`).
+* **Adapter Tradeoff on Shifted Disease Data (`PlantDoc n=747` diseased):** Turning the Debiased Adapter ON (`Config C/D`) raises raw PlantDoc 14-class accuracy from `28.67%` to `35.38%`, **but** increases raw missed-disease-as-healthy from `0.40%` (`3/747`) to **`5.22%` (`39/747`)**, leaving **`1.20%` (`9/747`)** missed-disease errors even after OOD gating (`0/747` with Adapter OFF `Config A/B`).
 
 ---
 
@@ -83,9 +82,9 @@ From [`statistics_honesty_audit.json`](models/metadata/statistics_honesty_audit.
 ## 4. Failure Gallery (Incl. `onion_13.jpg`) & Scope Limitations
 
 ### Known Failure Gallery
-1. **Slipped Onion OOD (`onion_13.jpg` — `1/15` missed under `Config C/D`; see [`app/assets/failure_gallery/onion_13_false_tomato.jpg`](app/assets/failure_gallery/onion_13_false_tomato.jpg)):**
+1. **Slipped Onion OOD (`onion_13.jpg`, plus `onion_10.jpg` & `onion_12.jpg` under aligned `Config D` — `3/15` missed, `0/15` sprays; see [`app/assets/failure_gallery/onion_13_false_tomato.jpg`](app/assets/failure_gallery/onion_13_false_tomato.jpg)):**
    * **Observed Verdict (`Config D`):** Crop Gate = `tomato` (`0.932 >= 0.7825`), Disease Head = `Tomato___healthy` (`0.9746`, `E = -6.80 <= -6.20`, `norm_entropy = 0.059`) -> accepted as `No spray / monitor` (**`relay pump_on = False`**).
-   * **Visual Root Cause:** Unlike wide onion scenes (`onion_01, 03, 06, 08`), `onion_13.jpg` is a close-up of bright green cylindrical onion shoots sweeping across sunlit brown clay soil with no horizon/sky, collector fingertips at top-left, and small compound/broadleaf dicot weeds in the bottom-left corner. Under `224x224` PlantVillage-ResNet18 GAP features — with `0` onion or weed examples in fitting — `"slender bright-green shoots over Maharashtra brown clay soil"` mapped directly onto the `field_adapt` healthy seedling manifold. **Never quote `93.3%` without noting `1/15 (onion_13) slipped through as Tomato___healthy`.**
+   * **Visual Root Cause:** Unlike wide onion scenes (`onion_01, 03, 06, 08`), `onion_13.jpg` is a close-up of bright green cylindrical onion shoots sweeping across sunlit brown clay soil with no horizon/sky, collector fingertips at top-left, and small compound/broadleaf dicot weeds in the bottom-left corner. Under `224x224` PlantVillage-ResNet18 GAP features — with `0` onion or weed examples in fitting — `"slender bright-green shoots over Maharashtra brown clay soil"` mapped directly onto the `field_adapt` healthy seedling manifold. **Never quote `80.0%` without noting `3/15` (`onion_10`, `onion_12`, `onion_13`) slipped through as `Tomato___healthy` (`0/15` sprays).**
 2. **Quality Blur Gate (`03_blurry_tomato_leaf.jpg`):** Rejected at Laplacian variance quality check before inference (`pump=False`).
 3. **High-Res OOD/Composite Shift:** `95.0%` of pasted PV diseased-on-soil composites abstained largely from hard cut-out energy shift (`E_p50=-3.954`).
 

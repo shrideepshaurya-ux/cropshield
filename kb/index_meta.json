@@ -1,0 +1,10 @@
+{
+  "num_chunks": 49,
+  "embedding_backend": "onnx_multilingual_e5_small_int8",
+  "embedding_dim": 384,
+  "relevance_threshold": 0.58,
+  "languages": [
+    "en",
+    "hi"
+  ]
+}

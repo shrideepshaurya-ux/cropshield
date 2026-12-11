@@ -15,6 +15,13 @@ ACTION_DELAY = "Delay and reassess"
 ACTION_EXPERT = "Expert verification"
 ALL_ACTIONS = (ACTION_MONITOR, ACTION_INTERVENE, ACTION_DELAY, ACTION_EXPERT)
 
+ACTION_KEY_MAP = {
+    ACTION_MONITOR: "act.no_spray_monitor",
+    ACTION_INTERVENE: "act.consider_intervention",
+    ACTION_DELAY: "act.delay_reassess",
+    ACTION_EXPERT: "act.expert_verification",
+}
+
 
 @dataclass
 class DecisionResult:
@@ -28,6 +35,13 @@ class DecisionResult:
     p_disease: float = 0.0
     p_healthy: float = 0.0
     costs_note: str = "Cost values are illustrative only; sensitivity sweep reported separately."
+    action_key: str = ""
+    reason_keys: list[dict[str, Any]] = field(default_factory=list)
+    costs_note_key: str = "dec.costs_note"
+
+    def __post_init__(self) -> None:
+        if not self.action_key:
+            self.action_key = ACTION_KEY_MAP.get(self.action, "act.expert_verification")
 
 
 def load_decision_policy_config(config_path: Path) -> dict[str, Any]:
@@ -58,13 +72,19 @@ def decide_action(
     reliability_message: str = "",
     policy_cfg: dict[str, Any] | None = None,
     missed_disease_cost_override: float | None = None,
+    weather_reason_keys: list[dict[str, Any]] | None = None,
+    quality_reason_keys: list[dict[str, Any]] | None = None,
+    reliability_reason_keys: list[dict[str, Any]] | None = None,
 ) -> DecisionResult:
     """Choose one of the four actions using quality/reliability gates + expected-loss minimization."""
     # Gate 1: Image quality check failed -> do not classify or spray
     if not quality_passed or probs is None:
+        q_keys = list(quality_reason_keys) if quality_reason_keys else [{"key": "dec.quality_fail", "params": {}}]
         return DecisionResult(
             action=ACTION_DELAY,
+            action_key=ACTION_KEY_MAP[ACTION_DELAY],
             reasons=[quality_message or "Image quality failed: retake the photo before any decision."],
+            reason_keys=q_keys,
             expected_losses={},
             pump_allowed=False,
             abstained=True,
@@ -72,12 +92,19 @@ def decide_action(
 
     # Gate 2: Reliability / OOD gate failed -> Abstain -> Expert verification
     if not reliability_passed:
+        r_keys = (
+            list(reliability_reason_keys)
+            if reliability_reason_keys
+            else [{"key": "dec.reliability_fail", "params": {}}]
+        )
         return DecisionResult(
             action=ACTION_EXPERT,
+            action_key=ACTION_KEY_MAP[ACTION_EXPERT],
             reasons=[
                 reliability_message
                 or "Reliability/OOD check failed: retake the photo or seek expert verification."
             ],
+            reason_keys=r_keys,
             expected_losses={},
             pump_allowed=False,
             abstained=True,
@@ -137,11 +164,13 @@ def decide_action(
 
     # Explicit safety override: unfavorable or unknown weather never permits immediate intervention
     reasons: list[str] = []
+    reason_keys: list[dict[str, Any]] = []
     if best_action == ACTION_INTERVENE and weather_status != "favorable":
         best_action = ACTION_DELAY
         reasons.append(
             "Weather is unfavorable or unknown — shifting immediate intervention to 'Delay and reassess'."
         )
+        reason_keys.append({"key": "dec.weather_override", "params": {}})
 
     top_idx = int(np.argmax(p_arr))
     top_class = class_names[top_idx]
@@ -150,19 +179,48 @@ def decide_action(
     reasons.append(
         f"Top calibrated class: {top_class} ({top_prob:.1%}); total disease probability={p_disease:.1%}."
     )
+    reason_keys.append(
+        {
+            "key": "dec.top_class",
+            "params": {
+                "class_id": top_class,
+                "prob_pct": round(top_prob * 100.0, 1),
+                "disease_pct": round(p_disease * 100.0, 1),
+            },
+        }
+    )
     if affected_area_pct is not None:
         if affected_area_pct < monitor_below and p_disease > 0.5:
             reasons.append(
                 f"Rough affected leaf area is small ({affected_area_pct:.2f}% < {monitor_below:.1f}%), favoring monitoring."
             )
+            reason_keys.append(
+                {
+                    "key": "dec.area_small",
+                    "params": {
+                        "area_pct": round(float(affected_area_pct), 2),
+                        "threshold_pct": round(float(monitor_below), 1),
+                    },
+                }
+            )
         else:
             reasons.append(f"Rough unvalidated affected area: {affected_area_pct:.2f}%.")
+            reason_keys.append(
+                {
+                    "key": "dec.area_general",
+                    "params": {"area_pct": round(float(affected_area_pct), 2)},
+                }
+            )
     if weather_reasons:
         reasons.extend(weather_reasons)
+    if weather_reason_keys:
+        reason_keys.extend(weather_reason_keys)
 
     return DecisionResult(
         action=best_action,
+        action_key=ACTION_KEY_MAP[best_action],
         reasons=reasons,
+        reason_keys=reason_keys,
         expected_losses=expected_losses,
         pump_allowed=(best_action == ACTION_INTERVENE),
         abstained=False,

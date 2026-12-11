@@ -1,0 +1,24 @@
+{
+  "piper": {
+    "en": {
+      "available": true,
+      "hf_file": "en/en_US/lessac/low/en_US-lessac-low.onnx",
+      "onnx_mb": 60.27
+    },
+    "hi": {
+      "available": true,
+      "hf_file": "hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx",
+      "onnx_mb": 60.57
+    },
+    "mr": {
+      "available": true,
+      "hf_file": "mr/mr_IN/google/medium/mr_IN-google-medium.onnx",
+      "onnx_mb": 73.21
+    }
+  },
+  "whisper": {
+    "model": "tiny",
+    "compute_type": "int8",
+    "size_mb": 74.58
+  }
+}

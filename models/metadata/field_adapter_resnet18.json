@@ -3,20 +3,21 @@
   "method": "Soil-debiased 15-class ONNX 512-d head calibrated on PV cal + fast soil-composites + grouped single-site field_adapt + bare soil + PV OOD crops (0 onion training images)",
   "has_ood_sink_class": true,
   "thresholds": {
-    "max_normalized_entropy": 0.2111401436376004,
-    "max_ood_energy": -6.197601059895174,
-    "min_confidence": 0.8508622444859137,
-    "max_ood_sink_prob": 0.15171659586725653
+    "temperature": 0.6198,
+    "max_normalized_entropy": 0.32,
+    "max_ood_energy": -3.2272,
+    "min_confidence": 0.75,
+    "max_ood_sink_prob": 0.1639
   },
   "benchmarks": {
     "pv_locked_test_acc_before": 0.9982014388489209,
-    "pv_locked_test_acc_after": 0.9932553956834532,
-    "pv_locked_test_accepted_rate": 0.9195143884892086,
+    "pv_locked_test_acc_after": 0.9928057553956835,
+    "pv_locked_test_accepted_rate": 0.9460431654676259,
     "field_heldout_64_grouped_healthy_recall_before": 0.0,
     "field_heldout_64_grouped_healthy_recall_after": 0.984375,
-    "field_heldout_64_grouped_reliable_accept_rate": 0.578125,
-    "unfamiliar_crops_auroc_pv": 0.9905,
-    "unfamiliar_crops_auroc_field": 0.8519,
+    "field_heldout_64_grouped_reliable_accept_rate": 0.921875,
+    "unfamiliar_crops_auroc_pv": 0.9901,
+    "unfamiliar_crops_auroc_field": 0.8515,
     "unfamiliar_crops_false_accept_rate": 0.0063
   }
 }

@@ -1,4 +1,4 @@
-"""Page 3: CropShield Official Advisory, Dose Calculator, PDF Export & Hardware Safety Interlock."""
+"""Advisory & Safety Page: verified labels, custom tank arithmetic calculator, relay interlock & rules."""
 
 from __future__ import annotations
 
@@ -9,157 +9,204 @@ import pandas as pd
 import streamlit as st
 import yaml
 
-from app.components.i18n import render_language_selector, tr
+from app.components.chat_panel import render_chat_panel
 from app.components.ui_helpers import (
+    REPO_ROOT,
     render_advisory_section,
     render_honest_statement,
+    render_page_header,
     run_default_demo_if_empty,
 )
-from src.advisory.lookup import compute_label_dose_mix, lookup_advisory
-from src.hardware.relay_controller import WaterRelayController
+from src.advisory.lookup import (
+    MANDATORY_SAFETY_REMINDER_KEYS,
+    compute_label_dose_mix,
+    load_advisory_table,
+    lookup_advisory,
+)
+from src.i18n.catalog import localize_class, localize_crop, t
 from src.reporting.pdf_export import generate_diagnostic_pdf_bytes
 
 
-def render_advisory_safety(repo_root: Path) -> None:
-    """Render official extension guidance, 5 safety pillars, dose arithmetic, PDF export & serial relay."""
-    lang = render_language_selector()
-    st.html(
-        f'<h1 style="margin:0; color:#0B2B22; font-size:1.85rem;">{html.escape(tr("adv_title", lang))}</h1>'
-        f'<p style="margin:0.2rem 0 1rem 0; color:#475569; font-size:0.94rem;">{html.escape(tr("adv_sub", lang))}</p>'
-    )
+def render_advisory_safety() -> None:
+    """Render Official Advisory & Safety view cleanly in selected language."""
+    lang = render_page_header("adv_page.header_title", "adv_page.header_sub", key_suffix="advisory")
+    run_default_demo_if_empty()
 
-    result = run_default_demo_if_empty(repo_root)
-    advisory_csv = repo_root / "configs" / "advisory.csv"
-    weather_yaml = repo_root / "configs" / "weather_rules.yaml"
+    csv_path = REPO_ROOT / "configs" / "advisory.csv"
+    wx_yaml_path = REPO_ROOT / "configs" / "weather_rules.yaml"
+    table = load_advisory_table(csv_path)
 
-    c_mode, c_pdf = st.columns([2.2, 1.0])
-    with c_mode:
-        mode = st.radio(
-            "Advisory inspection mode",
-            ["Synced with Diagnostics Lab", "Inspect Any Class in Advisory Table"],
+    c_top1, c_top2 = st.columns([1.2, 1.0], gap="large")
+    with c_top1:
+        view_mode = st.radio(
+            t("adv_page.view_mode", lang),
+            options=["live", "browse"],
+            format_func=lambda m: t(f"adv_page.mode_{m}", lang),
             horizontal=True,
+            key="adv_page_view_mode",
         )
-    with c_pdf:
-        if result is not None:
-            active_file = st.session_state.get("last_filename", "preset.jpg")
+
+    last_res = st.session_state.get("last_result")
+    with c_top2:
+        if last_res is not None:
+            loc_lbl = st.session_state.get("last_location", "")
+            pdf_bytes = generate_diagnostic_pdf_bytes(
+                last_res,
+                filename=st.session_state.get("last_filename", "scan.jpg"),
+                sector_id=loc_lbl or None,
+                location_label=loc_lbl or None,
+                lang=lang,
+            )
             st.download_button(
-                tr("download_pdf", lang),
-                data=generate_diagnostic_pdf_bytes(result, filename=active_file),
-                file_name=f"CropShield_Report_{Path(active_file).stem}.pdf",
+                label=t("diag.pdf_btn", lang, lang_code=lang.upper()),
+                data=pdf_bytes,
+                file_name=f"cropshield_report_{lang}.pdf",
                 mime="application/pdf",
-                width="stretch",
+                key=f"adv_pdf_dl_{lang}",
+                type="primary",
             )
 
-    if mode == "Synced with Diagnostics Lab" and result is not None:
-        active_file = st.session_state.get("last_filename", "preset.jpg")
-        st.caption(
-            f"Showing guidance synced to active image `{active_file}` "
-            f"(Recommended Action: **{result.decision.action if result.decision else 'N/A'}**)."
-        )
-        render_advisory_section(result.advisory)
+    if view_mode == "live" and last_res is not None:
+        with st.container(border=True):
+            render_advisory_section(last_res.advisory, lang=lang)
     else:
-        split_meta_cls = sorted(
-            pd.read_csv(advisory_csv)["disease"].tolist() + ["Tomato___Target_Spot"]
+        cls_list = list(table.keys())
+        chosen_cls = st.selectbox(
+            t("adv_page.select_class", lang),
+            options=cls_list,
+            format_func=lambda c: localize_class(c, lang),
+            key="adv_page_class_select",
         )
-        unique_classes = sorted(set(split_meta_cls))
-        picked = st.selectbox("Select crop-disease class to inspect", unique_classes)
-        render_advisory_section(lookup_advisory(picked, abstained=False, csv_path=advisory_csv))
-
-    st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
-    st.subheader(tr("pillars_hdr", lang))
-    pillars = [
-        ("1. Product Label", "Follow registered CIB&RC label instructions and state regulations."),
-        ("2. Personal PPE", "Wear gloves, goggles, mask, and protective clothing while mixing & spraying."),
-        ("3. Pre-Harvest (PHI)", "Strictly wait the full Pre-Harvest Interval before harvesting produce."),
-        ("4. Bees & Water", "Avoid spraying during active pollinator foraging and maintain water buffers."),
-        ("5. Resistance", "Rotate FRAC/IRAC mode-of-action groups across consecutive sprays."),
-    ]
-    p_cols = st.columns(5, gap="small")
-    for col, (p_title, p_desc) in zip(p_cols, pillars):
-        with col:
-            st.html(
-                '<div class="cs-stage-card">'
-                f'<div class="cs-stage-title">{html.escape(p_title)}</div>'
-                f'<div class="cs-stage-desc">{html.escape(p_desc)}</div>'
-                "</div>"
+        c_t1, c_t2, c_t3 = st.columns(3)
+        with c_t1:
+            b_tank = float(
+                st.number_input(t("diag.tank_litres", lang), 1.0, 2000.0, 15.0, step=1.0, key="adv_browse_tank_l")
             )
-
-    st.markdown("<div style='height:0.6rem;'></div>", unsafe_allow_html=True)
-    col_dose, col_relay = st.columns(2, gap="large")
-
-    with col_dose:
+        with c_t2:
+            b_area = float(
+                st.number_input(t("diag.area_value", lang), 0.0, 500.0, 1.0, step=0.5, key="adv_browse_area_v")
+            )
+        with c_t3:
+            b_unit = st.selectbox(
+                t("diag.area_unit", lang),
+                options=["acre", "hectare"],
+                format_func=lambda u: t("diag.unit_acre_opt", lang) if u == "acre" else t("diag.unit_ha_opt", lang),
+                key="adv_browse_area_u",
+            )
+        # Note: Browse mode previews static reference table entries (not a live field prescription)
+        st.info(t("adv_page.browse_preview_note", lang))
+        preview_adv = lookup_advisory(
+            chosen_cls,
+            abstained=False,
+            csv_path=csv_path,
+            quality_passed=True,
+            crop_supported=True,
+            action="Consider intervention",
+            tank_litres=b_tank,
+            area_value=b_area if b_area > 0 else None,
+            area_unit=b_unit,
+        )
         with st.container(border=True):
-            st.subheader("Label-Rate Dose Arithmetic Helper")
-            st.caption(
-                "Performs pure arithmetic ONLY on the numeric rate you read directly from your "
-                "physical product label. CropShield never generates or recommends doses."
-            )
-            d1, d2 = st.columns(2)
-            with d1:
-                rate_per_l = st.number_input("Label rate per Liter", 0.0, 500.0, 2.5, 0.25)
-                tank_l = st.number_input("Tank volume (Liters)", 0.0, 2000.0, 15.0, 1.0)
-            with d2:
-                rate_per_ha = st.number_input("Optional rate per Hectare", 0.0, 10000.0, 0.0, 50.0)
-                area_ha = st.number_input("Treated area (Hectares)", 0.0, 500.0, 0.0, 0.1)
-            unit_lbl = st.text_input("Unit (e.g. g or mL)", value="g or mL")
+            render_advisory_section(preview_adv, lang=lang)
 
-            if (rate_per_l > 0 and tank_l > 0) or (rate_per_ha > 0 and area_ha > 0):
-                calc = compute_label_dose_mix(
-                    label_rate_per_liter=rate_per_l if (rate_per_l > 0 and tank_l > 0) else None,
-                    tank_volume_liters=tank_l if (rate_per_l > 0 and tank_l > 0) else None,
-                    label_rate_per_hectare=rate_per_ha if (rate_per_ha > 0 and area_ha > 0) else None,
-                    treated_area_hectares=area_ha if (rate_per_ha > 0 and area_ha > 0) else None,
-                    unit_label=unit_lbl,
-                )
-                if "tank_total_product" in calc:
-                    st.success(f"Tank mix total: **{calc['tank_total_product']} {unit_lbl}** for **{tank_l:.1f} L**")
-                if "area_total_product" in calc:
-                    st.info(f"Field area total: **{calc['area_total_product']} {unit_lbl}** for **{area_ha:.2f} ha**")
-
-    with col_relay:
+    # ==================================================================
+    # PILLARS | CUSTOM TANK CALCULATOR | HARDWARE INTERLOCK CARD
+    # ==================================================================
+    col_p, col_calc = st.columns([1.05, 1.0], gap="large")
+    with col_p:
         with st.container(border=True):
-            st.subheader("Water-Only Hardware Relay Interlock")
-            st.caption(
-                "Hardware-in-the-Loop (HIL) interlock for Arduino/ESP32 (`hardware/cropshield_sprayer_hil.ino`). "
-                "Fires strictly when action is 'Consider intervention' and uses WATER ONLY."
+            st.subheader(t("adv_page.pillars_title", lang))
+            for pk in MANDATORY_SAFETY_REMINDER_KEYS:
+                st.markdown(f"- {t(pk, lang)}")
+
+        relay_html = (
+            '<div class="cs-card-3d">'
+            f'<div class="cs-stage-title">{html.escape(t("adv_page.relay_card_title", lang))}</div>'
+            f'<div class="cs-stage-desc">{html.escape(t("adv_page.relay_card_body", lang))}</div>'
+            "</div>"
+        )
+        st.markdown(relay_html, unsafe_allow_html=True)
+
+    with col_calc:
+        with st.container(border=True):
+            st.subheader(t("adv_page.calc_title", lang))
+            st.caption(t("adv_page.calc_note", lang))
+            rate = float(st.number_input(t("adv_page.rate_per_l", lang), 0.1, 200.0, 2.0, step=0.1, key="adv_calc_rate"))
+            tank = float(st.number_input(t("adv_page.custom_tank_l", lang), 1.0, 2000.0, 15.0, step=1.0, key="adv_calc_tank"))
+            unit_choice = st.selectbox(
+                t("adv_page.calc_title", lang),
+                options=["g", "ml"],
+                format_func=lambda u: t(f"pdf.unit_{u}", lang),
+                key="adv_calc_unit",
+                label_visibility="collapsed",
             )
-            hw_cols = st.columns([1.1, 1.2])
-            with hw_cols[0]:
-                dry_run_mode = st.checkbox("Simulated Dry Run (No Hardware)", value=True, key="relay_dry_run")
-            with hw_cols[1]:
-                com_port = st.text_input("Serial Port (when connected)", value="COM3", disabled=dry_run_mode, key="relay_com_port")
+            mix = compute_label_dose_mix(
+                label_rate_per_liter=rate,
+                tank_volume_liters=tank,
+                unit_label=t(f"pdf.unit_{unit_choice}", lang),
+            )
+            st.success(
+                t(
+                    "adv_page.calc_tank_result",
+                    lang,
+                    tank=tank,
+                    total=mix["tank_total_product"],
+                    unit=mix["unit_label"],
+                )
+            )
+            st.caption(t("legal.disclaimer", lang))
 
-            if result is not None and result.decision is not None:
-                ctrl = WaterRelayController(
-                    serial_port=(None if dry_run_mode else com_port),
-                    dry_run=dry_run_mode,
-                )
-                r = result.relay if dry_run_mode and result.relay is not None else ctrl.evaluate_and_actuate(
-                    action=result.decision.action,
-                    quality_passed=result.quality.passed,
-                    abstained=result.decision.abstained,
-                )
-                pill_cls = "cs-pill-red" if r.pump_on else "cs-pill-green"
-                state_lbl = "RELAY ON (WATER PULSE PERMITTED)" if r.pump_on else "RELAY SAFE OFF"
-                serial_cmd = "PULSE:1.50\\n" if r.pump_on else "OFF\\n"
-                st.html(
-                    f'<div style="margin:0.4rem 0 0.8rem 0;"><span class="cs-pill {pill_cls}">{state_lbl}</span></div>'
-                    f'<p style="font-size:0.9rem; color:#334155;"><strong>Mode:</strong> <span class="cs-mono">{html.escape(r.mode)}</span></p>'
-                    f'<p style="font-size:0.9rem; color:#334155;"><strong>Interlock Reason:</strong> {html.escape(r.reason)}</p>'
-                    f'<p style="font-size:0.86rem; color:#475569;"><strong>Serial Command (9600 baud):</strong> <code>{serial_cmd}</code></p>'
-                )
-                st.caption(r.liquid_notice)
-            else:
-                st.info("Run Diagnostics Lab to inspect live relay interlock state.")
+    # ==================================================================
+    # REFERENCE TABS: FULL CSV TABLE & CITED WEATHER RULES
+    # ==================================================================
+    tab_csv, tab_wx = st.tabs([t("adv_page.tab_csv", lang), t("adv_page.tab_wx", lang)])
+    with tab_csv:
+        csv_rows = []
+        for cls_id, row in table.items():
+            dmin, dmax, du = row.get("dose_min_per_litre", ""), row.get("dose_max_per_litre", ""), row.get("dose_unit", "")
+            u_disp = t(f"pdf.unit_{du.lower()}", lang) if du.lower() in ("g", "ml", "l") else du
+            dose_disp = (
+                f"{dmin}-{dmax} {u_disp}" if (dmin and dmax and dmin != dmax) else (f"{dmin} {u_disp}" if dmin else t("common.na", lang))
+            )
+            raw_st = str(row.get("status", "UNVERIFIED")).strip()
+            mapped_st = "UNVERIFIED_CONSULT_AGRONOMIST" if raw_st == "UNVERIFIED" else raw_st
+            st_key = f"adv.status_{mapped_st}"
+            st_disp = t(st_key, lang) if t(st_key, lang) != st_key else row.get("status", "")
+            phi_key = f"adv_row.{cls_id}.phi"
+            phi_val = t(phi_key, lang)
+            phi_disp = phi_val if phi_val != phi_key else row.get("phi_days", "")
+            csv_rows.append(
+                {
+                    t("adv_page.csv_crop", lang): localize_crop(row.get("crop", ""), lang),
+                    t("adv_page.csv_disease", lang): localize_class(cls_id, lang),
+                    t("adv_page.csv_type", lang): t(f"adv.type_{row.get('disease_type', 'unknown')}", lang),
+                    t("adv_page.csv_ai", lang): row.get("active_ingredient", ""),
+                    t("adv_page.csv_group", lang): row.get("frac_irac_group", ""),
+                    t("adv_page.csv_dose", lang): dose_disp,
+                    t("adv_page.csv_phi", lang): phi_disp,
+                    t("adv_page.csv_status", lang): st_disp,
+                }
+            )
+        st.dataframe(pd.DataFrame(csv_rows), hide_index=True, use_container_width=True)
 
-    st.markdown("<div style='height:0.6rem;'></div>", unsafe_allow_html=True)
-    tab_adv, tab_wx = st.tabs(["Curated Advisory CSV Table (13 Verified Entries)", "Cited Weather Rules"])
-    with tab_adv:
-        if advisory_csv.is_file():
-            st.dataframe(pd.read_csv(advisory_csv), use_container_width=True)
     with tab_wx:
-        if weather_yaml.is_file():
-            wx_cfg = yaml.safe_load(weather_yaml.read_text(encoding="utf-8"))
-            st.json(wx_cfg)
+        wx_cfg = yaml.safe_load(Path(wx_yaml_path).read_text(encoding="utf-8"))
+        wx_rules = wx_cfg.get("rules", {})
+        sources_by_id = {s["id"]: s for s in wx_cfg.get("sources", [])}
+        wx_rows = []
+        for rname, rcfg in wx_rules.items():
+            sid = rcfg.get("source_id", "")
+            src_url = sources_by_id.get(sid, {}).get("url", "")
+            wx_rows.append(
+                {
+                    t("adv_page.wx_rule", lang): str(rname),
+                    t("adv_page.wx_threshold", lang): str(rcfg),
+                    t("adv_page.wx_source", lang): src_url,
+                }
+            )
+        st.dataframe(pd.DataFrame(wx_rows), hide_index=True, use_container_width=True)
 
-    render_honest_statement()
+    with st.expander(t("chat.panel_title", lang), expanded=False):
+        render_chat_panel(lang=lang, key_prefix="adv_panel", compact=True)
+
+    render_honest_statement(lang)

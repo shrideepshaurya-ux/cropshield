@@ -17,8 +17,11 @@ class QualityResult:
 
     passed: bool
     reasons: list[str] = field(default_factory=list)
+    reason_keys: list[dict[str, Any]] = field(default_factory=list)
     metrics: dict[str, Any] = field(default_factory=dict)
     user_message: str = ""
+    user_message_key: str = "qual.passed"
+    user_message_params: dict[str, Any] = field(default_factory=dict)
     rgb_array: np.ndarray | None = None
 
 
@@ -38,20 +41,26 @@ def check_image_bytes(
         return QualityResult(
             passed=False,
             reasons=["empty_file"],
+            reason_keys=[{"key": "qual.reason_empty", "params": {}}],
             metrics={"size_bytes": 0, "filename": filename},
             user_message="Retake the photo: uploaded file is empty.",
+            user_message_key="qual.fail_empty",
         )
 
     max_bytes = int(max_file_size_mb * 1024 * 1024)
     if len(image_bytes) > max_bytes:
+        mb = f"{len(image_bytes) / (1024 * 1024):.1f}"
+        max_mb = f"{max_file_size_mb:.1f}"
         return QualityResult(
             passed=False,
             reasons=["file_too_large"],
+            reason_keys=[{"key": "qual.reason_too_large", "params": {"mb": mb, "max_mb": max_mb}}],
             metrics={"size_bytes": len(image_bytes), "max_bytes": max_bytes},
             user_message=(
-                f"Retake or compress the photo: file size ({len(image_bytes) / (1024*1024):.1f} MB) "
-                f"exceeds the {max_file_size_mb:.1f} MB limit."
+                f"Retake or compress the photo: file size ({mb} MB) exceeds the {max_mb} MB limit."
             ),
+            user_message_key="qual.fail_too_large",
+            user_message_params={"mb": mb, "max_mb": max_mb},
         )
 
     try:
@@ -63,8 +72,10 @@ def check_image_bytes(
         return QualityResult(
             passed=False,
             reasons=["invalid_or_corrupt_image"],
+            reason_keys=[{"key": "qual.reason_corrupt", "params": {}}],
             metrics={"error": f"{type(exc).__name__}: {exc}", "size_bytes": len(image_bytes)},
             user_message="Retake the photo: invalid or corrupt image file.",
+            user_message_key="qual.fail_corrupt",
         )
 
     return check_rgb_array(
@@ -92,8 +103,10 @@ def check_rgb_array(
         return QualityResult(
             passed=False,
             reasons=["invalid_image_channels"],
+            reason_keys=[{"key": "qual.reason_channels", "params": {}}],
             metrics={"shape": tuple(rgb.shape)},
             user_message="Retake the photo: image must be 3-channel RGB.",
+            user_message_key="qual.fail_channels",
         )
 
     height, width = int(rgb.shape[0]), int(rgb.shape[1])
@@ -112,16 +125,22 @@ def check_rgb_array(
     pixel_std = float(np.std(gray))
 
     reasons: list[str] = []
+    reason_keys: list[dict[str, Any]] = []
     if width < min_width or height < min_height:
         reasons.append(f"low_resolution ({width}x{height} < {min_width}x{min_height})")
+        reason_keys.append({"key": "qual.reason_low_res", "params": {"w": width, "h": height, "mw": min_width, "mh": min_height}})
     if laplacian_var < min_laplacian_var:
         reasons.append(f"blurry_image (sharpness={laplacian_var:.1f} < {min_laplacian_var:.1f})")
+        reason_keys.append({"key": "qual.reason_blurry", "params": {"val": f"{laplacian_var:.1f}", "min": f"{min_laplacian_var:.1f}"}})
     if mean_brightness < min_brightness:
         reasons.append(f"too_dark (brightness={mean_brightness:.1f} < {min_brightness:.1f})")
+        reason_keys.append({"key": "qual.reason_dark", "params": {"val": f"{mean_brightness:.1f}", "min": f"{min_brightness:.1f}"}})
     if mean_brightness > max_brightness:
         reasons.append(f"overexposed (brightness={mean_brightness:.1f} > {max_brightness:.1f})")
+        reason_keys.append({"key": "qual.reason_bright", "params": {"val": f"{mean_brightness:.1f}", "max": f"{max_brightness:.1f}"}})
     if pixel_std < min_pixel_std:
         reasons.append(f"blank_or_low_contrast (std={pixel_std:.1f} < {min_pixel_std:.1f})")
+        reason_keys.append({"key": "qual.reason_low_std", "params": {"val": f"{pixel_std:.1f}", "min": f"{min_pixel_std:.1f}"}})
 
     metrics = {
         "width": width,
@@ -135,15 +154,19 @@ def check_rgb_array(
         return QualityResult(
             passed=False,
             reasons=reasons,
+            reason_keys=reason_keys,
             metrics=metrics,
             user_message="Retake the photo: " + "; ".join(reasons) + ".",
+            user_message_key="qual.fail_generic",
             rgb_array=None,
         )
 
     return QualityResult(
         passed=True,
         reasons=[],
+        reason_keys=[],
         metrics=metrics,
         user_message="Image quality check passed.",
+        user_message_key="qual.passed",
         rgb_array=rgb,
     )

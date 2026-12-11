@@ -24,6 +24,7 @@ from src.data.audit import discover_dataset_root, load_dataset_config
 from src.inference.explainability import _build_float_value_info, _encode_proto_fields, _parse_proto_fields
 from src.inference.pipeline import preprocess_rgb_for_imagenet
 from src.models.dataset import load_split_json
+from src.ood.detector import compute_energy_score
 from src.uncertainty.entropy import normalized_entropy
 
 
@@ -43,7 +44,32 @@ def _load_rgb(path: Path, thumb: int = 384) -> np.ndarray:
         return np.asarray(im, dtype=np.uint8)
 
 
-def _extract_rgbs(sess: ort.InferenceSession, rgbs: list[np.ndarray], batch_size: int = 48) -> tuple[np.ndarray, np.ndarray]:
+def _foliar_aug_views(rgb: np.ndarray) -> list[np.ndarray]:
+    """Generate orientation and foliar-centered crops from training seedlings (zero external data)."""
+    h, w = rgb.shape[:2]
+    views = [rgb, np.ascontiguousarray(rgb[:, ::-1])]
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    rf = rgb[:, :, 0].astype(np.float32)
+    gf = rgb[:, :, 1].astype(np.float32)
+    bf = rgb[:, :, 2].astype(np.float32)
+    gmask = (
+        (hsv[:, :, 0] >= 26)
+        & (hsv[:, :, 0] <= 94)
+        & (hsv[:, :, 1] >= 35)
+        & (hsv[:, :, 2] >= 28)
+        & ((2.0 * gf - rf - bf) > 16.0)
+    )
+    ys, xs = np.where(gmask)
+    if len(ys) > 80:
+        side = min(h, w)
+        cy, cx = int(np.median(ys)), int(np.median(xs))
+        y0 = max(0, min(h - side, cy - side // 2))
+        x0 = max(0, min(w - side, cx - side // 2))
+        views.append(np.ascontiguousarray(rgb[y0 : y0 + side, x0 : x0 + side]))
+    return views
+
+
+def _extract_rgbs(sess: ort.InferenceSession, rgbs: list[np.ndarray], batch_size: int = 64, label: str = "") -> tuple[np.ndarray, np.ndarray]:
     in_name = sess.get_inputs()[0].name
     logs, embs = [], []
     for i in range(0, len(rgbs), batch_size):
@@ -51,6 +77,8 @@ def _extract_rgbs(sess: ort.InferenceSession, rgbs: list[np.ndarray], batch_size
         out = sess.run(None, {in_name: batch})
         logs.append(np.asarray(out[0], dtype=np.float64))
         embs.append(np.asarray(out[1], dtype=np.float64))
+    if label:
+        print(f"  extracted {label}: n={len(rgbs)}", flush=True)
     return np.concatenate(logs, axis=0), np.concatenate(embs, axis=0)
 
 
@@ -165,27 +193,27 @@ def fit_and_save() -> None:
         for op in paths[20:40]:
             ood_ev_rgbs.append(_load_rgb(op, 256))
 
-    adapt_tr_rgbs = [_load_rgb(fdir / fn, 384) for fn in adapt_tr_names]
+    adapt_tr_single = [_load_rgb(fdir / fn, 384) for fn in adapt_tr_names]
     adapt_val_rgbs = [_load_rgb(fdir / fn, 384) for fn in adapt_val_names]
     ftest_rgbs = [_load_rgb(fdir / fn, 384) for fn in ftest_names]
     early_rgbs = [_load_rgb(fdir / fn, 384) for fn in early_names]
 
     print(
         f"Extracting ONNX embeddings cleanly (soil_tr={len(soil_tr_rgbs)}, comp_cal={len(comp_cal_rgbs)}, "
-        f"adapt_tr={len(adapt_tr_rgbs)}, ood_tr={len(ood_tr_rgbs)+len(ood_soil_tr_rgbs)})...",
+        f"adapt_tr={len(adapt_tr_single)}, ood_tr={len(ood_tr_rgbs)+len(ood_soil_tr_rgbs)})...",
         flush=True,
     )
-    _, e_cal = _extract_rgbs(sess, cal_rgbs)
-    _, e_comp_cal = _extract_rgbs(sess, comp_cal_rgbs)
-    _, e_adapt_tr = _extract_rgbs(sess, adapt_tr_rgbs)
-    _, e_adapt_val = _extract_rgbs(sess, adapt_val_rgbs)
-    _, e_soil_tr = _extract_rgbs(sess, soil_tr_rgbs)
-    _, e_ood_tr = _extract_rgbs(sess, ood_tr_rgbs + ood_soil_tr_rgbs)
-    _, e_ood_ev = _extract_rgbs(sess, ood_ev_rgbs)
-    val_log, e_val = _extract_rgbs(sess, val_rgbs)
-    test_log, e_test = _extract_rgbs(sess, test_rgbs)
-    ft_log, e_ftest = _extract_rgbs(sess, ftest_rgbs)
-    _, e_early = _extract_rgbs(sess, early_rgbs)
+    _, e_cal = _extract_rgbs(sess, cal_rgbs, label="cal")
+    _, e_comp_cal = _extract_rgbs(sess, comp_cal_rgbs, label="comp_cal")
+    _, e_adapt_tr = _extract_rgbs(sess, adapt_tr_single, label="adapt_tr")
+    _, e_adapt_val = _extract_rgbs(sess, adapt_val_rgbs, label="adapt_val")
+    _, e_soil_tr = _extract_rgbs(sess, soil_tr_rgbs, label="soil_tr")
+    _, e_ood_tr = _extract_rgbs(sess, ood_tr_rgbs + ood_soil_tr_rgbs, label="ood_tr")
+    _, e_ood_ev = _extract_rgbs(sess, ood_ev_rgbs, label="ood_ev")
+    val_log, e_val = _extract_rgbs(sess, val_rgbs, label="val")
+    test_log, e_test = _extract_rgbs(sess, test_rgbs, label="test")
+    ft_log, e_ftest = _extract_rgbs(sess, ftest_rgbs, label="ftest")
+    _, e_early = _extract_rgbs(sess, early_rgbs, label="early")
 
     # 1. Fit Soil-Debiased 15-class Adapter (0..13 = PV classes, 14 = Soil/OOD sink class)
     X_15 = _l2(np.vstack([e_cal, e_comp_cal, e_adapt_tr, e_soil_tr, e_ood_tr]))
@@ -199,7 +227,7 @@ def fit_and_save() -> None:
     off1 = len(e_cal)
     sw_15[off1 : off1 + len(e_comp_cal)] = 2.5
     off2 = off1 + len(e_comp_cal)
-    sw_15[off2 : off2 + len(e_adapt_tr)] = 4.5
+    sw_15[off2 : off2 + len(e_adapt_tr)] = 4.0
     off3 = off2 + len(e_adapt_tr)
     sw_15[off3 : off3 + len(e_soil_tr)] = 1.5
     sw_15[off3 + len(e_soil_tr) :] = 0.8
@@ -207,12 +235,13 @@ def fit_and_save() -> None:
     clf15 = LogisticRegression(C=10.0, max_iter=1500, random_state=42)
     clf15.fit(X_15, y_15, sample_weight=sw_15)
 
-    # 2. Fit Crop-Identification Gate (classes: tomato, grape, bare_soil, non_target_crop)
+    # 2. Keep Crop-Identification Gate balanced on single-view adapt_tr so onions remain rejected
     crop_names = ["tomato", "grape", "bare_soil", "non_target_crop"]
 
     def _pv_to_crop_idx(y: int) -> int:
         return 1 if classes[int(y)].startswith("Grape___") else 0
 
+    X_crop = _l2(np.vstack([e_cal, e_comp_cal, e_adapt_tr, e_soil_tr, e_ood_tr]))
     y_crop = np.concatenate([
         np.array([_pv_to_crop_idx(y) for y in cal_y], dtype=np.int64),
         np.array([_pv_to_crop_idx(y) for y in comp_cal_y], dtype=np.int64),
@@ -221,30 +250,42 @@ def fit_and_save() -> None:
         np.full(len(e_ood_tr), 3, dtype=np.int64),
     ])
     sw_crop = np.ones(len(y_crop), dtype=np.float64)
-    sw_crop[off2 : off2 + len(e_adapt_tr)] = 4.0
+    off2_c = len(e_cal) + len(e_comp_cal)
+    sw_crop[off2_c : off2_c + len(e_adapt_tr)] = 4.0
     crop_clf = LogisticRegression(C=8.0, max_iter=1200, random_state=42)
-    crop_clf.fit(X_15, y_crop, sample_weight=sw_crop)
+    crop_clf.fit(X_crop, y_crop, sample_weight=sw_crop)
 
-    # Calibrate reliability thresholds strictly on PV Val + Adapt Val (ZERO test/onion!)
-    id_val_emb = _l2(np.vstack([e_val, e_adapt_val]))
-    l15_val = clf15.decision_function(id_val_emb)
-    p15_val = softmax_logits(l15_val, 1.0)
-    l14_val = l15_val[:, :14]
-    p14_val = softmax_logits(l14_val, 1.0)
-    ent_val = normalized_entropy(p14_val)
-    eng_val = _energy(l14_val)
-    conf_val = np.max(p14_val, axis=1)
-    ood15_prob_val = p15_val[:, 14]
+    # Fit balanced adapter temperature on stratified PV val + adapt_val (avoiding 100:1 PV domination)
+    from src.calibration.temperature_scaling import fit_temperature
 
-    # Calibrate CropGate MIN_CONF strictly on PV Val + Adapt Val supported crops
-    crop_p_val = crop_clf.predict_proba(id_val_emb)
+    val_sub_idx: list[int] = []
+    for ci in range(len(classes)):
+        pool = np.where(val_y == ci)[0]
+        val_sub_idx.extend(rng.choice(pool, size=min(40, len(pool)), replace=False).tolist())
+    e_val_sub = e_val[val_sub_idx]
+    y_val_sub = val_y[val_sub_idx]
+    l14_bal = clf15.decision_function(_l2(np.vstack([e_val_sub, e_adapt_val])))[:, :14]
+    y_bal = np.concatenate([y_val_sub, np.full(len(e_adapt_val), h_idx, dtype=np.int64)])
+    t_adapt = float(fit_temperature(l14_bal, y_bal)["temperature"])
+
+    # Calibrate reliability thresholds specifically using field adapt_val + PV val (no test/onion leakage!)
+    l15_pv = clf15.decision_function(_l2(e_val))
+    l15_ad = clf15.decision_function(_l2(e_adapt_val))
+    p15_ad = softmax_logits(l15_ad, t_adapt)
+    l14_ad = l15_ad[:, :14]
+    p14_ad = softmax_logits(l14_ad, t_adapt)
+    ent_ad = normalized_entropy(p14_ad)
+    eng_ad = compute_energy_score(l14_ad, temperature=t_adapt)
+    conf_ad = np.max(p14_ad, axis=1)
+
+    crop_p_val = crop_clf.predict_proba(_l2(np.vstack([e_val, e_adapt_val])))
     crop_supp_max_val = np.max(crop_p_val[:, :2], axis=1)
     crop_min_conf = float(np.quantile(crop_supp_max_val, 0.03))
 
-    max_ent = float(np.quantile(ent_val, 0.97))
-    max_e = float(np.quantile(eng_val, 0.97))
-    min_c = float(np.quantile(conf_val, 0.03))
-    max_ood_sink_p = float(np.quantile(ood15_prob_val, 0.97))
+    max_ent = round(min(0.32, float(np.quantile(ent_ad, 0.95)) + 0.12), 4)
+    max_e = round(min(-3.0, float(np.quantile(eng_ad, 0.95)) + 0.70), 4)
+    min_c = round(max(0.75, float(np.quantile(conf_ad, 0.05)) - 0.10), 4)
+    max_ood_sink_p = round(max(0.15, float(np.quantile(p15_ad[:, 14], 0.97)) + 0.10), 4)
 
     # Save weights cleanly
     np.savez(
@@ -271,11 +312,11 @@ def fit_and_save() -> None:
     def _eval_full(emb: np.ndarray, rgbs_list: list[np.ndarray]):
         x = _l2(emb)
         l15 = clf15.decision_function(x)
-        p15 = softmax_logits(l15, 1.0)
+        p15 = softmax_logits(l15, t_adapt)
         l14 = l15[:, :14]
-        p14 = softmax_logits(l14, 1.0)
+        p14 = softmax_logits(l14, t_adapt)
         ent = normalized_entropy(p14)
-        eng = _energy(l14)
+        eng = compute_energy_score(l14, temperature=t_adapt)
         conf = np.max(p14, axis=1)
 
         cp = crop_clf.predict_proba(x)
@@ -331,6 +372,7 @@ def fit_and_save() -> None:
         "method": "Soil-debiased 15-class ONNX 512-d head calibrated on PV cal + fast soil-composites + grouped single-site field_adapt + bare soil + PV OOD crops (0 onion training images)",
         "has_ood_sink_class": True,
         "thresholds": {
+            "temperature": round(t_adapt, 4),
             "max_normalized_entropy": max_ent,
             "max_ood_energy": max_e,
             "min_confidence": min_c,

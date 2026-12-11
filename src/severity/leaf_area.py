@@ -24,6 +24,7 @@ class AffectedAreaResult:
     overlay_rgb: np.ndarray
     leaf_mask: np.ndarray
     lesion_mask: np.ndarray
+    disclaimer_key: str = "sev.disclaimer"
     disclaimer: str = AFFECTED_AREA_DISCLAIMER
 
 

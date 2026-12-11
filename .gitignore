@@ -23,6 +23,11 @@ data/processed/*
 !data/processed/.gitkeep
 models/checkpoints/*.pt
 models/checkpoints/*.pth
+models/chat/**/*.onnx
+models/chat/**/tokenizer.json
+models/voice/piper/**/*.onnx
+models/voice/piper/**/*.onnx.json
+models/voice/whisper_tiny/
 experiments/logs/*
 !experiments/logs/.gitkeep
 

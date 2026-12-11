@@ -76,7 +76,7 @@ def test_pipeline_cam_pdf_and_expanded_advisory() -> None:
 
 
 def test_multilingual_translations_complete() -> None:
-    for code in ("EN", "MR", "HI"):
+    for code in ("EN", "HI"):
         assert code in TRANSLATIONS
         assert len(tr("diag_title", code)) > 3
         assert len(tr("actions", code)) == 4

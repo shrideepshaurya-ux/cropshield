@@ -1,0 +1,50 @@
+{
+  "phase": "phase6_all",
+  "measured_at_ist": "2026-12-10T16:14:15.507263+05:30",
+  "flags": {
+    "VOICE_ENABLED": true,
+    "STT_ENABLED": true,
+    "CHAT_LLM_ENABLED": false
+  },
+  "cold_start": {
+    "import_ms": 8380.87,
+    "pipeline_init_ms": 724.0,
+    "total_cold_start_ms": 9104.86
+  },
+  "latency_ms": {
+    "first_inference": 87.3,
+    "median_inference_5_runs": 43.36,
+    "pdf_export_by_lang": {
+      "en": 388.6,
+      "hi": 485.86,
+      "mr": 501.2
+    }
+  },
+  "memory_rss_mb": {
+    "python_baseline": 19.37,
+    "after_pipeline_init": 315.24,
+    "after_pdf_export": 335.56,
+    "final_process_rss": 1045.7,
+    "pipeline_delta_mb": 295.87
+  },
+  "optional_modules": {
+    "chatbot": {
+      "init_ms": 68.82,
+      "query_ms": 1431.12,
+      "backend": "onnx_multilingual_e5_small_int8",
+      "confidence": "high",
+      "rss_after_mb": 724.63
+    },
+    "voice": {
+      "summary_plus_tts_ms": 6240.74,
+      "stt_ms": 3577.56,
+      "word_count": 73,
+      "tts_available": true,
+      "tts_backend": "piper_onnx_en",
+      "stt_available": true,
+      "stt_backend": "faster_whisper_tiny_int8",
+      "rss_after_tts_mb": 952.96,
+      "rss_after_stt_mb": 1045.7
+    }
+  }
+}

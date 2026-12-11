@@ -15,8 +15,18 @@ matplotlib>=3.8.0
 # Configuration, weather API & PDF report export
 PyYAML>=6.0.1
 requests>=2.31.0
+fpdf2>=2.8.0
+uharfbuzz>=0.40.0
 reportlab>=4.0.0
 pyserial>=3.5
+psutil>=5.9.0
+
+# Optional Grounded Chatbot (no PyTorch required)
+tokenizers>=0.20.0
+huggingface-hub>=0.23.0
+# Optional legacy voice dependencies (only if enabling configs/features.yaml VOICE_ENABLED/STT_ENABLED):
+# piper-tts>=1.2.0
+# faster-whisper>=1.1.0
 
 # Testing
 pytest>=8.0.0

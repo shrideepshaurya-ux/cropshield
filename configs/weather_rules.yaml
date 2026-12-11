@@ -5,6 +5,8 @@ provider:
   name: "open-meteo"
   endpoint: "https://api.open-meteo.com/v1/forecast"
   timeout_seconds: 10
+  timezone: "Asia/Kolkata"
+  forecast_hours: 48
 
 rules:
   wind_speed_kmh:
@@ -34,6 +36,16 @@ rules:
     current_rain_mm_delay_threshold: 0.1
     source_id: "CORNELL_RAINFASTNESS"
     rationale: "Do not spray if rain is active or forecast within the 2-6 hour drying/rainfastness window."
+
+  spray_window:
+    horizon_hours: 48
+    preferred_morning_hours: [5, 9]     # 05:00 to 08:59 IST
+    preferred_evening_hours: [16, 19]   # 16:00 to 18:59 IST
+    bee_foraging_hours: [9, 16]         # Avoid 09:00 to 15:59 IST active bee foraging
+    avoid_night_hours: true             # Avoid 19:00 to 04:59 dark/dew hours
+    max_windows: 2
+    source_id: "FAO_2001_GROUND"
+    rationale: "Schedule foliar spraying in calm dawn (05-09 IST) or late-afternoon/evening (16-19 IST) windows outside bee foraging hours."
 
 sources:
   - id: "FAO_2001_GROUND"

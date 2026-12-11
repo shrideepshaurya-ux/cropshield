@@ -1,4 +1,4 @@
-"""Step 8: Open-Meteo weather fetcher, manual input adapter, and cited spray timing rules."""
+"""Step 8 & Part 2: Open-Meteo 48h IST weather fetcher, manual fallback, and cited spray timing rules."""
 
 from __future__ import annotations
 
@@ -9,10 +9,12 @@ from typing import Any
 import requests
 import yaml
 
+from src.weather.spray_window import SprayScheduleResult, find_spray_windows
+
 
 @dataclass
 class WeatherContext:
-    """Normalized meteorological context; missing values remain None ('unknown')."""
+    """Normalized meteorological context with language-neutral reason keys."""
 
     source: str  # "open-meteo", "manual", or "unknown"
     status: str  # "favorable", "unfavorable", or "unknown"
@@ -25,7 +27,9 @@ class WeatherContext:
     lookahead_hours: int = 4
     delay_recommended: bool = False
     reasons: list[str] = field(default_factory=list)
+    reason_keys: list[dict[str, Any]] = field(default_factory=list)
     citations: list[dict[str, str]] = field(default_factory=list)
+    spray_schedule: SprayScheduleResult | None = None
     error: str | None = None
 
 
@@ -44,19 +48,22 @@ def fetch_open_meteo_weather(
     config_path: Path,
     timeout_seconds: int | None = None,
 ) -> dict[str, Any]:
-    """Fetch current + hourly forecast weather from Open-Meteo; never fabricates data."""
+    """Fetch current + 48-hour IST hourly forecast from Open-Meteo; never fabricates data."""
     cfg = load_weather_rules(config_path)
-    endpoint = cfg["provider"]["endpoint"]
-    timeout = int(timeout_seconds or cfg["provider"].get("timeout_seconds", 10))
+    provider = cfg.get("provider", {})
+    endpoint = provider["endpoint"]
+    timeout = int(timeout_seconds or provider.get("timeout_seconds", 10))
     lookahead = int(cfg["rules"]["rainfastness_forecast"].get("lookahead_hours", 4))
+    horizon = int(provider.get("forecast_hours", 48))
+    tz = str(provider.get("timezone", "Asia/Kolkata"))
 
     params = {
         "latitude": float(latitude),
         "longitude": float(longitude),
         "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,rain",
-        "hourly": "precipitation_probability,rain",
-        "forecast_hours": max(lookahead, 6),
-        "timezone": "auto",
+        "hourly": "temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation_probability,rain",
+        "forecast_hours": max(horizon, lookahead, 6),
+        "timezone": tz,
     }
     try:
         resp = requests.get(endpoint, params=params, timeout=timeout)
@@ -78,6 +85,9 @@ def fetch_open_meteo_weather(
 
     return {
         "source": "open-meteo",
+        "latitude": float(latitude),
+        "longitude": float(longitude),
+        "timezone": tz,
         "temperature_c": float(current["temperature_2m"]) if current.get("temperature_2m") is not None else None,
         "relative_humidity_pct": (
             float(current["relative_humidity_2m"])
@@ -89,6 +99,7 @@ def fetch_open_meteo_weather(
         "forecast_max_rain_prob_pct": max(next_probs) if next_probs else None,
         "forecast_total_rain_mm": sum(next_rains) if next_rains else None,
         "lookahead_hours": lookahead,
+        "hourly": hourly if hourly.get("time") else None,
     }
 
 
@@ -96,19 +107,22 @@ def evaluate_weather_rules(
     weather_data: dict[str, Any] | None,
     config_path: Path,
 ) -> WeatherContext:
-    """Evaluate spray timing rules against weather context; missing data returns 'unknown'."""
+    """Evaluate spray timing rules & 48h IST schedule; missing data returns 'unknown'."""
     cfg = load_weather_rules(config_path)
     rules = cfg["rules"]
     source_map = {s["id"]: s for s in cfg.get("sources", [])}
     lookahead = int(rules["rainfastness_forecast"].get("lookahead_hours", 4))
 
     if not weather_data:
+        sched = find_spray_windows(None, config_path=config_path, weather_source="unknown")
         return WeatherContext(
             source="unknown",
             status="unknown",
             lookahead_hours=lookahead,
             delay_recommended=True,
             reasons=["Weather data unavailable ('unknown'): verify wind, temperature, and rain before spraying."],
+            reason_keys=[{"key": "wx.reason_unavailable", "params": {}}],
+            spray_schedule=sched,
         )
 
     temp = weather_data.get("temperature_c")
@@ -118,18 +132,23 @@ def evaluate_weather_rules(
     fc_prob = weather_data.get("forecast_max_rain_prob_pct")
     fc_rain = weather_data.get("forecast_total_rain_mm")
     source = str(weather_data.get("source") or "manual")
+    hourly = weather_data.get("hourly")
 
-    if all(v is None for v in (temp, rh, wind, cur_rain, fc_prob, fc_rain)):
+    if all(v is None for v in (temp, rh, wind, cur_rain, fc_prob, fc_rain)) and not hourly:
+        sched = find_spray_windows(None, config_path=config_path, weather_source="unknown")
         return WeatherContext(
             source="unknown",
             status="unknown",
             lookahead_hours=lookahead,
             delay_recommended=True,
             reasons=["Weather fields are missing ('unknown'): verify local weather manually."],
+            reason_keys=[{"key": "wx.reason_missing_fields", "params": {}}],
+            spray_schedule=sched,
             error=weather_data.get("error"),
         )
 
     reasons: list[str] = []
+    reason_keys: list[dict[str, Any]] = []
     citations_used: dict[str, dict[str, str]] = {}
 
     def _cite(rule_key: str) -> None:
@@ -141,15 +160,20 @@ def evaluate_weather_rules(
     rain_cfg = rules["rainfastness_forecast"]
     if cur_rain is not None and float(cur_rain) >= float(rain_cfg["current_rain_mm_delay_threshold"]):
         reasons.append(f"Active rain ({float(cur_rain):.2f} mm) — wash-off risk.")
+        reason_keys.append({"key": "wx.reason_active_rain", "params": {"rain": f"{float(cur_rain):.2f}"}})
         _cite("rainfastness_forecast")
     if fc_prob is not None and float(fc_prob) >= float(rain_cfg["rain_prob_delay_pct"]):
         reasons.append(
             f"Rain probability {float(fc_prob):.0f}% within next {lookahead}h — insufficient rainfast drying window."
         )
+        reason_keys.append(
+            {"key": "wx.reason_rain_prob", "params": {"prob": f"{float(fc_prob):.0f}", "hours": lookahead}}
+        )
         _cite("rainfastness_forecast")
     if fc_rain is not None and float(fc_rain) >= float(rain_cfg["rain_mm_delay_threshold"]):
-        reasons.append(
-            f"Forecast rain {float(fc_rain):.2f} mm within next {lookahead}h — delay spraying."
+        reasons.append(f"Forecast rain {float(fc_rain):.2f} mm within next {lookahead}h — delay spraying.")
+        reason_keys.append(
+            {"key": "wx.reason_fc_rain", "params": {"rain": f"{float(fc_rain):.2f}", "hours": lookahead}}
         )
         _cite("rainfastness_forecast")
 
@@ -161,10 +185,19 @@ def evaluate_weather_rules(
             reasons.append(
                 f"High wind speed ({w:.1f} km/h > {wind_cfg['max_safe_ground_spray']} km/h) — off-target spray drift risk."
             )
+            reason_keys.append(
+                {"key": "wx.reason_high_wind", "params": {"wind": f"{w:.1f}", "limit": wind_cfg["max_safe_ground_spray"]}}
+            )
             _cite("wind_speed_kmh")
         elif w < float(wind_cfg["inversion_calm_threshold"]):
             reasons.append(
                 f"Dead-calm wind ({w:.1f} km/h < {wind_cfg['inversion_calm_threshold']} km/h) — temperature-inversion drift risk."
+            )
+            reason_keys.append(
+                {
+                    "key": "wx.reason_calm_wind",
+                    "params": {"wind": f"{w:.1f}", "limit": wind_cfg["inversion_calm_threshold"]},
+                }
             )
             _cite("wind_speed_kmh")
 
@@ -176,11 +209,11 @@ def evaluate_weather_rules(
             reasons.append(
                 f"High temperature ({t:.1f} C > {temp_cfg['max_safe_c']} C) — droplet evaporation and leaf scorch risk."
             )
+            reason_keys.append({"key": "wx.reason_high_temp", "params": {"temp": f"{t:.1f}", "limit": temp_cfg["max_safe_c"]}})
             _cite("temperature_c")
         elif t < float(temp_cfg["min_c"]):
-            reasons.append(
-                f"Low temperature ({t:.1f} C < {temp_cfg['min_c']} C) — reduced plant uptake/efficacy."
-            )
+            reasons.append(f"Low temperature ({t:.1f} C < {temp_cfg['min_c']} C) — reduced plant uptake/efficacy.")
+            reason_keys.append({"key": "wx.reason_low_temp", "params": {"temp": f"{t:.1f}", "limit": temp_cfg["min_c"]}})
             _cite("temperature_c")
 
     # 4. Relative humidity check
@@ -188,19 +221,18 @@ def evaluate_weather_rules(
     if rh is not None:
         h = float(rh)
         if h < float(rh_cfg["min_safe_pct"]):
-            reasons.append(
-                f"Low relative humidity ({h:.0f}% < {rh_cfg['min_safe_pct']}%) — rapid droplet evaporation hazard."
-            )
+            reasons.append(f"Low relative humidity ({h:.0f}% < {rh_cfg['min_safe_pct']}%) — rapid droplet evaporation hazard.")
+            reason_keys.append({"key": "wx.reason_low_rh", "params": {"rh": f"{h:.0f}", "limit": rh_cfg["min_safe_pct"]}})
             _cite("relative_humidity_pct")
         elif h > float(rh_cfg["max_dew_runoff_pct"]):
-            reasons.append(
-                f"Excessive humidity/dew ({h:.0f}% > {rh_cfg['max_dew_runoff_pct']}%) — leaf runoff risk."
-            )
+            reasons.append(f"Excessive humidity/dew ({h:.0f}% > {rh_cfg['max_dew_runoff_pct']}%) — leaf runoff risk.")
+            reason_keys.append({"key": "wx.reason_high_rh", "params": {"rh": f"{h:.0f}", "limit": rh_cfg["max_dew_runoff_pct"]}})
             _cite("relative_humidity_pct")
 
     missing_critical = any(v is None for v in (wind, temp, rh))
     if missing_critical:
         reasons.append("Partial weather data missing ('unknown' field present); confirm conditions on-site.")
+        reason_keys.append({"key": "wx.reason_partial_missing", "params": {}})
 
     if reasons:
         status = "unknown" if missing_critical and len(reasons) == 1 else "unfavorable"
@@ -211,8 +243,16 @@ def evaluate_weather_rules(
         reasons.append(
             f"Weather favorable for ground spraying (wind {wind:.1f} km/h, temp {temp:.1f} C, RH {rh:.0f}%, low {lookahead}h rain risk)."
         )
+        reason_keys.append(
+            {
+                "key": "wx.reason_favorable",
+                "params": {"wind": f"{wind:.1f}", "temp": f"{temp:.1f}", "rh": f"{rh:.0f}", "hours": lookahead},
+            }
+        )
         _cite("wind_speed_kmh")
         _cite("rainfastness_forecast")
+
+    spray_schedule = find_spray_windows(hourly, config_path=config_path, weather_source=source)
 
     return WeatherContext(
         source=source,
@@ -226,6 +266,8 @@ def evaluate_weather_rules(
         lookahead_hours=lookahead,
         delay_recommended=delay,
         reasons=reasons,
+        reason_keys=reason_keys,
         citations=list(citations_used.values()),
+        spray_schedule=spray_schedule,
         error=weather_data.get("error"),
     )
