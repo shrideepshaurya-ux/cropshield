@@ -1,5 +1,5 @@
 # Feature flags controlling optional AI/Voice modules (Rule 9)
 # Can be overridden via environment variables or Streamlit st.secrets.
-VOICE_ENABLED: false
-STT_ENABLED: false
+VOICE_ENABLED: true
+STT_ENABLED: true
 CHAT_LLM_ENABLED: false

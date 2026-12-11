@@ -81,6 +81,7 @@ def test_all_streamlit_views_render_without_exceptions() -> None:
         ("render_field_zones", "app.views.field_zones"),
         ("render_advisory_safety", "app.views.advisory_safety"),
         ("render_ask_cropshield", "app.views.ask_cropshield"),
+        ("render_voice_assistant", "app.views.voice_assistant"),
         ("render_research_tab", "app.views.research_tab"),
     ]
     for lang in ("en", "hi"):

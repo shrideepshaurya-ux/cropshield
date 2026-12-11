@@ -19,6 +19,7 @@ from app.views.diagnostics import render_diagnostics
 from app.views.field_zones import render_field_zones
 from app.views.overview import render_overview
 from app.views.research_tab import render_research_tab
+from app.views.voice_assistant import render_voice_assistant
 from src.i18n.catalog import t
 
 
@@ -39,6 +40,7 @@ def main() -> None:
         st.Page(render_field_zones, title=t("nav.zones", lang), icon=":material/grid_view:", url_path="zones"),
         st.Page(render_advisory_safety, title=t("nav.advisory", lang), icon=":material/medication:", url_path="advisory"),
         st.Page(render_ask_cropshield, title=t("nav.chat", lang), icon=":material/chat:", url_path="ask"),
+        st.Page(render_voice_assistant, title=t("nav.voice", lang), icon=":material/record_voice_over:", url_path="voice"),
         st.Page(render_research_tab, title=t("nav.research", lang), icon=":material/analytics:", url_path="research"),
     ]
     nav = st.navigation(pages, position="top")

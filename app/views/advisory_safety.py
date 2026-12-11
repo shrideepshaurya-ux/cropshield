@@ -17,6 +17,7 @@ from app.components.ui_helpers import (
     render_page_header,
     run_default_demo_if_empty,
 )
+from app.components.voice_panel import render_report_listen_button
 from src.advisory.lookup import (
     MANDATORY_SAFETY_REMINDER_KEYS,
     compute_label_dose_mix,
@@ -65,6 +66,7 @@ def render_advisory_safety() -> None:
                 key=f"adv_pdf_dl_{lang}",
                 type="primary",
             )
+            render_report_listen_button(last_res, lang=lang, key_prefix="adv_voice")
 
     if view_mode == "live" and last_res is not None:
         with st.container(border=True):

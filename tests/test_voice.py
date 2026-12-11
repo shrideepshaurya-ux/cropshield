@@ -157,9 +157,29 @@ def test_stt_in_memory_roundtrip_low_confidence_and_voice_intents(monkeypatch) -
     assert slow_out["speed"] < 1.0
 
 
-def test_voice_mode_removed_from_ui_and_disabled_by_default() -> None:
-    assert not (REPO_ROOT / "app" / "views" / "voice_assistant.py").exists()
-    assert not (REPO_ROOT / "app" / "components" / "voice_panel.py").exists()
-    off = synthesize("Hello", lang="en")
-    assert off["available"] is False and off["backend"] == "disabled"
+def test_voice_mode_enabled_in_en_hi_and_integrated_in_ui() -> None:
+    from src.config.features import get_feature_flags
+
+    flags = get_feature_flags(REPO_ROOT / "configs" / "features.yaml")
+    assert flags.VOICE_ENABLED is True
+    assert flags.STT_ENABLED is True
+    assert flags.CHAT_LLM_ENABLED is False
     assert SUPPORTED_LANGS == ("en", "hi")
+
+    view_path = REPO_ROOT / "app" / "views" / "voice_assistant.py"
+    panel_path = REPO_ROOT / "app" / "components" / "voice_panel.py"
+    assert view_path.is_file()
+    assert panel_path.is_file()
+    # Read-only guarantee on UI Voice modules too (never imports hardware relay)
+    for p in (view_path, panel_path):
+        txt = p.read_text(encoding="utf-8")
+        assert "relay_controller" not in txt and "WaterRelayController" not in txt
+
+    for lang in SUPPORTED_LANGS:
+        summary = build_spoken_summary(None, lang=lang, variant="brief")
+        tts_out = synthesize(summary["text"], lang=lang)
+        if tts_out["available"]:
+            assert tts_out["audio_bytes"] and tts_out["audio_bytes"][:4] == b"RIFF"
+        else:
+            assert tts_out["audio_bytes"] is None
+            assert tts_out["notice_key"] in ("voice.no_voice_notice", "voice.voice_disabled")

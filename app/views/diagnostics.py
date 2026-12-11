@@ -19,6 +19,7 @@ from app.components.ui_helpers import (
     render_page_header,
     render_spray_windows_card,
 )
+from app.components.voice_panel import render_large_status_card
 from src.hardware.relay_controller import read_dht22_serial_telemetry
 from src.i18n.catalog import localize_action, localize_class, localize_crop, localize_reason_keys, t
 from src.reporting.pdf_export import generate_diagnostic_pdf_bytes
@@ -196,6 +197,7 @@ def render_diagnostics() -> None:
     # TOP BANNERS & 1-PAGE PDF EXPORT
     # ==================================================================
     render_action_banner(result, lang=lang)
+    render_large_status_card(result, lang=lang, key_prefix="diag_voice")
 
     if result.crop_result is not None:
         cr = result.crop_result
