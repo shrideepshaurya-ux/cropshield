@@ -46,3 +46,26 @@ def healthy_reference_match(root: Path, feature_map: np.ndarray) -> bool | None:
     if not np.isfinite(norm) or norm <= 0:
         return None
     return bool(np.max(bank @ (embedding / norm)) >= threshold)
+
+
+def qualifies_for_tomato_recheck(
+    root: Path,
+    feature_map: np.ndarray | None,
+    *,
+    crop_name: str,
+    crop_confidence: float,
+    leading_class: str,
+    leading_probability: float,
+    ood_sink_triggered: bool,
+) -> bool:
+    """Allow a repeat photo first when the crop and healthy signals agree."""
+    if (
+        crop_name.casefold() != "tomato"
+        or not 0.90 <= crop_confidence <= 1.0
+        or leading_class != "Tomato___healthy"
+        or not 0.50 <= leading_probability <= 1.0
+        or ood_sink_triggered
+        or feature_map is None
+    ):
+        return False
+    return healthy_reference_match(root, feature_map) is True

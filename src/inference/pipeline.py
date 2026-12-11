@@ -27,6 +27,7 @@ from src.decision.policy import (
 )
 from src.hardware.relay_controller import RelayCommandResult, WaterRelayController
 from src.inference.explainability import compute_cam_overlay, patch_resnet_onnx_for_cam
+from src.inference.healthy_reference import qualifies_for_tomato_recheck
 from src.ood.detector import check_reliability_gate
 from src.severity.field_preprocess import build_tta_views, isolate_leaf_foreground
 from src.severity.leaf_area import AffectedAreaResult, estimate_affected_leaf_area
@@ -426,6 +427,7 @@ class SprayerPipeline:
 
         # Stage 2.5 Gate: Pre-classifier Crop-Identification & Bare-Soil Gate (always runs on unmasked photo!)
         crop_result: CropResult | None = None
+        crop_feat_map: np.ndarray | None = None
         if use_crop_gate:
             crop_feat_map = feat_map
             if field_mode and hasattr(self.predictor, "predict_logits_with_cam"):
@@ -499,6 +501,7 @@ class SprayerPipeline:
         base_probs = base_rel["probs"]
         base_top_idx = int(np.argmax(base_probs))
 
+        ood_sink_triggered = False
         if use_field_adapter and adapted_view_logits:
             logits = np.mean(np.stack(adapted_view_logits, axis=0), axis=0)
             adapter_applied = True
@@ -518,6 +521,7 @@ class SprayerPipeline:
                 sink_prob = float(p15[-1])
                 max_sink_p = float(a_thr.get("max_ood_sink_prob", 0.20))
                 if sink_prob > max_sink_p or int(np.argmax(p15)) == len(l15) - 1:
+                    ood_sink_triggered = True
                     reliability["reliable"] = False
                     reliability["abstain"] = True
                     reliability["message"] = (
@@ -587,6 +591,35 @@ class SprayerPipeline:
             reliability_message=reliability["message"],
             policy_cfg=self.policy_cfg,
         )
+
+        if (
+            decision.action == ACTION_EXPERT
+            and abstained
+            and adapter_applied
+            and crop_result is not None
+            and crop_result.supported
+            and getattr(self.predictor, "backbone_name", None) == "resnet18"
+            and qualifies_for_tomato_recheck(
+                self.repo_root,
+                crop_feat_map,
+                crop_name=crop_result.name,
+                crop_confidence=float(crop_result.confidence),
+                leading_class=top_preds[0]["class_name"],
+                leading_probability=float(top_preds[0]["probability"]),
+                ood_sink_triggered=ood_sink_triggered,
+            )
+        ):
+            decision = DecisionResult(
+                action=ACTION_DELAY,
+                reasons=[
+                    "Tomato identified. This photo resembles the healthy tomato references, "
+                    "but the diagnosis is still uncertain.",
+                    "Take another close-up with one leaf centered on a plain background. "
+                    "Reassess before considering any treatment.",
+                ],
+                pump_allowed=False,
+                abstained=True,
+            )
 
         # Stage 9: Official advisory lookup (withheld if abstained)
         advisory = lookup_advisory(
